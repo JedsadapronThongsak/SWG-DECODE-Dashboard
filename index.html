@@ -1,6 +1,14 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style id="swg-v28-history-display">
+.swg-history-explain{margin:8px 0 4px;color:#496981!important;font-size:11px!important;line-height:1.6}
+.swg-history-dash{font-size:16px;font-weight:800;letter-spacing:2px;color:#35aab3;vertical-align:middle}
+#swgHistoryWindGap,#swgHistoryTempGap{margin:8px 0 5px;padding:8px 10px;border:1px solid #bdd8e9;border-radius:10px;background:rgba(223,244,255,.38);color:#31516e!important;font-size:12px!important;font-weight:650;line-height:1.55}
+#swgHistoryWindGap[data-gap="yes"],#swgHistoryTempGap[data-gap="yes"]{border-color:#edcc89;background:#fff7e7;color:#744a12!important}
+@media(max-width:480px){.swg-history-explain{font-size:10px!important}#swgHistoryWindGap,#swgHistoryTempGap{padding:7px 9px;font-size:11px!important}}
+</style>
+</head><body>
 <meta name="theme-color" content="#0b1728"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SWG HMI"><meta name="format-detection" content="telephone=no"><link rel="apple-touch-icon" href="data:image/png;base64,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">
-<title>SWG-DECODE | XPENG G6 · Cloud HMI v2.7.1 · Settings Readability Fix</title>
+<title>SWG-DECODE | XPENG G6 · Cloud HMI v2.8 · History Phase 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* ===== SWG-DECODE HMI · Visual refresh (CSS only — logic/IDs/classes unchanged) ===== */
@@ -306,7 +314,7 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 @media(display-mode:standalone){header{padding-top:max(8px,env(safe-area-inset-top))}}
 </style>
 
-<header><div class="top"><div class="brand"><h1><svg class="swg-cloud-logo" width="38" height="38" viewBox="0 0 56 48" aria-hidden="true"><defs><linearGradient id="sCloud" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00d3ed"/><stop offset="1" stop-color="#196de7"/></linearGradient></defs><path d="M15 40H43C55 39 55 22 45 21C45 7 29 4 22 16C11 12 3 23 8 31C2 38 9 41 15 40Z" fill="none" stroke="url(#sCloud)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SWG-DECODE</span></h1><small>CLOUD HMI v2.7.1 · XPENG G6</small></div><div class="connect"><span class="status" id="brokerStatus">ยังไม่เชื่อมต่อ</span><button id="openSettings" type="button" aria-label="ตั้งค่าเชื่อมต่อ Cloud / Cloud connection settings">เชื่อมต่อ Cloud ⚙</button><span class="swg-utility-actions"><button type="button" id="swgLanguageButton" class="swg-language-button" aria-label="Switch language to English">EN</button><span class="swg-lang-segment" role="group" aria-label="Language"><button type="button" id="swgLangTH">TH</button><button type="button" id="swgLangEN">EN</button></span><button type="button" class="swg-help-button" data-nav="help" aria-label="Help / วิธีใช้งาน">? <span>Help</span></button></span></div></div>
+<header><div class="top"><div class="brand"><h1><svg class="swg-cloud-logo" width="38" height="38" viewBox="0 0 56 48" aria-hidden="true"><defs><linearGradient id="sCloud" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00d3ed"/><stop offset="1" stop-color="#196de7"/></linearGradient></defs><path d="M15 40H43C55 39 55 22 45 21C45 7 29 4 22 16C11 12 3 23 8 31C2 38 9 41 15 40Z" fill="none" stroke="url(#sCloud)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SWG-DECODE</span></h1><small>CLOUD HMI v2.8 · XPENG G6</small></div><div class="connect"><span class="status" id="brokerStatus">ยังไม่เชื่อมต่อ</span><button id="openSettings" type="button" aria-label="ตั้งค่าเชื่อมต่อ Cloud / Cloud connection settings">เชื่อมต่อ Cloud ⚙</button><span class="swg-utility-actions"><button type="button" id="swgLanguageButton" class="swg-language-button" aria-label="Switch language to English">EN</button><span class="swg-lang-segment" role="group" aria-label="Language"><button type="button" id="swgLangTH">TH</button><button type="button" id="swgLangEN">EN</button></span><button type="button" class="swg-help-button" data-nav="help" aria-label="Help / วิธีใช้งาน">? <span>Help</span></button></span></div></div>
 <nav aria-label="เมนูหลัก"><button type="button" data-nav="overview" class="selected">ภาพรวม</button><button type="button" data-nav="control">ควบคุม</button><button type="button" data-nav="settings">ตั้งค่า</button><button type="button" data-nav="diagnostics">ตรวจสอบ</button></nav></header>
 <main><div id="hmiToast" class="toast" aria-live="polite"></div>
 <section data-page="overview"><h2 class="page-title">ภาพรวมระบบ</h2><p class="page-intro">ค่าจาก ESP32 ตามเวลาจริง · ไม่มีการจำลองตัวเลขบนหน้าจอ</p>
@@ -395,8 +403,8 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
   <div class="panel graph-panel"><h3>ความเร็วลม · Wind RPM / Gust</h3>
     <canvas id="windGraph" class="graph" role="img" aria-label="กราฟ Wind RPM พร้อมเส้น limit และ Reed OPEN CLOSED square wave"></canvas>
     <div class="graph-legend"><span style="--c:#67d5d7"><i></i>RPM</span><span style="--c:#f4c27a"><i></i>Gust</span><span class="dashed" style="--c:#f2de82"><i></i>Reserved</span><span class="dashed" style="--c:#ff9e76"><i></i>Warning</span><span class="dashed" style="--c:#ff657a"><i></i>Critical</span></div>
-    <div class="graph-legend"><span style="--c:#55d6a9"><i></i>Reed OPEN</span><span style="--c:#bdacff"><i></i>Reed CLOSED</span><span>ON=1 / OFF=0</span></div>
-    <p class="graph-foot" id="windConfigState">Wind Limits: รอ Telemetry จาก ESP32</p><p class="graph-reed-status" id="windReedState">Reed: รอสถานะจาก ESP32</p>
+    <p class="swg-history-explain"><span data-lang="th">เส้นทึบ = ค่าที่ได้รับจริง · <span class="swg-history-dash">- - -</span> เส้นประ = เชื่อมข้ามช่องว่างเพื่อช่วยอ่านเท่านั้น ไม่ใช่ค่าที่วัดได้</span><span data-lang="en">Solid = observed values · <span class="swg-history-dash">- - -</span> dashed = visual bridge across NO DATA (not measured)</span></p><div class="graph-legend"><span style="--c:#55d6a9"><i></i>Reed OPEN</span><span style="--c:#bdacff"><i></i>Reed CLOSED</span><span>ON=1 / OFF=0</span></div>
+    <p class="graph-foot" id="swgHistoryWindGap" aria-live="off">ประวัติกราฟ: รอข้อมูลจริงจาก ESP32</p><p class="graph-foot" id="windConfigState">Wind Limits: รอ Telemetry จาก ESP32</p><p class="graph-reed-status" id="windReedState">Reed: รอสถานะจาก ESP32</p>
     <details class="graph-edit"><summary>เส้นเกณฑ์และการแสดงผลกราฟลม</summary>
       <div class="graph-checks"><label><input type="checkbox" data-gopt="wind.limits" checked> เส้น Limit ที่ ESP32 ยืนยัน</label><label><input type="checkbox" data-gopt="wind.reed" checked> Reed Square Wave</label><label><input type="checkbox" data-gopt="wind.gust" checked> Gust</label></div>
       <div class="graph-limits"><label>Reserved (RPM)<input type="number" step="any" min="0" data-glimit="wind.lsl" disabled title="Read-only: ESP32 confirmed values" placeholder="ยังไม่กำหนด"></label><label>Warning (RPM)<input type="number" step="any" min="0" data-glimit="wind.usl" disabled title="Read-only: ESP32 confirmed values" placeholder="ยังไม่กำหนด"></label><label>Critical (RPM)<input type="number" step="any" min="0" data-glimit="wind.emergency" disabled title="Read-only: ESP32 confirmed values" placeholder="ยังไม่กำหนด"></label></div>
@@ -406,8 +414,8 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
   <div class="panel graph-panel"><h3>อุณหภูมิ · Temperature °C</h3>
     <canvas id="tempGraph" class="graph" role="img" aria-label="กราฟ Temperature พร้อมเส้น limit และ Reed OPEN CLOSED square wave"></canvas>
     <div class="graph-legend"><span style="--c:#67d5d7"><i></i>Temp</span><span class="dashed" style="--c:#f2de82"><i></i>CLOSE</span><span class="dashed" style="--c:#ff9e76"><i></i>OPEN</span><span class="dashed" style="--c:#ff657a"><i></i>Reserved</span></div>
-    <div class="graph-legend"><span style="--c:#55d6a9"><i></i>Reed OPEN</span><span style="--c:#bdacff"><i></i>Reed CLOSED</span><span>ON=1 / OFF=0</span></div>
-    <p class="graph-foot" id="tempConfigState">Temperature Limits: รอ Telemetry จาก ESP32</p><p class="graph-reed-status" id="tempReedState">Reed: รอสถานะจาก ESP32</p>
+    <p class="swg-history-explain"><span data-lang="th">เส้นทึบ = ค่าที่ได้รับจริง · <span class="swg-history-dash">- - -</span> เส้นประ = เชื่อมข้ามช่องว่างเพื่อช่วยอ่านเท่านั้น ไม่ใช่ค่าที่วัดได้</span><span data-lang="en">Solid = observed values · <span class="swg-history-dash">- - -</span> dashed = visual bridge across NO DATA (not measured)</span></p><div class="graph-legend"><span style="--c:#55d6a9"><i></i>Reed OPEN</span><span style="--c:#bdacff"><i></i>Reed CLOSED</span><span>ON=1 / OFF=0</span></div>
+    <p class="graph-foot" id="swgHistoryTempGap" aria-live="off">ประวัติกราฟ: รอข้อมูลจริงจาก ESP32</p><p class="graph-foot" id="tempConfigState">Temperature Limits: รอ Telemetry จาก ESP32</p><p class="graph-reed-status" id="tempReedState">Reed: รอสถานะจาก ESP32</p>
     <details class="graph-edit"><summary>เส้นเกณฑ์และการแสดงผลกราฟอุณหภูมิ</summary>
       <div class="graph-checks"><label><input type="checkbox" data-gopt="temp.limits" checked> เส้น Limit ที่ ESP32 ยืนยัน</label><label><input type="checkbox" data-gopt="temp.reed" checked> Reed Square Wave</label></div>
       <div class="graph-limits"><label>CLOSE (°C)<input type="number" step="any" min="-55" max="125" data-glimit="temp.lsl" disabled title="Read-only: ESP32 confirmed values" placeholder="ยังไม่กำหนด"></label><label>OPEN (°C)<input type="number" step="any" min="-55" max="125" data-glimit="temp.usl" disabled title="Read-only: ESP32 confirmed values" placeholder="ยังไม่กำหนด"></label><label>Reserved (°C)<input type="number" step="any" min="-55" max="125" data-glimit="temp.emergency" disabled title="Read-only: ESP32 confirmed values" placeholder="ยังไม่กำหนด"></label></div>
@@ -477,7 +485,7 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 
 <!-- Keep hidden config group for protocol compatibility. Operator mode is handled exclusively on Control page. -->
 <div class="hidden-support"><div id="cfg_control"></div><button id="read_control"></button><button id="save_control"></button></div>
-<footer>SWG-DECODE Cloud HMI v2.7.1 · Firmware V0.7.19 · RF AUTO/MOTOR OFF · EMERGENCY RF Bench ต้องแยกมอเตอร์จริง · Safety ต้องทดสอบแยก</footer></main>
+<footer>SWG-DECODE Cloud HMI v2.8 · Firmware V0.7.19 · RF AUTO/MOTOR OFF · EMERGENCY RF Bench ต้องแยกมอเตอร์จริง · Safety ต้องทดสอบแยก</footer></main>
 <div class="sheet" id="modal" role="dialog" aria-modal="true" aria-label="เชื่อมต่อ HiveMQ"><div class="inner"><h2>เชื่อมต่อ HiveMQ Cloud</h2><p class="muted">เปิดอินเทอร์เน็ตก่อน · ESP32 ใช้ TLS 8883, Browser ใช้ WSS 8884/mqtt</p><label for="host">HiveMQ Host</label><input id="host" placeholder="xxxxxxxx.s1.eu.hivemq.cloud" autocomplete="off"><label for="device">Device ID</label><input id="device" value="umbrella-001" autocomplete="off"><label for="user">Dashboard MQTT Username</label><input id="user" autocomplete="username"><label for="pass">Dashboard MQTT Password</label><input id="pass" type="password" autocomplete="current-password"><p class="mini">เบราว์เซอร์จะจำ Host, Device ID และ Username เท่านั้น ไม่บันทึก Password</p><p id="connectError" class="notice error"></p><div class="form-actions"><button id="cancel">ยกเลิก</button><button id="connect" class="primary">เชื่อมต่อ</button></div><button id="disconnect" style="display:none;width:100%;margin-top:10px" class="danger">ตัดการเชื่อมต่อ</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.15.2/dist/mqtt.min.js"></script>
 <script>
@@ -516,9 +524,46 @@ window.addEventListener('resize',()=>{draw('windGraph',historyWind);draw('tempGr
   let activeDevice='';
   const MAX_SAMPLES=900;               // display buffer (was 90 ≈ 7 min)
   const HISTORY_MS=60*60*1000;         // keep last 60 min of RECEIVED telemetry on this phone
-  const histKey=d=>'swg-hmi-history-v13:'+(d||'umbrella-001');
+  const GAP_THRESHOLD_MS=20000;         // no telemetry longer than 20 sec = a genuine chart gap
+  const isPlaceholder=x=>x && x.rpm==null&&x.gust==null&&x.temp==null&&x.open==null&&x.closed==null;
+  const histKey=d=>'swg-hmi-history-v28:'+(d||'umbrella-001'); // preview has separate browser cache, rollback-safe
+  const legacyHistKey=d=>'swg-hmi-history-v13:'+(d||'umbrella-001');
+  function actualGaps(now){
+    const gaps=[];let prev=null;
+    for(const cur of samples){
+      if(!cur||!Number.isFinite(cur.receivedAt)||isPlaceholder(cur))continue;
+      if(prev&&cur.receivedAt-prev.receivedAt>GAP_THRESHOLD_MS){
+        gaps.push({start:prev.receivedAt,end:cur.receivedAt,duration:cur.receivedAt-prev.receivedAt});
+      }
+      prev=cur;
+    }
+    return gaps;
+  }
+  function formatDuration(ms){
+    const sec=Math.max(0,Math.floor(ms/1000));
+    return sec>=3600?Math.floor(sec/3600)+'h '+Math.floor(sec%3600/60)+'m':sec>=60?Math.floor(sec/60)+'m '+sec%60+'s':sec+'s';
+  }
+  function historyStatus(gaps,now){
+    const first=samples.find(v=>v&&!isPlaceholder(v));
+    const last=[...samples].reverse().find(v=>v&&!isPlaceholder(v));
+    const total=gaps.reduce((v,g)=>v+g.duration,0);
+    const live=!!client?.connected&&!!lastRx&&now-lastRx<=GAP_THRESHOLD_MS;
+    const tail=last?Math.max(0,now-last.receivedAt):0;
+    const lead=first?new Date(first.receivedAt).toLocaleTimeString('th-TH',{hour12:false}):null;
+    const end=last?new Date(last.receivedAt).toLocaleTimeString('th-TH',{hour12:false}):null;
+    const en=document.documentElement.dataset.swgLang==='en';
+    const summary=!last?(en?'No received sensor history in this browser':'ยังไม่มีข้อมูล Sensor ที่บันทึกไว้ในเบราว์เซอร์'):
+      (en?`Observed ${lead}–${end} · ${gaps.length} gap(s)`:`ข้อมูลที่รับจริง ${lead}–${end} · ช่วงขาด ${gaps.length} ครั้ง`)+
+      (gaps.length?` (${en?'total ':'รวม '}${formatDuration(total)}; ${en?'latest ':'ล่าสุด '}${formatDuration(gaps[gaps.length-1].duration)})`:'')+
+      (!live?(en?` · Live stale ${formatDuration(tail)}`:` · ตอนนี้ขาด Live ${formatDuration(tail)}`):' · Live');
+    for(const id of ['swgHistoryWindGap','swgHistoryTempGap']){
+      const node=el(id);if(!node)continue;
+      node.textContent=summary;
+      node.dataset.gap=(gaps.length||!live)?'yes':'no';
+    }
+  }
   function trimSamples(){const cut=Date.now()-HISTORY_MS;while(samples.length&&samples[0].receivedAt<cut)samples.shift();while(samples.length>MAX_SAMPLES)samples.shift();while(samples.length&&samples[0].rpm===null&&samples[0].temp===null&&samples[0].open===null&&samples[0].closed===null)samples.shift()}
-  function loadSamples(d){samples=[];try{const a=JSON.parse(localStorage.getItem(histKey(d))||'[]');if(Array.isArray(a))samples=a.filter(x=>x&&Number.isFinite(x.receivedAt))}catch(_){}trimSamples()}
+  function loadSamples(d){samples=[];try{const json=localStorage.getItem(histKey(d))||localStorage.getItem(legacyHistKey(d))||'[]';const a=JSON.parse(json);if(Array.isArray(a))samples=a.filter(x=>x&&Number.isFinite(x.receivedAt))}catch(_){}trimSamples()}
   let lastHistSave=0;
   function saveSamples(force){if(!activeDevice)return;const now=Date.now();if(!force&&now-lastHistSave<10000)return;lastHistSave=now;try{localStorage.setItem(histKey(activeDevice),JSON.stringify(samples))}catch(_){}}
   const defaults=()=>({wind:{limits:true,reed:true,gust:true,lsl:null,usl:null,emergency:null},temp:{limits:true,reed:true,lsl:null,usl:null,emergency:null}});
@@ -601,7 +646,8 @@ window.addEventListener('resize',()=>{draw('windGraph',historyWind);draw('tempGr
     const first=n?samples[0].receivedAt:now;
     const span=Math.max(60000,now-first);
     const xAt=i=>x0+Math.max(0,Math.min(1,(samples[i].receivedAt-(now-span))/span))*(x1-x0);
-    const fresh=!!lastRx && now-lastRx<=20000 && !!client?.connected;
+    const fresh=!!lastRx && now-lastRx<=GAP_THRESHOLD_MS && !!client?.connected;
+    const gaps=actualGaps(now);historyStatus(gaps,now);
     const cfg=settings[kind];
     const mainKey=kind==='wind'?'rpm':'temp';
     const values=[];
@@ -655,8 +701,14 @@ window.addEventListener('resize',()=>{draw('windGraph',historyWind);draw('tempGr
         for(let k=xa-(gapBottom-plotTop);k<xb;k+=7){c.moveTo(k,gapBottom);c.lineTo(k+(gapBottom-plotTop+6),plotTop-6)}c.stroke();c.restore();
         if(xb-xa>58){c.font='600 9.5px '+FONT;c.fillStyle='#7f98ad';c.textAlign='center';c.fillText(label,(xa+xb)/2,plotTop+10);c.textAlign='left'}
       };
-      for(let i=1;i<n;i++){const s=samples[i];if(s.rpm===null&&s.temp===null&&s.open===null&&s.closed===null&&s.gust===null)hatch(xAt(i-1),xAt(i),'ไม่มีข้อมูล')}
-      if(n&&!fresh)hatch(xAt(n-1),x1,'รอข้อมูล');
+      for(const g of gaps){
+        hatch(x0+(g.start-(now-span))/span*(x1-x0),
+              x0+(g.end-(now-span))/span*(x1-x0),'NO DATA');
+      }
+      if(n&&!fresh){
+        const last=[...samples].reverse().find(v=>v&&!isPlaceholder(v));
+        if(last)hatch(x0+(last.receivedAt-(now-span))/span*(x1-x0),x1,'STALE');
+      }
     }
     // Dashed limits have NO actuator/safety side effects.
     if(cfg.limits){
@@ -682,9 +734,20 @@ window.addEventListener('resize',()=>{draw('windGraph',historyWind);draw('tempGr
     }
     // Smooth trace split at data gaps (null samples), with glow and optional area fill.
     function segments(key){
-      const out=[];let cur=[];
-      for(let i=0;i<n;i++){const v=samples[i][key];if(!Number.isFinite(v)){if(cur.length)out.push(cur);cur=[];continue}cur.push({x:xAt(i),y:yAt(v),v})}
-      if(cur.length)out.push(cur);return out;
+      const out=[],bridges=[];let cur=[],lastReal=null;
+      for(let i=0;i<n;i++){
+        const v=samples[i][key],t=samples[i].receivedAt;
+        if(!Number.isFinite(v)){
+          if(cur.length)out.push(cur);cur=[];continue;
+        }
+        const pt={x:xAt(i),y:yAt(v),v,t};
+        // Never interpret the dashed visual connector as an actual measurement.
+        if(lastReal&&t-lastReal.t>GAP_THRESHOLD_MS)bridges.push([lastReal,pt]);
+        if(cur.length&&t-cur[cur.length-1].t>GAP_THRESHOLD_MS){out.push(cur);cur=[]}
+        cur.push(pt);lastReal=pt;
+      }
+      if(cur.length)out.push(cur);
+      return {out,bridges};
     }
     function pathOf(pts){
       c.moveTo(pts[0].x,pts[0].y);
@@ -693,7 +756,7 @@ window.addEventListener('resize',()=>{draw('windGraph',historyWind);draw('tempGr
       const l=pts[pts.length-1];c.lineTo(l.x,l.y);
     }
     function trace(key,color,thickness,fill){
-      const segs=segments(key);
+      const {out:segs,bridges}=segments(key);
       if(fill)for(const pts of segs){
         if(pts.length<2)continue;
         const g=c.createLinearGradient(0,plotTop,0,plotBottom);
@@ -705,6 +768,12 @@ window.addEventListener('resize',()=>{draw('windGraph',historyWind);draw('tempGr
       for(const pts of segs){
         c.save();c.shadowColor=hexA(color,.55);c.shadowBlur=fill?10:5;
         c.beginPath();pathOf(pts);c.strokeStyle=color;c.lineWidth=thickness;c.stroke();c.restore();
+      }
+      // A thin dashed connector spans only the two observed endpoints.
+      // NO samples are generated, saved, averaged, or sent anywhere.
+      for(const [a,b] of bridges){
+        c.save();c.setLineDash([4,6]);c.globalAlpha=.65;c.lineWidth=1.3;
+        c.strokeStyle=color;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();c.restore();
       }
       return segs;
     }
@@ -733,7 +802,8 @@ window.addEventListener('resize',()=>{draw('windGraph',historyWind);draw('tempGr
         for(let i=0;i<n;i++){
           const v=samples[i][key],x=xAt(i);
           if(v!==0&&v!==1){if(pts.length)pts.push(null);previous=null;continue}
-          pts.push({x,v});previous={x,v};
+          if(previous&&samples[i].receivedAt-previous.t>GAP_THRESHOLD_MS)pts.push(null);
+          pts.push({x,v});previous={x,v,t:samples[i].receivedAt};
         }
         if(previous && fresh)pts.push({x:x1,v:previous.v});
         // Filled ON regions + crisp square-wave outline.
@@ -817,8 +887,13 @@ window.addEventListener('resize',()=>{draw('windGraph',historyWind);draw('tempGr
     if(activeDevice!==dev){activeDevice=dev;loadSamples(dev);load()}
     const tval=t.temperature_corrected_c??t.temperature_c;
     const recv=Date.now();
-    if(samples.length && recv-samples[samples.length-1].receivedAt>20000){
-      samples.push({rpm:null,gust:null,temp:null,open:null,closed:null,conflict:false,receivedAt:recv-1});
+    const lastObserved=[...samples].reverse().find(v=>v&&!isPlaceholder(v));
+    if(lastObserved&&recv-lastObserved.receivedAt>GAP_THRESHOLD_MS){
+      // Boundary marker only, never a simulated sensor value.
+      // Retained for compatibility with previously saved chart histories.
+      if(!samples.length||!isPlaceholder(samples[samples.length-1])){
+        samples.push({rpm:null,gust:null,temp:null,open:null,closed:null,conflict:false,receivedAt:recv-1});
+      }
     }
     syncRealLimits(t);
     samples.push({rpm:asNumber(t.rpm),gust:asNumber(t.wind_gust_rpm),temp:asNumber(tval),
