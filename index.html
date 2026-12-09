@@ -1,4 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+#swg-ladder .ladder-timing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin:12px 0}
+#swg-ladder .ladder-time-card{border:1px solid #d0e2ea;border-radius:13px;padding:12px;background:#f8fcff}
+#swg-ladder .ladder-time-card strong{display:block;color:#204e69;font-size:13px}
+#swg-ladder .ladder-time-card .ladder-time-val{font-weight:800;font-size:16px;color:#236d83;margin:7px 0}
+#swg-ladder .ladder-time-card small{display:block;color:#55758a;line-height:1.55}
+#swg-ladder .ladder-time-card .ladder-time-status{color:#b35c22;font-weight:750}
+</style>
 <style id="swg-v28-history-display">
 .swg-history-explain{margin:8px 0 4px;color:#496981!important;font-size:11px!important;line-height:1.6}
 .swg-history-dash{font-size:16px;font-weight:800;letter-spacing:2px;color:#35aab3;vertical-align:middle}
@@ -484,6 +491,7 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 <div class="ladder-controls"><button type="button" id="ladder-snapshot">📷 Snapshot จาก Telemetry ล่าสุด</button><button type="button" id="ladder-live">▶ Live (ใช้ Telemetry เดิม)</button><button type="button" id="ladder-stop">■ Stop Monitor</button><span id="ladder-monitor-mode" class="ladder-label">STOPPED</span></div>
 <div class="ladder-summary"><div><small>ESP32 DATA</small><strong id="ladder-data-state">NO DATA</strong></div><div><small>FIRST BLOCKER</small><strong id="ladder-first-block">WAITING</strong></div><div><small>REQUESTED ACTION</small><strong id="ladder-intent">--</strong></div><div><small>ACTUAL RF</small><strong id="ladder-rf">NOT VERIFIED</strong></div></div>
 <div class="panel" style="padding:12px"><div class="ladder-key"><span><i class="ladder-swatch" style="background:#13a873"></i>POWER FLOW ON</span><span><i class="ladder-swatch" style="background:#9ab1bc"></i>OFF / NOT AVAILABLE</span><span><i class="ladder-swatch" style="background:#d94343"></i>FAULT</span><span><i class="ladder-swatch" style="background:#e99a21"></i>FORCED (not enabled)</span></div><div id="ladder-rungs" class="ladder-sheet" aria-label="PLC Ladder Monitor"></div><p class="ladder-lead">เส้นสีเขียวแสดงผลจาก Contact Monitor เท่านั้น ไม่ได้ยืนยันว่า ESP32 ส่ง RF หรือมอเตอร์เคลื่อนที่แล้ว การแสดง Ladder เป็น Diagnostic Projection ไม่ใช่สำเนา PLC Program 1:1</p></div>
+<div class="panel"><h3>TON / Timing Logic — อ้างอิง Firmware V0.7.19</h3><p class="ladder-lead">ค่า PT อ่านจาก Telemetry หากมี; ค่าในวงเล็บเป็นค่าเริ่มต้นจาก Source Code ไม่ใช่ค่าที่ตั้งไว้ใน ESP32 ปัจจุบัน ค่า ET และ DONE จะแสดง NOT AVAILABLE จนกว่า Firmware จะส่ง Diagnostic Snapshot จริง</p><div id="ladder-timing" class="ladder-timing-grid" aria-live="polite"><div>Waiting for Telemetry...</div></div></div>
 <div class="panel"><h3>Devices & Timers / อุปกรณ์และเวลา</h3><div style="overflow-x:auto"><table class="ladder-timer-table"><thead><tr><th>Device / Timer</th><th>Current Value</th><th>Diagnostic</th></tr></thead><tbody id="ladder-device-rows"><tr><td colspan="3">Waiting for Telemetry...</td></tr></tbody></table></div></div>
 <div class="panel"><h3>Fault & Command Trace</h3><div id="ladder-trace" class="ladder-callout">No data. Open Cloud connection and request a snapshot.</div><div class="ladder-controls"><button disabled type="button" title="รอ Firmware รองรับ Request–Response">Request Deep Diagnostics (FW pending)</button><button disabled type="button" title="ไม่เปิด Force ใน Preview">Force ON/OFF (FW pending)</button></div></div>
 </section>
@@ -2974,6 +2982,24 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
       ['CC1101 RF TX Running',s.rf,'Physical command not inferred from request'],
       ['MQTT',t.mqtt_connected,'ESP32 broker connection status']
     ];
+    // V0.7.19 source constants: tempOpenDelaySec=180, tempCloseDelaySec=300,
+    // windRecoverySec=300, autoRetryVerifySec=60, autoRetryGapSec=10,
+    // autoRetrySettleMs=500, EMERGENCY_HOLD_MS=3000.
+    // PT from telemetry only when exposed. ET/DONE are NOT exposed in normal telemetry.
+    const timers=[
+      ['T_TEMP_OPEN','Temperature Open Delay','temp_open_delay_sec',180,'s','High temperature while CLOSED; hotSince'],
+      ['T_TEMP_CLOSE','Temperature Close Delay','temp_close_delay_sec',300,'s','Low temperature while OPEN; coolSince'],
+      ['T_WIND_RECOVERY','Wind Critical Recovery','wind_recovery_seconds',300,'s','Wind below recovery threshold continuously'],
+      ['T_RETRY_VERIFY','AutoRetry Target Verify','auto_retry_verify_sec',60,'s','Wait for target Reed confirmation'],
+      ['T_RETRY_GAP','AutoRetry Retry Gap','auto_retry_gap_sec',10,'s','Delay between retry intents'],
+      ['T_REED_SETTLE','Reed Target Settle','auto_retry_settle_ms',500,'ms','Target Reed stable before confirmation'],
+      ['T_EMERGENCY_HOLD','Emergency RF Hold',null,3000,'ms','Server-validated 3-second hold; not a Force permission']
+    ];
+    $('ladder-timing').innerHTML=timers.map(([tag,label,key,defaultPt,unit,comment])=>{
+      const pt=key&&live&&num(t[key])!==null?num(t[key]):null;
+      const ptText=pt===null?'NOT AVAILABLE (source default '+defaultPt+' '+unit+')':pt+' '+unit+' (telemetry)';
+      return `<div class="ladder-time-card"><strong>${tag} · ${label}</strong><div class="ladder-time-val">PT: ${ptText}</div><small>ET: <span class="ladder-time-status">NOT AVAILABLE</span> · DONE: <span class="ladder-time-status">UNKNOWN</span></small><small>${comment}</small></div>`;
+    }).join('');
     $('ladder-device-rows').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]===null||r[1]===undefined?'NOT AVAILABLE':val(r[1])}</td><td>${r[2]}</td></tr>`).join('');
     $('ladder-trace').textContent=(live?'Telemetry received: '+new Date(stamp).toLocaleTimeString('th-TH'):'Telemetry STALE; disable live interpretation')+' | Safety: '+val(s.reason)+' | Requested: '+val(s.requested)+' | AutoRetry: '+val(s.phase)+' | RF tx running: '+val(s.rf)+' | Reed OPEN/CLOSED: '+val(s.open)+' / '+val(s.closed)+'. Note: diagnostic rendering only; not receiver ACK.';
   }
