@@ -57,6 +57,31 @@
 #swg-ladder .force-indicator{color:#b7730c;font-weight:800}
 @media(max-width:720px){#swg-ladder .ladder-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+
+<style id="force07-ladder-inline">
+#swg-ladder .ladder-rung svg text{font-family:system-ui,sans-serif}
+#swg-ladder .ladder-inline-hint{font-weight:800;color:#1b688b;font-size:12px;margin:8px 0}
+#swg-ladder .ladder-contact{touch-action:manipulation}
+#swg-ladder .ladder-contact.selected path{stroke:#ed9e18!important;stroke-width:5!important}
+#swg-ladder .ladder-force-sim{background:#f5fbff;border-color:#9ecae4}
+#swg-ladder #ladder-force-section{position:sticky;top:0;z-index:9;box-shadow:0 5px 18px #24597924;max-height:44vh;overflow-y:auto}
+#swg-ladder #ladder-force-section .ladder-force-real{display:none}
+#swg-ladder #ladder-force-section details[open] .ladder-force-real{display:block}
+#swg-ladder .ladder-force-sim .force-note{margin:4px 0 7px}
+#swg-ladder .ladder-force-sim .ladder-controls{margin:6px 0}
+#swg-ladder .force-selected{font-size:13px;color:#075983;font-weight:800}
+#swg-ladder .ladder-force-hint{padding:6px 9px;background:#e5f3fa;color:#23617f;border-radius:8px;font-size:12px}
+#swg-ladder .ladder-rung-title{line-height:1.4;flex-wrap:wrap}
+#swg-ladder .ladder-sheet{scrollbar-width:thin}
+#swg-ladder .ladder-rung{min-width:760px}
+@media(max-width:650px){
+ #swg-ladder #ladder-force-section{top:0;padding:9px 10px;margin:7px 0}
+ #swg-ladder .ladder-rung{min-width:780px}
+ #swg-ladder .ladder-rung-title{font-size:11px}
+ #swg-ladder .ladder-force-sim .force-note{font-size:11px}
+ #swg-ladder .ladder-controls button{padding:9px;font-size:12px}
+}
+</style>
 </head><body>
 <meta name="theme-color" content="#0b1728"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SWG HMI"><meta name="format-detection" content="telephone=no"><link rel="apple-touch-icon" href="data:image/png;base64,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">
 <title>SWG-DECODE | XPENG G6 · Cloud HMI v2.9 PLC Ladder PREVIEW</title>
@@ -515,18 +540,20 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 <div class="ladder-callout"><strong>ON-DEMAND DIAGNOSTICS:</strong> ใช้ MQTT Request/Response เฉพาะเมื่อเปิดหน้า Ladder หรือกด Snapshot · ค่า Timer ET/PT/DONE ต้องมาจาก ESP32 เท่านั้น · ต้องใช้ Firmware Diagnostics Patch ที่มาพร้อมชุดนี้ · Force จริง <strong>ยังไม่เปิด</strong> เพราะต้องตรวจวงจรป้องกันเครื่องจักรก่อน</div>
 <div class="ladder-controls"><button type="button" id="ladder-snapshot">📷 Diagnostic Snapshot จาก ESP32</button><button type="button" id="ladder-live">▶ Live Monitor (MQTT request)</button><button type="button" id="ladder-stop">■ Stop Monitor</button><span id="ladder-monitor-mode" class="ladder-label">STOPPED</span></div>
 <div class="ladder-summary"><div><small>ESP32 DATA</small><strong id="ladder-data-state">NO DATA</strong></div><div><small>FIRST BLOCKER</small><strong id="ladder-first-block">WAITING</strong></div><div><small>REQUESTED ACTION</small><strong id="ladder-intent">--</strong></div><div><small>ACTUAL RF</small><strong id="ladder-rf">NOT VERIFIED</strong></div><div><small>DS18B20 · LIVE °C</small><strong class="ladder-reading" id="ladder-live-temp">NOT AVAILABLE</strong></div><div><small>WIND · LIVE RPM</small><strong class="ladder-reading" id="ladder-live-wind">NOT AVAILABLE</strong></div><div><small>WIND · m/s (IF CALIBRATED)</small><strong class="ladder-reading" id="ladder-live-mps">NOT CONFIGURED</strong></div></div>
-<div class="panel" style="padding:12px"><div class="ladder-key"><span><i class="ladder-swatch" style="background:#13a873"></i>POWER FLOW ON</span><span><i class="ladder-swatch" style="background:#9ab1bc"></i>OFF / NOT AVAILABLE</span><span><i class="ladder-swatch" style="background:#d94343"></i>FAULT</span><span><i class="ladder-swatch" style="background:#e99a21"></i>FORCED CONTACT (SIMULATION)</span></div><div id="ladder-rungs" class="ladder-sheet" aria-label="PLC Ladder Monitor"></div><p class="ladder-lead">เส้นสีเขียวแสดงสภาวะ Contact ตาม Diagnostic จาก ESP32 ไม่ได้ยืนยันการเคลื่อนที่ของมอเตอร์หรือการรับสัญญาณ RF การแสดง Ladder เป็น Diagnostic Projection ไม่ใช่สำเนา PLC Program 1:1</p></div>
-<div class="panel"><h3>TON / Timing Logic — อ้างอิง Firmware V0.7.19</h3><p class="ladder-lead">PT / ET / DONE อ่านจาก Firmware Diagnostics เมื่อมีคำตอบครบ 2 ส่วน; ไม่มีคำตอบจะแสดง NOT AVAILABLE โดยไม่จำลองเวลา</p><div id="ladder-timing" class="ladder-timing-grid" aria-live="polite"><div>Waiting for Telemetry...</div></div></div>
-<div class="panel"><h3>Devices & Timers / อุปกรณ์และเวลา</h3><div style="overflow-x:auto"><table class="ladder-timer-table"><thead><tr><th>Device / Timer</th><th>Current Value</th><th>Diagnostic</th></tr></thead><tbody id="ladder-device-rows"><tr><td colspan="3">Waiting for Telemetry...</td></tr></tbody></table></div></div>
-<div class="panel"><h3>Fault & Command Trace</h3><div id="ladder-trace" class="ladder-callout">เชื่อมต่อ HiveMQ แล้วกด Snapshot เพื่ออ่าน Diagnostic จาก ESP32 โดยตรง</div><div class="ladder-controls"><button disabled type="button" title="รอ Firmware รองรับ Request–Response">Request enabled via Snapshot above</button><button disabled type="button" title="ไม่เปิด Force ใน Preview">Force ON/OFF (INTERLOCK REQUIRED)</button></div></div>
-
-<div class="panel" id="ladder-force-section"><h3>PLC FORCE · Engineering / Emergency Bypass</h3>
-<div class="ladder-force-sim"><strong>Contact Force ON / OFF · DIAGNOSTIC SIMULATION</strong><p class="force-note">คลิก Contact ใน Ladder เพื่อเลือก แล้วกด Force ON / OFF / Release · เปลี่ยนผลในภาพ Ladder เท่านั้น <b>ไม่เขียนค่าทับ Sensor จริง และไม่เปลี่ยน Safety Logic ใน ESP32</b> · Contact Forced แสดงสีส้ม</p>
-<div class="ladder-controls"><span class="ladder-label" id="ladder-force-selected">SELECT A CONTACT</span><button type="button" id="ladder-force-on">Force ON</button><button type="button" id="ladder-force-off">Force OFF</button><button type="button" id="ladder-force-release">Release</button><button type="button" id="ladder-force-release-all">Release All</button></div><p class="mini" id="ladder-sim-status">ต้องอยู่ใน EMERGENCY Mode จาก ESP32 ก่อนจึงใช้ Force Simulation ได้</p></div>
-<div class="ladder-force-real" id="ladder-real-force"><strong>LIVE RF OUTPUT FORCE · EMERGENCY ONLY</strong><p class="force-note">ใช้คำสั่ง Emergency RF เดิมของ Firmware ผ่าน <code>/api/hold/start</code> และ <code>/api/manual</code> โดย <b>กดค้างต่อเนื่อง 3 วินาที</b> · ไม่สามารถ Force ข้าม Server Hold · การส่ง RF ไม่มี Receiver ACK และ STOP ไม่ยืนยันว่ามอเตอร์หยุด</p>
+<div class="panel" style="padding:12px"><div class="ladder-key"><span><i class="ladder-swatch" style="background:#13a873"></i>POWER FLOW ON</span><span><i class="ladder-swatch" style="background:#9ab1bc"></i>OFF / NOT AVAILABLE</span><span><i class="ladder-swatch" style="background:#d94343"></i>FAULT</span><span><i class="ladder-swatch" style="background:#e99a21"></i>FORCED CONTACT (SIMULATION)</span></div><div class="panel" id="ladder-force-section"><h3>PLC FORCE · แตะ Contact แล้วเลือก ON / OFF</h3>
+<div class="ladder-force-sim"><strong>Contact Force ON / OFF · ESP32 DIAGNOSTIC FORCE</strong><details><summary style="font-size:12px;color:#336882;cursor:pointer">รายละเอียด Force / Safety</summary><p class="force-note">แตะ Contact/Coil บน Ladder เพื่อ Force ON/OFF · ค่า Force ถูกเก็บใน RAM ของ ESP32 60 วินาที <b>มีผลเฉพาะ Diagnostic ไม่แก้ Sensor, Safety หรือ RF Output จริง</b></p></details>
+<div class="ladder-controls"><span class="ladder-label" id="ladder-force-selected">SELECT A CONTACT</span><button type="button" id="ladder-force-on">Force ON</button><button type="button" id="ladder-force-off">Force OFF</button><button type="button" id="ladder-force-release">Release</button><button type="button" id="ladder-force-release-all">Release All</button></div><p class="mini" id="ladder-sim-status">ต้องเชื่อม Local AP และอยู่ใน EMERGENCY Mode จึง Force Diagnostic บน ESP32 ได้</p></div>
+<details><summary style="cursor:pointer;font-size:12px;color:#315977">Emergency RF output controls (Local AP only)</summary><div class="ladder-force-real" id="ladder-real-force"><strong>EMERGENCY RF OUTPUT · EXISTING HOLD 3s (SEPARATE FROM LADDER FORCE)</strong><p class="force-note">ใช้คำสั่ง Emergency RF เดิมของ Firmware ผ่าน <code>/api/hold/start</code> และ <code>/api/manual</code> โดย <b>กดค้างต่อเนื่อง 3 วินาที</b> · ไม่สามารถ Force ข้าม Server Hold · การส่ง RF ไม่มี Receiver ACK และ STOP ไม่ยืนยันว่ามอเตอร์หยุด</p>
 <label class="force-note"><input id="ladder-force-ack" type="checkbox"> ยืนยันว่าทดสอบกับ Receiver ที่แยกออกจากมอเตอร์/หลังคาจริง และมีวิธีตัดกำลังอิสระ</label>
 <div class="ladder-controls"><button type="button" class="ladder-force-physical" data-direction="OPEN" id="ladder-force-rf-open" disabled>HOLD 3s · FORCE OPEN RF</button><button type="button" class="ladder-force-physical" data-direction="CLOSE" id="ladder-force-rf-close" disabled>HOLD 3s · FORCE CLOSE RF</button><button type="button" class="force-stop" id="ladder-force-rf-stop" disabled>Cancel pending RF frames</button></div>
-<div class="mini" id="ladder-force-real-state">LIVE RF LOCKED — requires local AP, EMERGENCY Mode, explicit confirmation and 3-second hold</div></div></div>
+<div class="mini" id="ladder-force-real-state">LIVE RF LOCKED — requires local AP, EMERGENCY Mode, explicit confirmation and 3-second hold</div></div></details></div>
+<div class="ladder-inline-hint">↔ เลื่อน Ladder ซ้าย–ขวาเพื่อดูทุก Contact · แตะ Contact เพื่อ Force</div>
+<div id="ladder-rungs" class="ladder-sheet" aria-label="PLC Ladder Monitor"></div><p class="ladder-lead">เส้นสีเขียวแสดงสภาวะ Contact ตาม Diagnostic จาก ESP32 ไม่ได้ยืนยันการเคลื่อนที่ของมอเตอร์หรือการรับสัญญาณ RF การแสดง Ladder เป็น Diagnostic Projection ไม่ใช่สำเนา PLC Program 1:1</p></div>
+<div class="panel"><h3>TON / Timing Logic — อ้างอิง Firmware V0.7.19</h3><p class="ladder-lead">PT / ET / DONE อ่านจาก Firmware Diagnostics เมื่อมีคำตอบครบ 2 ส่วน; ไม่มีคำตอบจะแสดง NOT AVAILABLE โดยไม่จำลองเวลา</p><div id="ladder-timing" class="ladder-timing-grid" aria-live="polite"><div>Waiting for Telemetry...</div></div></div>
+<div class="panel"><h3>Devices & Timers / อุปกรณ์และเวลา</h3><div style="overflow-x:auto"><table class="ladder-timer-table"><thead><tr><th>Device / Timer</th><th>Current Value</th><th>Diagnostic</th></tr></thead><tbody id="ladder-device-rows"><tr><td colspan="3">Waiting for Telemetry...</td></tr></tbody></table></div></div>
+<div class="panel"><h3>Fault & Command Trace</h3><div id="ladder-trace" class="ladder-callout">เชื่อมต่อ HiveMQ แล้วกด Snapshot เพื่ออ่าน Diagnostic จาก ESP32 โดยตรง</div><div class="ladder-controls"><button disabled type="button" title="รอ Firmware รองรับ Request–Response">Request enabled via Snapshot above</button></div></div>
+
+
 </section>
 <section data-page="diagnostics" hidden><h2 class="page-title">ตรวจสอบการเชื่อมต่อ</h2><p class="page-intro">แยกสถานะ Browser → HiveMQ → ESP32 → ACK เพื่อหาต้นเหตุได้เร็ว</p>
 <div class="panel"><h2>การเชื่อมต่อและการยืนยันคำสั่ง</h2><div class="grid"><div class="card compact"><small>ESP32 Online</small><strong id="deviceState">--</strong></div><div class="card compact"><small>Last Command ACK</small><strong id="ack">--</strong></div><div class="card compact"><small>Last Telemetry</small><strong id="lastData">--</strong></div><div class="card compact"><small>MQTT Base Topic</small><strong id="topic">--</strong></div></div></div>
@@ -2952,62 +2979,175 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
  const invalidate=(s)=>{diag=null;received=0;fail=s;draw();};
 
 
+
  const forceSim=new Map();let selectedForce=null,lastMode=null,receivedPerf=0;
  const localApForce=location.hostname==='192.168.4.1';
- function forceSimAllowed(){return !!(diag && Date.now()-received<7000 && diag.mode==='EMERGENCY')}
- function forceRealAllowed(){return !!(forceSimAllowed() && localApForce && $('ladder-force-ack')?.checked)}
+ const forceSimAllowed=()=>!!(localApForce&&diag&&Date.now()-received<7000&&diag.mode==='EMERGENCY'&&diag.force_diag_only===true);
+ const forceRealAllowed=()=>!!(forceSimAllowed()&&$('ladder-force-ack')?.checked);
+ function updateForceMode(d){
+   if(d&&d.mode!==lastMode){selectedForce=null;lastMode=d.mode}
+   forceSim.clear();
+   if(d?.mode==='EMERGENCY'&&d.forced&&typeof d.forced==='object'){
+     for(const [k,v] of Object.entries(d.forced))if(typeof v==='boolean'&&k in info)forceSim.set(k,v);
+   }
+ }
  function refreshForceButtons(){
-   const eligible=forceSimAllowed(), physical=forceRealAllowed();
-   for(const id of ['ladder-force-on','ladder-force-off','ladder-force-release']){const e=$(id);if(e)e.disabled=!eligible||!selectedForce}
-   const all=$('ladder-force-release-all');if(all)all.disabled=!forceSim.size;
-   for(const id of ['ladder-force-rf-open','ladder-force-rf-close']){const e=$(id);if(e)e.disabled=!physical}const stopEl=$('ladder-force-rf-stop');if(stopEl)stopEl.disabled=!localApForce
-   set('ladder-force-selected',selectedForce?selectedForce+' · ACTUAL '+text(getMeasuredState(diag)[selectedForce]):'SELECT A CONTACT');
-   set('ladder-sim-status',eligible ? 'Diagnostic Force: '+(forceSim.size ? [...forceSim].map(([k,v])=>k+'='+v).join(' · '):'NO CONTACT FORCED') : 'LOCKED · ESP32 must report fresh EMERGENCY mode');
-   const status=$('ladder-force-real-state');if(status && !status.dataset.busy) status.textContent=localApForce ? (physical?'READY: physically isolated test only · HOLD button 3 seconds':'LOCKED: EMERGENCY + checkbox required'):'CLOUD PREVIEW: physical RF Force only available on local AP 192.168.4.1/ladder';
+   const eligible=forceSimAllowed(),physical=forceRealAllowed();
+   for(const id of ['ladder-force-on','ladder-force-off','ladder-force-release']){
+     const e=$(id);if(e)e.disabled=!eligible||!selectedForce;
+   }
+   const all=$('ladder-force-release-all');if(all)all.disabled=!localApForce||!forceSim.size;
+   for(const id of ['ladder-force-rf-open','ladder-force-rf-close']){const e=$(id);if(e)e.disabled=!physical;}
+   const stopEl=$('ladder-force-rf-stop');if(stopEl)stopEl.disabled=!localApForce;
+   set('ladder-force-selected',selectedForce?'SELECTED '+selectedForce+' · SENSOR '+text(getMeasuredState(diag)[selectedForce]):'TAP CONTACT ON LADDER');
+   set('ladder-sim-status',!localApForce?'CLOUD MONITOR: Force only from Local AP 192.168.4.1/ladder':eligible? 'ESP32 DIAG FORCE: '+(forceSim.size?[...forceSim].map(([k,v])=>k+'='+(v?'ON':'OFF')).join(' · '):'NONE')+' · TTL '+Math.ceil((diag?.force_remaining_ms||0)/1000)+'s':'LOCKED · requires fresh EMERGENCY snapshot');
+   const status=$('ladder-force-real-state');if(status&&!status.dataset.busy)status.textContent=localApForce?(physical?'READY · 3s hold · disconnected receiver ONLY':'LOCKED: EMERGENCY + acknowledgement required'):'CLOUD PREVIEW: physical controls unavailable';
  }
- function updateForceMode(d){if(d && d.mode!==lastMode){forceSim.clear();selectedForce=null;lastMode=d.mode}}
  $('ladder-rungs').addEventListener('click',e=>{
-   const contact=e.target.closest('[data-force-key]');if(!contact)return;
-   selectedForce=contact.dataset.forceKey;refreshForceButtons();
+   const c=e.target.closest('[data-force-key]');if(!c)return;
+   selectedForce=c.dataset.forceKey; refreshForceButtons();
+   const f=$('ladder-force-selected'); if(f)f.classList.add('force-selected');
  });
- for(const [id,val] of [['ladder-force-on',true],['ladder-force-off',false]]){
-   $(id).addEventListener('click',()=>{if(!forceSimAllowed()||!selectedForce)return;forceSim.set(selectedForce,val);draw()})
+ async function forceApi(data){
+   const r=await fetch('/api/ladder/force',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data),credentials:'same-origin',cache:'no-store'});
+   let j;try{j=await r.json()}catch(_){throw Error('INVALID RESPONSE '+r.status)}
+   if(!r.ok||!j.ok)throw Error(j.error||'HTTP '+r.status);
+   return j;
  }
- $('ladder-force-release').addEventListener('click',()=>{if(!selectedForce)return;forceSim.delete(selectedForce);draw()});
- $('ladder-force-release-all').addEventListener('click',()=>{forceSim.clear();selectedForce=null;draw()});
+ async function refreshDiagNow(){
+   const r=await fetch('/api/ladder/diag',{cache:'no-store',credentials:'same-origin'});
+   if(!r.ok)throw Error('DIAG HTTP '+r.status);
+   const d=await r.json();if(d.schema!==1||!d.timers)throw Error('MISSING DIAGNOSTIC DATA');
+   diag=d;received=Date.now();receivedPerf=performance.now();lastSnap=received;
+   fail='LIVE ESP32';draw();
+ }
+ let forceBusy=false;
+ async function forceAction(op,value){
+   if(forceBusy)return;
+   if(op!=='release_all'&&!forceSimAllowed())return;
+   if(op!=='release_all'&&!selectedForce)return;
+   forceBusy=true;
+   try{
+     const body=op==='release_all'?{op}:{op,key:selectedForce};
+     if(op==='set')body.value=value?'1':'0';
+     await forceApi(body);await refreshDiagNow();
+     set('ladder-sim-status','FORCE ACK FROM ESP32 · '+op+(selectedForce?' · '+selectedForce:''));
+   }catch(err){set('ladder-sim-status','FORCE FAILED: '+err.message)}
+   finally{forceBusy=false;refreshForceButtons()}
+ }
+ $('ladder-force-on').addEventListener('click',()=>forceAction('set',true));
+ $('ladder-force-off').addEventListener('click',()=>forceAction('set',false));
+ $('ladder-force-release').addEventListener('click',()=>forceAction('release'));
+ $('ladder-force-release-all').addEventListener('click',()=>forceAction('release_all'));
  $('ladder-force-ack').addEventListener('change',refreshForceButtons);
  let held=null;
- async function forcePost(url,data){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data),cache:'no-store',credentials:'same-origin'});const v=await r.text();if(!r.ok)throw Error('HTTP '+r.status+' '+v);return v}
- function heldCancel(){if(!held)return;held.cancelled=true;clearTimeout(held.timer);held=null;forcePost('/api/hold/cancel',{}).catch(()=>{});const e=$('ladder-force-real-state');if(e){e.dataset.busy='';e.textContent='HOLD CANCELLED · no new RF command'}}
- // Existing firmware API performs its own nonce + 3s elapsed validation.
- // Nothing is published when the button is released early.
+ async function forcePost(url,data){
+   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data),cache:'no-store',credentials:'same-origin'});
+   const v=await r.text();if(!r.ok)throw Error('HTTP '+r.status+' '+v);return v;
+ }
+ function heldCancel(){
+   if(!held)return;held.cancelled=true;clearTimeout(held.timer);held=null;
+   forcePost('/api/hold/cancel',{}).catch(()=>{});
+   const e=$('ladder-force-real-state');if(e){e.dataset.busy='';e.textContent='HOLD CANCELLED · NO NEW RF COMMAND'}
+ }
  for(const btn of document.querySelectorAll('.ladder-force-physical')){
    btn.addEventListener('pointerdown',async e=>{
      if(!forceRealAllowed()||held)return;
      e.preventDefault();btn.setPointerCapture(e.pointerId);
-     const action=btn.dataset.direction,session={action,nonce:null,timer:null,cancelled:false,ready:false};held=session;
-     const status=$('ladder-force-real-state');status.dataset.busy='1';status.textContent='HOLD CONTINUOUSLY 3 SECONDS: '+action;
+     const action=btn.dataset.direction,session={action,nonce:null,timer:null,cancelled:false};held=session;
+     const status=$('ladder-force-real-state');status.dataset.busy='1';status.textContent='HOLD 3 SECONDS: '+action;
      try{
        const v=JSON.parse(await forcePost('/api/hold/start',{action}));
-       if(held!==session||session.cancelled){await forcePost('/api/hold/cancel',{}).catch(()=>{});return}
-       if(typeof v.nonce!=='number')throw Error('NO_NONCE');session.nonce=String(v.nonce);
+       if(held!==session||session.cancelled){await forcePost('/api/hold/cancel',{}).catch(()=>{});return;}
+       if(typeof v.nonce!=='number')throw Error('NO NONCE');session.nonce=String(v.nonce);
        session.timer=setTimeout(async()=>{
          if(held!==session||session.cancelled||!forceRealAllowed())return heldCancel();
-         held=null;status.textContent='RF COMMAND REQUEST SENT · awaiting firmware response';
-         try{const msg=await forcePost('/api/manual',{action,nonce:session.nonce});status.textContent='ESP32: '+msg}
+         held=null;status.textContent='RF COMMAND REQUEST SENT';
+         try{status.textContent='ESP32: '+await forcePost('/api/manual',{action,nonce:session.nonce})}
          catch(err){status.textContent='REJECTED: '+err.message}
          finally{status.dataset.busy='';request()}
        },3150);
-     }catch(err){heldCancel();status.textContent='HOLD START ERROR: '+err.message}
+     }catch(err){heldCancel();status.textContent='HOLD ERROR: '+err.message}
    });
-   for(const evt of ['pointerup','pointercancel','lostpointercapture','pointerleave']) btn.addEventListener(evt,()=>{if(held)heldCancel()});
+   for(const evt of ['pointerup','pointercancel','lostpointercapture','pointerleave'])btn.addEventListener(evt,()=>{if(held)heldCancel()});
    btn.addEventListener('click',e=>e.preventDefault());
  }
  $('ladder-force-rf-stop').addEventListener('click',async()=>{
    if(!localApForce)return;
-   const e=$('ladder-force-real-state');e.textContent='Requesting RF frame cancel (NOT guaranteed motor STOP)';
-   try{e.textContent='ESP32: '+await forcePost('/api/manual',{action:'STOP'})}catch(err){e.textContent='ERROR: '+err.message}request();
+   const e=$('ladder-force-real-state');e.textContent='Cancelling queued RF frames (not motor stop)';
+   try{e.textContent='ESP32: '+await forcePost('/api/manual',{action:'STOP'})}catch(err){e.textContent='ERROR: '+err.message}
+   request();
  });
+
+ function fmtCompactMs(v){
+   if(v==null||!Number.isFinite(v))return 'N/A';
+   if(v>=60000)return Math.floor(v/60000)+'m '+Math.floor((v%60000)/1000)+'s';
+   if(v>=1000)return (v/1000).toFixed(v<10000?1:0)+'s';
+   return Math.round(v)+'ms';
+ }
+ function timerLive(t){
+   if(!t||typeof t.pt!=='number'||typeof t.et!=='number')return {label:'NO DATA',detail:'PT -- · ET --',done:null};
+   const elapsed=performance.now()-receivedPerf;
+   const fresh=enabled&&elapsed>=0&&elapsed<6000&&Date.now()-received<7000;
+   const remain=Math.max(0,typeof t.remaining==='number'?t.remaining:t.pt-t.et);
+   const estimated=t.en&&!t.done&&fresh&&elapsed>=0;
+   const left=estimated?Math.max(0,remain-elapsed):remain;
+   const age=Date.now()-received;
+   if(age>7000)return {label:'STALE',detail:'PT '+fmtCompactMs(t.pt)+' · ET '+fmtCompactMs(t.et),done:null};
+   const label=t.done?'DONE / 0s':!t.en?'IDLE':fmtCompactMs(left)+' LEFT'+(estimated?' ~':'');
+   const detail='PT '+fmtCompactMs(t.pt)+' · ET '+fmtCompactMs(t.et);
+   return {label,detail,done:!!t.done};
+ }
+ function contactLive(key,d){
+   if(!d)return 'NO DATA';
+   const num=(v,p=1)=>typeof v==='number'&&Number.isFinite(v)?v.toFixed(p):'--';
+   const time=(name)=>timerLive(d.timers?.[name]);
+   switch(key){
+    case 'rtc':return d.rtc?'RTC VALID':'RTC INVALID';
+    case 'schedule':return d.schedule?'IN WINDOW':'OUT OF WINDOW';
+    case 'mode':return 'MODE '+(d.mode||'?');
+    case 'emergency':return 'MODE '+(d.mode||'?');
+    case 'reed':case 'reed_conflict':return d.reed_conflict?'REED CONFLICT':'REED NORMAL';
+    case 'open':return d.reed_open?'REED OPEN END':'NOT AT OPEN';
+    case 'closed':return d.reed_closed?'REED CLOSED END':'NOT AT CLOSED';
+    case 'cpr':return d.cpr?'CPR CALIBRATED':'CPR NOT SET';
+    case 'approved':return d.wind_approved?'WIND APPROVED':'NOT APPROVED';
+    case 'wind':return d.wind_age_ms>5000?'WIND SAMPLE STALE':num(d.wind_rpm)+' / '+num(d.gust_rpm)+' RPM';
+    case 'critical':return num(d.wind_rpm)+' RPM / '+num(d.wind_critical)+' LIMIT';
+    case 'tvalid':return num(d.temp_c,2)+'°C DS18B20';
+    case 'hot':return num(d.temp_c,1)+'°C ≥ '+num(d.temp_open,1)+'°C';
+    case 'cool':return num(d.temp_c,1)+'°C ≤ '+num(d.temp_close,1)+'°C';
+    case 'hotDone':return 'T01 '+time('temp_open').label;
+    case 'coolDone':return 'T02 '+time('temp_close').label;
+    case 'retry':return d.retry_phase||'NO RETRY';
+    case 'settled':return 'T06 '+time('reed_settle').label;
+    case 'rf':return d.rf_tx_running?'RF TX RUNNING':'RF TX IDLE';
+    default:return 'ESP32 SIGNAL';
+   }
+ }
+ function timerRung(k,label,note,d){
+   const t=d?.timers?.[k]; const tm=timerLive(t),ON=t?.en===true,done=t?.done===true;
+   const wire=ON?G:O,box=done?G:ON?'#cf8513':O;
+   const labelText=esc(tm.label), detailText=esc(tm.detail);
+   const svg=`<svg viewBox="0 0 900 140" role="img" aria-label="${esc(label)} timer on Ladder">
+     <path d="M22 5V135 M885 5V135" stroke="#a2bfcd" stroke-width="2"/>
+     <path d="M22 63H170" stroke="${wire}" stroke-width="4"/>
+     <path d="M170 45V81 M195 45V81" stroke="${wire}" stroke-width="4"/>
+     <path d="M195 63H365" stroke="${wire}" stroke-width="4"/>
+     <rect x="365" y="15" width="330" height="106" rx="12" fill="#f0f9fc" stroke="${box}" stroke-width="3"/>
+     <text x="390" y="37" fill="#295775" font-size="14" font-weight="700">TON · ${esc(label)}</text>
+     <text x="390" y="60" fill="#1e5774" font-size="13">${detailText}</text>
+     <text x="390" y="91" fill="${box}" font-size="22" font-weight="800">${labelText}</text>
+     <text x="390" y="109" fill="#53758b" font-size="11">ESP32 PT / ET · ${ON?'EN = ON':'EN = OFF'}</text>
+     <path d="M695 63H792" stroke="${ON?G:O}" stroke-width="4"/>
+     <path d="M800 42Q780 63 800 84 M835 42Q855 63 835 84" stroke="${done?G:O}" fill="none" stroke-width="4"/>
+     <path d="M847 63H885" stroke="${done?G:O}" stroke-width="4"/>
+     <text x="182" y="28" text-anchor="middle" fill="#34566b" font-size="12">EN</text>
+     <text x="817" y="29" text-anchor="middle" fill="#34566b" font-size="11">Q/DONE</text>
+     <text x="817" y="112" text-anchor="middle" fill="${done?G:R}" font-size="12">${t?(done?'ON':'OFF'):'N/A'}</text>
+    </svg>`;
+   return `<div class="ladder-rung"><div class="ladder-rung-title"><span>${esc(label)} · ${esc(note)}</span><span>${esc(tm.label)} · ${esc(tm.detail)}</span></div>${svg}</div>`;
+ }
 
  function getMeasuredState(d){
    if(!d)return Object.fromEntries(Object.keys(info).map(x=>[x,null]));
@@ -3032,27 +3172,32 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
  function rung(name,inputs,coil,coilValue,note){
    const W=900,Y=68,dx=inputs.length>6?104:115,left=22,coilX=820;let x0=left,power=true,hasUnknown=false,svg='';
    const lbl=(x,y,s,size=11,color='#244966')=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" fill="${color}">${esc(s)}</text>`;
-   svg+=`<path d="M${left} 7V125 M885 7V125" stroke="#a2bfcd" stroke-width="2" fill="none"/>`;
+   svg+=`<path d="M${left} 7V150 M885 7V150" stroke="#a2bfcd" stroke-width="2" fill="none"/>`;
    for(let i=0;i<inputs.length;i++){
      const c=inputs[i],x=left+dx*i+dx/2,cond=c.v===null?null:(c.nc?!c.v:!!c.v),flow=power&&!hasUnknown;
      svg+=`<path d="M${x0} ${Y} H${x-15}" stroke="${flow?G:O}" stroke-width="3.5" fill="none"/>`;
      // Conducting contact gets GREEN bars; failing contact gets RED bars inside as requested.
      const forced=forceSim.has(c.key),contactColor=forced?'#dd8a19':cond==null?O:cond?G:R;
-     svg+=`<g class="ladder-contact" data-force-key="${esc(c.key)}"><path d="M${x-11} ${Y-14}V${Y+14} M${x+11} ${Y-14}V${Y+14}" stroke="${contactColor}" stroke-width="4" stroke-linecap="round"/>`;
+     svg+=`<g class="ladder-contact ${selectedForce===c.key?'selected':''}" data-force-key="${esc(c.key)}"><path d="M${x-11} ${Y-14}V${Y+14} M${x+11} ${Y-14}V${Y+14}" stroke="${contactColor}" stroke-width="4" stroke-linecap="round"/>`;
      if(c.nc)svg+=`<path d="M${x-12} ${Y+14} L${x+12} ${Y-14}" stroke="${contactColor}" stroke-width="2"/>`;
      svg+=`<rect x="${x-19}" y="${Y-22}" width="38" height="44" fill="transparent"/></g>`;
      svg+=`<path d="M${x+14} ${Y}H${x+dx/2}" stroke="${flow&&cond===true?G:O}" stroke-width="3.5"/>`;
-     svg+=lbl(x,22,c.key,10)+lbl(x,112,forced?'F '+(c.v?'ON':'OFF'):cond==null?'N/A':cond?'ON':'OFF',12,contactColor);
+     svg+=lbl(x,20,c.key,11)+lbl(x,109,forced?'FORCE '+(c.v?'ON':'OFF'):cond==null?'N/A':cond?'ON':'OFF',11,contactColor);
+     const detail=contactLive(c.key,diag&&Date.now()-received<7000?diag:null);
+     svg+=lbl(x,128,detail.length>24?detail.slice(0,24):detail,10,forced?'#bd7513':'#356079');
      x0=x+dx/2;if(cond===null)hasUnknown=true;power=power&&cond===true;
    }
    const energised=power&&!hasUnknown;
    svg+=`<path d="M${x0} ${Y}H${coilX-24}" stroke="${energised?G:O}" stroke-width="3.5" fill="none"/>`;
-   const color=coilValue==null?O:coilValue?G:O;
-   svg+=`<path d="M${coilX-16} ${Y-18}Q${coilX-36} ${Y} ${coilX-16} ${Y+18} M${coilX+16} ${Y-18}Q${coilX+36} ${Y} ${coilX+16} ${Y+18}" stroke="${color}" stroke-width="4" fill="none"/>`;
+   const coilKey={"OPEN PERMIT":"coilOpenPermit","REQUEST OPEN":"coilOpenReq","REQUEST CLOSE":"coilCloseReq","SAFE RETRACT":"coilRetract","VERIFY PASS":"coilVerify","RF TX RUNNING":"coilRF"}[coil];
+   const coilForced=coilKey&&forceSim.has(coilKey);
+   if(coilForced)coilValue=forceSim.get(coilKey);
+   const color=coilForced?'#dd8a19':coilValue==null?O:coilValue?G:O;
+   svg+=`<g class="ladder-contact ${selectedForce===coilKey?'selected':''}" data-force-key="${esc(coilKey||'')}"><path d="M${coilX-16} ${Y-18}Q${coilX-36} ${Y} ${coilX-16} ${Y+18} M${coilX+16} ${Y-18}Q${coilX+36} ${Y} ${coilX+16} ${Y+18}" stroke="${color}" stroke-width="4" fill="none"/><rect x="${coilX-34}" y="${Y-26}" width="68" height="52" fill="transparent"/></g>`;
    svg+=`<path d="M${coilX+22} ${Y} H885" stroke="${energised&&coilValue===true?G:O}" stroke-width="3.5"/>`;
-   svg+=lbl(coilX,22,coil,11)+lbl(coilX,112,coilValue===null?'UNKNOWN':coilValue?'ON':'OFF',11,color);
-   const mismatch=coilValue===true&&!energised;
-   return `<div class="ladder-rung"><div class="ladder-rung-title"><span>${esc(name)}</span><span>${esc(note)}${mismatch?' · CHECK ACTUAL LOGIC PATH':''}</span></div><svg viewBox="0 0 ${W} 128" aria-label="${esc(name)}"><title>${esc(name)} · ${esc(note)}</title>${svg}</svg><div class="swg-ladder-comments">${inputs.map(v=>`<span title="${esc(info[v.key]||v.key)}"><b>${esc(v.key)}</b> ${esc(info[v.key]||'Logic state')}${forceSim.has(v.key)?' · <b class="force-indicator">SIM FORCE</b>':''}</span>`).join('')}</div></div>`;
+   svg+=lbl(coilX,22,coil,11)+lbl(coilX,112,coilForced?'FORCE '+(coilValue?'ON':'OFF'):coilValue===null?'UNKNOWN':coilValue?'ON':'OFF',11,color);
+   const mismatch=coilValue===true&&!energised&&!coilForced;
+   return `<div class="ladder-rung"><div class="ladder-rung-title"><span>${esc(name)}</span><span>${esc(note)}${mismatch?' · CHECK ACTUAL LOGIC PATH':''}</span></div><svg viewBox="0 0 ${W} 155" aria-label="${esc(name)}"><title>${esc(name)} · ${esc(note)}</title>${svg}</svg><div class="swg-ladder-comments">${inputs.map(v=>`<span title="${esc(info[v.key]||v.key)}"><b>${esc(v.key)}</b> ${esc(info[v.key]||'Logic state')}${forceSim.has(v.key)?' · <b class="force-indicator">SIM FORCE</b>':''}</span>`).join('')}</div></div>`;
  }
  function set(id,value){const e=$(id);if(e)e.textContent=value}
  const fmtMs=v=>!v?'0s':v>=60000?(v/60000).toFixed(1)+'m':v>=1000?(v/1000).toFixed(1)+'s':v+'ms';
@@ -3069,15 +3214,31 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
   set('ladder-live-mps',d&&typeof d.wind_mps==='number'?d.wind_mps.toFixed(2)+' m/s':'NOT CONFIGURED');
   refreshForceButtons();
   const ins=(...names)=>names.map(key=>({key,v:s[key]}));
+  const previewCoil=(arr)=>!arr.length?null:arr.some(c=>c.v===null)?null:arr.every(c=>(c.nc?!c.v:!!c.v));
+  const hasF=forceSim.size>0;
+  const tested=(arr,real)=>hasF?previewCoil(arr):real;
+  const make=(name,inputs,coil,val,note)=>rung(name,inputs,coil,tested(inputs,val),hasF?note+' · TEST LOGIC ONLY':note);
   const rg=[
-    rung('R001 · AUTO OPEN PERMISSIVES',[...ins('mode','rtc','schedule','cpr','approved','wind'),{key:'reed_conflict',v:d?b(d.reed_conflict):null,nc:true}],'OPEN PERMIT',null,'Diagnostic projection'),
-    rung('R002 · TEMP HIGH → TON OPEN',ins('mode','closed','tvalid','hot','hotDone'),'REQUEST OPEN',d?d.request==='REQUEST_OPEN':null,'Source updateSafety()'),
-    rung('R003 · TEMP LOW → TON CLOSE',ins('mode','open','tvalid','cool','coolDone'),'REQUEST CLOSE',d?d.request==='REQUEST_CLOSE':null,'Source updateSafety()'),
-    rung('R004 · WIND CRITICAL SAFETY',ins('critical','open'),'SAFE RETRACT',d?d.request==='SAFE_RETRACT_REQUEST':null,'Critical latch · source priority applies'),
-    rung('R005 · REED VERIFY / RETRY',ins('retry','reed','settled'),'VERIFY PASS',null,'Monitor-only RF AUTO disabled'),
-    rung('R006 · EMERGENCY BYPASS / RF',ins('emergency'),'RF TX RUNNING',d?b(d.rf_tx_running):null,'RF is independent of AUTO output')
+    make('R001 · AUTO OPEN PERMISSIVES',[...ins('mode','rtc','schedule','cpr','approved','wind'),{key:'reed_conflict',v:d?b(d.reed_conflict):null,nc:true}],'OPEN PERMIT',null,'Diagnostic projection'),
+    make('R002 · TEMP HIGH → TON OPEN',ins('mode','closed','tvalid','hot','hotDone'),'REQUEST OPEN',d?d.request==='REQUEST_OPEN':null,'Source updateSafety()'),
+    make('R003 · TEMP LOW → TON CLOSE',ins('mode','open','tvalid','cool','coolDone'),'REQUEST CLOSE',d?d.request==='REQUEST_CLOSE':null,'Source updateSafety()'),
+    make('R004 · WIND CRITICAL SAFETY',ins('critical','open'),'SAFE RETRACT',d?d.request==='SAFE_RETRACT_REQUEST':null,'Critical latch · source priority applies'),
+    make('R005 · REED VERIFY / RETRY',ins('retry','reed','settled'),'VERIFY PASS',null,'Monitor-only RF AUTO disabled'),
+    make('R006 · EMERGENCY BYPASS / RF',ins('emergency'),'RF TX RUNNING',d?b(d.rf_tx_running):null,'RF is independent of AUTO output')
   ];
-  $('ladder-rungs').innerHTML=rg.join('');
+  const timerDefs=[
+    ['temp_open','T001 · TEMP OPEN','Temperature HIGH -> Open delay'],
+    ['temp_close','T002 · TEMP CLOSE','Temperature LOW -> Close delay'],
+    ['wind_recovery','T003 · WIND RECOVERY','Critical wind recovery wait'],
+    ['retry_verify','T004 · RETRY VERIFY','Target verification timeout'],
+    ['retry_gap','T005 · RETRY GAP','Delay before next retry'],
+    ['reed_settle','T006 · REED SETTLE','Stable Reed target time'],
+    ['hold_ap','T007 · HOLD AP','Emergency AP 3-second hold'],
+    ['hold_cloud','T008 · HOLD CLOUD','Emergency Cloud 3-second hold']
+  ];
+  const timers=timerDefs.map(([k,label,note])=>timerRung(k,label,note,d));
+  const ladderEl=$('ladder-rungs'), ladderX=ladderEl.scrollLeft;
+  ladderEl.innerHTML=rg.concat(timers).join('');ladderEl.scrollLeft=ladderX;
   const names=[['temp_open','T001 · TEMP OPEN','High temp delay while CLOSED'],
    ['temp_close','T002 · TEMP CLOSE','Low temp delay while OPEN'],
    ['wind_recovery','T003 · WIND RECOVERY','Below WARNING after critical latch'],
@@ -3110,9 +3271,9 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
    ['Reed OPEN / CLOSED',d?text(d.reed_open)+' / '+text(d.reed_closed):null,'Debounced inputs'],
    ['Reed conflict',d?.reed_conflict,'Fault if both active'],['Reed vibration',d?.reed_vibration,'Unstable sensor diagnostic'],
    ['AutoRetry',d?.retry_phase,'No AUTO physical RF'],['CC1101 RF TX',d?.rf_tx_running,'RF TX flag is not receiver ACK'],
-   ['Force Internal Input',d?.force_enabled,'NOT ENABLED · view-only contact simulation'],['Emergency RF Output',d?.emergency_force_output_available,'AP local 3-second verified hold required']];
+   ['ESP32 Diagnostic Force',d?.forced?JSON.stringify(d.forced):null,'RAM-only · 60-second TTL · AP Emergency · no physical I/O'],['Emergency RF Output',d?.emergency_force_output_available,'AP local 3-second verified hold required']];
   $('ladder-device-rows').innerHTML=rows.map(([k,v,desc])=>`<tr><td>${esc(k)}</td><td>${esc(text(v))}</td><td>${esc(desc)}</td></tr>`).join('');
-  set('ladder-trace',d?'Source snapshot #'+d.seq+' · device millis '+d.ms+' · safety '+text(d.safety)+' / '+text(d.reason)+' · requested '+text(d.request)+' · RF_TX '+text(d.rf_tx_running)+' · Contact Force = display simulation; Emergency RF hold = existing verified AP flow':'No complete, fresh diagnostic response. '+fail+'; ordinary telemetry must not be used to invent timer progress.');
+  set('ladder-trace',d?'Source snapshot #'+d.seq+' · device millis '+d.ms+' · safety '+text(d.safety)+' / '+text(d.reason)+' · requested '+text(d.request)+' · RF_TX '+text(d.rf_tx_running)+' · Diagnostic Force stored on ESP32 RAM; RF hold is separate guarded physical path':'No complete, fresh diagnostic response. '+fail+'; ordinary telemetry must not be used to invent timer progress.');
  }
  function cleanPending(){pending=null}
  function receive(topic,buf){
