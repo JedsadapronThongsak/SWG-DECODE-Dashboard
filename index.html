@@ -6,9 +6,30 @@
 #swgHistoryWindGap[data-gap="yes"],#swgHistoryTempGap[data-gap="yes"]{border-color:#edcc89;background:#fff7e7;color:#744a12!important}
 @media(max-width:480px){.swg-history-explain{font-size:10px!important}#swgHistoryWindGap,#swgHistoryTempGap{padding:7px 9px;font-size:11px!important}}
 </style>
+<style id="swg-ladder-v29-style">
+#swg-ladder{--swg-green:#13a873;--swg-off:#9ab1bc;--swg-fault:#d94343;color:#18354c}
+#swg-ladder .ladder-lead{font-size:13px;color:#416782;line-height:1.65}
+#swg-ladder .ladder-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+#swg-ladder .ladder-controls button{border:1px solid #b7d7e6;color:#163c59;background:#f6fbff;border-radius:12px;padding:9px 12px;cursor:pointer;font-weight:700}
+#swg-ladder .ladder-controls button:disabled{opacity:.4;cursor:not-allowed}
+#swg-ladder .ladder-callout{border:1px solid #cae0e9;border-radius:15px;padding:12px;background:#f4fbff;font-size:13px;line-height:1.5;color:#294e65}
+#swg-ladder .ladder-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+#swg-ladder .ladder-summary>div{background:linear-gradient(145deg,#fafdff,#e9f5fc);border:1px solid #d6e9f4;border-radius:14px;padding:11px 12px;min-width:0}
+#swg-ladder .ladder-summary small{display:block;color:#4a728d;font-size:11px}#swg-ladder .ladder-summary strong{display:block;font-size:15px;color:#154b70;word-break:break-word}
+#swg-ladder .ladder-sheet{overflow-x:auto;border:1px solid #d3e5ed;border-radius:16px;background:#fcfeff;padding:9px 9px 2px;box-shadow:inset 0 1px 8px #d5e9f033}
+#swg-ladder .ladder-rung{min-width:710px;border-bottom:1px solid #e4edf1;margin:0 0 4px;padding:0 0 4px}
+#swg-ladder .ladder-rung:last-child{border-bottom:0}#swg-ladder .ladder-rung-title{display:flex;gap:8px;justify-content:space-between;color:#355d72;font-size:12px;font-weight:750;padding:6px 11px}
+#swg-ladder svg{display:block;width:100%;height:auto;overflow:visible}#swg-ladder svg text{font-family:'IBM Plex Sans Thai',system-ui,sans-serif}
+#swg-ladder .ladder-timer-table{border-collapse:collapse;width:100%;font-size:12px}#swg-ladder .ladder-timer-table td,#swg-ladder .ladder-timer-table th{padding:9px 6px;border-bottom:1px solid #e4edf3;text-align:left}#swg-ladder .ladder-timer-table th{color:#315f77}
+#swg-ladder .ladder-label{display:inline-block;padding:3px 8px;border-radius:100px;font-size:11px;font-weight:750;background:#e8f2f7;color:#47657a}
+#swg-ladder .ladder-label.good{background:#def8e9;color:#0a7d50}#swg-ladder .ladder-label.bad{background:#ffe6e4;color:#ad3232}#swg-ladder .ladder-label.warn{background:#fff2da;color:#995a0e}
+#swg-ladder .ladder-key{display:flex;flex-wrap:wrap;gap:12px;margin:9px 0;color:#42677d;font-size:12px}
+#swg-ladder .ladder-swatch{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+@media(max-width:720px){#swg-ladder .ladder-summary{grid-template-columns:repeat(2,minmax(0,1fr))}#swg-ladder .ladder-summary strong{font-size:13px}}
+</style>
 </head><body>
 <meta name="theme-color" content="#0b1728"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SWG HMI"><meta name="format-detection" content="telephone=no"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAGC0lEQVR4Xu3dS28cRRDA8RmziEMMIeLgS+LHrglwIsSWkDgQlIs3NhJSQLwjcSAJQoiA+ByWCIE8OSAZCCDeYHt9QeIDwJWLHeJ8A86AhDITrRbvVO/2THdPd8//p5xi7zxqytVdlfUmveeBdgIUmSAskJAcELWSJCU8YFmBnhaFAxKWFbAhhT66FcjLSprSrYBuBZpYVkC3An1UDigqB/tRCBiCQcSyApID+hiCgcoBfew5oGhl6WUhoHJAUTkYgkHAEAx0K9DHngPynoN3goFuBdpYVqBoZellIaByQFE5GIJBwBAMdCvQx54D8p6DIRjoVqCNZQWKVpZeFnIr20TzH28N3/bsI7/lf3nzj4Xhr26/vtS0SKX7Dj4a9z3PXyvIgz36aTGoMEX22D4dc8bEOQSbv9Zzk/GDmbd9uuvmpM6k+w4ecXYy28rlRGHZUKwvI0WTJa2Rt+q/cjlhT/96Qs+SgIdgnaub9h6wEf0s2TlzwsgBHUsnDz3m+JTVGU+L0htSLcGlSGDLivG0cCm/+IBSJJ08dNRlgErrXN0o/doxqeccZu2cWTZ7QBsCSA4HaVEXz1MknZz2t3J0rlivFj7YOetpFUknpwtGxT7oXFn34TLc2Dm74uZEWnxMjkalxSDfUsS7f7JvbGYkiXf3nt47s6hVaqxqX/7Z6vGDcOONpz25Tl+Sg7TYw4cU8WJZITOG+RCTieydYHX+8SEKfsoiU+ejqblytC//5OeD8US98ZmoMTXrvfNQ3I5STeWjtmWlfYmaMa4sVjUkSD3LSvvSj+MGBplaIlZDctRynxFwH7f0vrnHXQZu7uIPLk8Xnz/ffMbZTTmtHGRGdS5j6DQ5EBZ33YrLlI9bFkkXzYujyjF38fu4H5hjbuLpYgjm5k6a5nZULZePOH8dsjHsftqf9WVl7qPvGvOoXLMdW+vJgXCl+ztP2Lv62Q+/tXdw5G6+ddJSKCxWDjLDDXtxtpgcCJ2tIZi9dMawLNrm+1oqB0Qty60yXLEw8rCyrMxe+MZVSHBHFnPDKwvLCkTmk2P2wtfEuxbGIx/wZ4JhmNn/5sB85UA0SA6I0vsffNJgeGY++Ep9tBvvnVJ8Q3t1rfrF2D6F58ffffv56jHMuUgOdTQlWoli+xQBHd9ochw2WjnO/69ylIvpoJEpYvsUwR1/95zBynH4mKkqlCTJzPkv86NVj+nIFLF9ikCPv3vuBVMP1MqG1GxYC1PN9ilCP74RJpMjLxvGwzpcimyfIujj94t3demBh56qfpTc9PtfWAprX3t1zfYpQtdeXbv1zotG7sJk5UBkTFaOf+66O7LoBKr1799GrpzfW4mSmTd3sKxAZPKdYCMHVt765Oj+4Wt77fe/vL1gtVvvvmTkytMDDx83cqCg/fJrwYfwHz/m44fVu8SyAhHJAXnPYfa9QzEhMlQOsKxAH0MwBTOjpHCxrEDekDb+x0PW9MLBssKywoYUJbDnAEMwfQzBqBxgCAZ9DMHoZakc0McQjCGY3K1kHySFQk2PDN0K2HNAH+8EEzEEY1kBywr00a3Qy1I5oI8hmGJHqh/OuLCskB0sK9BHKwsRQzARQzAqB9hzQB/dCt0KlQP6GIIpdqT64YwLywrZwbICfbSyEDEEEzEEo3KAPQf0RdKtbPWuD9/7UnesT3kufG2m6b0sywrkDWnMPx4Vf/Irvjx8E1nxjOBPga3N6yNvLfueAksnXh752ui/IZJlJXuWxpg9WrgiSQ7J1ubnimej/iriH4LlGdBdfmXwYfc2PlM8e8Zfd7q1qYWTijCFRf3Ix7QnjZosqmWl+nOtfoSYpFMLz8Z0P0mS9DY+LXdH3eVXy70wVlFVjly5Z1zuVXFLpxZjqxy53rpG/eiuUDMKpFOLz8Wa/r31tXFurbtyapxva6CYk6OvMEvIiZEakRwoJ/4hGEqLsFuBKSQHRJG8Eww2UDmgqByNf78TJCwrELGsgOSAPoZgoHJAH3sO0K1AH5UDisrBEAwChmCgW4E+9hyQ9xz86h8kVA6QHNBHtwIqB/RF/ZlgqIZlBSwr0EcrC9F/xngest8jdAQAAAAASUVORK5CYII=">
-<title>SWG-DECODE | XPENG G6 · Cloud HMI v2.8 · History Phase 1</title>
+<title>SWG-DECODE | XPENG G6 · Cloud HMI v2.9 PLC Ladder PREVIEW</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* ===== SWG-DECODE HMI · Visual refresh (CSS only — logic/IDs/classes unchanged) ===== */
@@ -315,7 +336,7 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 </style>
 
 <header><div class="top"><div class="brand"><h1><svg class="swg-cloud-logo" width="38" height="38" viewBox="0 0 56 48" aria-hidden="true"><defs><linearGradient id="sCloud" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00d3ed"/><stop offset="1" stop-color="#196de7"/></linearGradient></defs><path d="M15 40H43C55 39 55 22 45 21C45 7 29 4 22 16C11 12 3 23 8 31C2 38 9 41 15 40Z" fill="none" stroke="url(#sCloud)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SWG-DECODE</span></h1><small>CLOUD HMI v2.8 · XPENG G6</small></div><div class="connect"><span class="status" id="brokerStatus">ยังไม่เชื่อมต่อ</span><button id="openSettings" type="button" aria-label="ตั้งค่าเชื่อมต่อ Cloud / Cloud connection settings">เชื่อมต่อ Cloud ⚙</button><span class="swg-utility-actions"><button type="button" id="swgLanguageButton" class="swg-language-button" aria-label="Switch language to English">EN</button><span class="swg-lang-segment" role="group" aria-label="Language"><button type="button" id="swgLangTH">TH</button><button type="button" id="swgLangEN">EN</button></span><button type="button" class="swg-help-button" data-nav="help" aria-label="Help / วิธีใช้งาน">? <span>Help</span></button></span></div></div>
-<nav aria-label="เมนูหลัก"><button type="button" data-nav="overview" class="selected">ภาพรวม</button><button type="button" data-nav="control">ควบคุม</button><button type="button" data-nav="settings">ตั้งค่า</button><button type="button" data-nav="diagnostics">ตรวจสอบ</button></nav></header>
+<nav aria-label="เมนูหลัก"><button type="button" data-nav="overview" class="selected">ภาพรวม</button><button type="button" data-nav="control">ควบคุม</button><button type="button" data-nav="settings">ตั้งค่า</button><button type="button" data-nav="diagnostics">ตรวจสอบ</button><button type="button" data-nav="ladder">🪜 PLC Ladder</button></nav></header>
 <main><div id="hmiToast" class="toast" aria-live="polite"></div>
 <section data-page="overview"><h2 class="page-title">ภาพรวมระบบ</h2><p class="page-intro">ค่าจาก ESP32 ตามเวลาจริง · ไม่มีการจำลองตัวเลขบนหน้าจอ</p>
 <section class="swg-g6-stage" aria-label="XPENG G6 360 degree turntable with real Reed status">
@@ -456,6 +477,16 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 <details><summary>6. Network / AP / HiveMQ (ขั้นสูง)</summary><p class="help">⚠ การเปลี่ยน SSID, Host, Port, Device ID, Username หรือรหัสผ่านจะมีผลหลัง Restart; หากตั้งผิดอาจต้องกลับไปกู้ผ่าน AP. การแก้สิทธิ์สำคัญต้องใช้ Admin Key</p><div id="cfg_network" class="cloud-grid"></div><div class="cloud-actions"><button id="read_network">อ่านค่า</button><button id="discard_network" class="ghost">ยกเลิกแก้ไข</button><button id="save_network" class="primary">บันทึก Network (ขั้นสูง)</button></div></details>
 </div>
 <div class="panel"><h2>เครื่องมือสำหรับผู้ดูแล</h2><p class="help">การทดสอบ Sheets และ Reset Fault ไม่เกี่ยวกับการเปลี่ยนโหมด โปรดใช้เมื่อทราบผลกระทบ</p><div class="cloud-actions"><button id="testSheetCloud">ส่งรายการ TEST ไป Sheets</button><button id="resetRetryCloud">รีเซ็ต Auto Retry Lockout</button><button id="rebootCloud" class="danger">Restart ESP32</button></div><p class="mini">การรีสตาร์ตจะตัด Cloud ชั่วคราว และอาจทำให้ Firmware กลับเป็น AUTO ตามการออกแบบ</p></div></section>
+<section data-page="ladder" hidden id="swg-ladder">
+<h2 class="page-title">PLC Ladder & Live Diagnostics <span style="font-size:12px;color:#387ea8">v2.9 PREVIEW</span></h2>
+<p class="ladder-lead">Monitor เส้นสัญญาณแบบ PLC · สีเขียว = กระแส Logic ผ่าน · สีเทา = ไม่ผ่าน · สีแดง = Fault · ใช้สถานะที่ Firmware ส่งมาจริงเท่านั้น</p>
+<div class="ladder-callout"><strong>READ-ONLY / SAFE PREVIEW:</strong> รุ่นนี้อ่าน Telemetry ที่ Cloud รับอยู่แล้ว ไม่ส่งคำสั่ง Request, Force หรือ RF เพิ่ม ระบบ Request–Response/Force จริงจะเปิดใช้ได้หลังตรวจและอัปเดต Firmware เท่านั้น</div>
+<div class="ladder-controls"><button type="button" id="ladder-snapshot">📷 Snapshot จาก Telemetry ล่าสุด</button><button type="button" id="ladder-live">▶ Live (ใช้ Telemetry เดิม)</button><button type="button" id="ladder-stop">■ Stop Monitor</button><span id="ladder-monitor-mode" class="ladder-label">STOPPED</span></div>
+<div class="ladder-summary"><div><small>ESP32 DATA</small><strong id="ladder-data-state">NO DATA</strong></div><div><small>FIRST BLOCKER</small><strong id="ladder-first-block">WAITING</strong></div><div><small>REQUESTED ACTION</small><strong id="ladder-intent">--</strong></div><div><small>ACTUAL RF</small><strong id="ladder-rf">NOT VERIFIED</strong></div></div>
+<div class="panel" style="padding:12px"><div class="ladder-key"><span><i class="ladder-swatch" style="background:#13a873"></i>POWER FLOW ON</span><span><i class="ladder-swatch" style="background:#9ab1bc"></i>OFF / NOT AVAILABLE</span><span><i class="ladder-swatch" style="background:#d94343"></i>FAULT</span><span><i class="ladder-swatch" style="background:#e99a21"></i>FORCED (not enabled)</span></div><div id="ladder-rungs" class="ladder-sheet" aria-label="PLC Ladder Monitor"></div><p class="ladder-lead">เส้นสีเขียวแสดงผลจาก Contact Monitor เท่านั้น ไม่ได้ยืนยันว่า ESP32 ส่ง RF หรือมอเตอร์เคลื่อนที่แล้ว การแสดง Ladder เป็น Diagnostic Projection ไม่ใช่สำเนา PLC Program 1:1</p></div>
+<div class="panel"><h3>Devices & Timers / อุปกรณ์และเวลา</h3><div style="overflow-x:auto"><table class="ladder-timer-table"><thead><tr><th>Device / Timer</th><th>Current Value</th><th>Diagnostic</th></tr></thead><tbody id="ladder-device-rows"><tr><td colspan="3">Waiting for Telemetry...</td></tr></tbody></table></div></div>
+<div class="panel"><h3>Fault & Command Trace</h3><div id="ladder-trace" class="ladder-callout">No data. Open Cloud connection and request a snapshot.</div><div class="ladder-controls"><button disabled type="button" title="รอ Firmware รองรับ Request–Response">Request Deep Diagnostics (FW pending)</button><button disabled type="button" title="ไม่เปิด Force ใน Preview">Force ON/OFF (FW pending)</button></div></div>
+</section>
 <section data-page="diagnostics" hidden><h2 class="page-title">ตรวจสอบการเชื่อมต่อ</h2><p class="page-intro">แยกสถานะ Browser → HiveMQ → ESP32 → ACK เพื่อหาต้นเหตุได้เร็ว</p>
 <div class="panel"><h2>การเชื่อมต่อและการยืนยันคำสั่ง</h2><div class="grid"><div class="card compact"><small>ESP32 Online</small><strong id="deviceState">--</strong></div><div class="card compact"><small>Last Command ACK</small><strong id="ack">--</strong></div><div class="card compact"><small>Last Telemetry</small><strong id="lastData">--</strong></div><div class="card compact"><small>MQTT Base Topic</small><strong id="topic">--</strong></div></div></div>
 <div class="panel" id="swgTelemExtraPanel"><h2>Telemetry Troubleshooting · ตรวจหาสาเหตุ NO DATA</h2>
@@ -1294,7 +1325,7 @@ setInterval(()=>{updateButtons()},4000);
 
 
 // HMI v1.0 — operator-first presentation. Firmware MQTT protocol remains unchanged.
-const HMI_TABS=['overview','control','settings','diagnostics','help'];
+const HMI_TABS=['overview','control','settings','diagnostics','ladder','help'];
 function setTab(tab){
   if(!HMI_TABS.includes(tab))tab='overview';
   document.querySelectorAll('[data-page]').forEach(n=>n.hidden=n.dataset.page!==tab);
@@ -2852,4 +2883,114 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
   #cloud-settings .cloud-days label{padding:7px 9px;font-size:12.5px}
 }
 </style>
+<script id="swg-ladder-v29-script">
+'use strict';
+/* SWG-DECODE V2.9 Ladder Preview - reads existing telemetry variable; zero additional MQTT messages. */
+(function(){
+  const $=id=>document.getElementById(id);
+  let active=false, current=null, received=0;
+  const nameMap={
+    mode:'AUTO mode / โหมดอัตโนมัติ',rtc:'DS3231 RTC Valid / เวลาถูกต้อง',schedule:'Schedule Active / อยู่ในเวลาที่ตั้ง',
+    closed:'Reed CLOSED / หลังคาปิดสุด',open:'Reed OPEN / หลังคาเปิดสุด',reed:'Reed Guard / ไม่มี Conflict',
+    wind:'Wind Below Warning / ลมไม่เกิน Warning',temp:'DS18B20 Temp High / อุณหภูมิสูงถึง Open Trigger',
+    cool:'Temp Low / อุณหภูมิต่ำถึง Close Trigger',critical:'Wind Critical / ลมถึงระดับ Critical',
+    emergency:'Emergency Bypass / โหมดทดสอบ',rf:'RF TX Running / กำลังส่ง RF'
+  };
+  const bool=(v)=>typeof v==='boolean'?v:null;
+  const num=v=>typeof v==='number'&&Number.isFinite(v)?v:null;
+  const val=v=>v===null||v===undefined?'NOT AVAILABLE':typeof v==='boolean'?(v?'ON':'OFF'):String(v);
+  const state=(t)=>{
+    const rpm=num(t.wind_corrected_rpm)??num(t.rpm), gust=num(t.wind_gust_rpm),warning=num(t.wind_warning_rpm), critical=num(t.wind_critical_rpm), temperature=num(t.temperature_corrected_c)??num(t.temperature_c),high=num(t.temp_open_c),low=num(t.temp_close_c);
+    const reedConflict=bool(t.reed_conflict_confirmed);
+    return {rpm,gust,warning,critical,temperature,high,low,
+      mode:t.control_mode==null?null:t.control_mode==='AUTO',rtc:bool(t.rtc_ok),schedule:bool(t.schedule_active),
+      closed:t.position==null?null:t.position==='CLOSED',open:t.position==null?null:t.position==='OPEN',
+      reed:reedConflict==null?null:!reedConflict,
+      wind:rpm!=null&&gust!=null&&warning!=null?Math.max(rpm,gust)<warning:null,
+      critical:rpm!=null&&gust!=null&&critical!=null?Math.max(rpm,gust)>=critical:null,
+      temp:temperature!=null&&high!=null?temperature>=high:null,
+      cool:temperature!=null&&low!=null?temperature<low:null,
+      emergency:t.control_mode==null?null:t.control_mode==='EMERGENCY',
+      rf:bool(t.rf_tx_running),
+      requested:t.requested_action??null,phase:t.auto_retry_phase??null,
+      reason:t.safety_reason??null
+    };
+  };
+  const green='#13a873',gray='#9ab1bc',red='#d94343';
+  function rung(title,defs,coil,coilState,note){
+    const W=760,Y=57,left=30,step=124,end=left+defs.length*step;
+    let powered=true,unknown=false,prev=left,segments='';
+    const text=(x,y,str,sz=11,fill='#285473')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" fill="${fill}">${String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}</text>`;
+    for(let i=0;i<defs.length;i++){
+      const d=defs[i],x=left+step*i+62,ok=d.value===null?null:(d.nc?!d.value:!!d.value),front=powered&&!unknown;
+      const before=front?green:gray,after=front&&ok===true?green:gray;
+      segments+=`<path d="M${prev} ${Y} H${x-15}" stroke="${before}" stroke-width="3" fill="none"/>`;
+      segments+=`<path d="M${x-12} ${Y-13}V${Y+13} M${x+12} ${Y-13}V${Y+13}" stroke="${ok===true?green:ok===null?gray:red}" stroke-width="3"/>`;
+      if(d.nc)segments+=`<path d="M${x-12} ${Y+13}L${x+12} ${Y-13}" stroke="${ok===true?green:gray}" stroke-width="2"/>`;
+      segments+=`<path d="M${x+15} ${Y} H${x+42}" stroke="${after}" stroke-width="3"/>`;
+      segments+=text(x,18,d.key,10)+text(x,98,ok===null?'N/A':ok?'ON':'OFF',11,ok===true?green:ok===false?red:gray);
+      prev=x+42;if(ok===null)unknown=true;powered=powered&&ok===true;
+    }
+    const coilX=660,color=coilState===true?green:coilState===false?gray:gray;
+    segments+=`<path d="M${prev} ${Y}H${coilX-22}" stroke="${powered&&!unknown?green:gray}" stroke-width="3"/>`;
+    segments+=`<path d="M${coilX-17} ${Y-17}Q${coilX-33} ${Y} ${coilX-17} ${Y+17} M${coilX+17} ${Y-17}Q${coilX+33} ${Y} ${coilX+17} ${Y+17}" stroke="${color}" stroke-width="3" fill="none"/>`;
+    segments+=`<path d="M${coilX+23} ${Y}H730" stroke="${color}" stroke-width="3"/>`;
+    segments+=text(coilX,18,coil,10)+text(coilX,98,coilState===null?'NOT SENT':coilState?'TRUE':'FALSE',10,color);
+    return `<div class="ladder-rung"><div class="ladder-rung-title"><span>${title}</span><span>${note}</span></div><svg viewBox="0 0 ${W} 114" role="img"><path d="M${left} 5V105 M730 5V105" stroke="#9cbac9" stroke-width="2"/>${segments}</svg></div>`;
+  }
+  function draw(t,stamp){
+    const s=state(t),stale=Date.now()-stamp>20000,live=!stale;
+    $('ladder-data-state').textContent=live?'LIVE · '+Math.round((Date.now()-stamp)/1000)+'s':'STALE / NO DATA';
+    const keys=['mode','rtc','schedule','reed','closed','wind','temp'];
+    const first=keys.find(k=>s[k]!==true);
+    $('ladder-first-block').textContent=live?first?(s[first]===null?'UNKNOWN: ':'BLOCKED: ')+first.toUpperCase():'NONE':'STALE DATA';
+    $('ladder-intent').textContent=live?val(s.requested):'NOT AVAILABLE';
+    $('ladder-rf').textContent=live?val(s.rf):'NOT VERIFIED';
+    const good=(a,b,c,d,e)=>[
+      {key:a,value:live?s[a]:null},{key:b,value:live?s[b]:null},{key:c,value:live?s[c]:null},{key:d,value:live?s[d]:null},{key:e,value:live?s[e]:null}];
+    const rg=[
+      rung('R001 · AUTO OPEN PERMISSIONS',good('mode','rtc','schedule','wind','reed'),'OPEN PERMIT',null,'Logical contacts'),
+      rung('R002 · TEMP OPEN DEMAND',good('mode','schedule','closed','wind','temp'),'OPEN REQUEST',live?s.requested==='REQUEST_OPEN':null,'Compare to actual request'),
+      rung('R003 · AUTO CLOSE: COOL',good('mode','rtc','open','reed','cool'),'CLOSE REQUEST',live?s.requested==='REQUEST_CLOSE':null,'Temperature logic'),
+      rung('R004 · WIND CRITICAL',[{key:'REED OPEN',value:live?s.open:null},{key:'WIND CRIT',value:live?s.critical:null}],'RETRACT REQ',live?s.requested==='SAFE_RETRACT_REQUEST':null,'Highest wind event'),
+      rung('R005 · EMERGENCY BYPASS', [{key:'EMERGENCY',value:live?s.emergency:null}],'RF TX ACTIVE',live?s.rf:null,'Physical RF separate'),
+    ];
+    $('ladder-rungs').innerHTML=rg.join('');
+    const rows=[
+      ['DS18B20 Temperature',s.temperature,'Temp >= '+val(s.high)+'°C / Close < '+val(s.low)+'°C'],
+      ['Magnetic Encoder RPM',s.rpm,'Warning '+val(s.warning)+' RPM / Critical '+val(s.critical)+' RPM'],
+      ['Wind Gust',s.gust,'3-second peak (if delivered)'],
+      ['DS3231 RTC',s.rtc,'Time valid'],
+      ['Schedule',s.schedule,'Within configured day / time'],
+      ['Reed OPEN / CLOSED',val(s.open)+' / '+val(s.closed),'Physical endpoints'],
+      ['ReedGuard',s.reed,'Conflict free'],
+      ['Auto Retry Phase',s.phase,'Elapsed / Preset must come from firmware'],
+      ['Auto Retry Countdown',t.auto_retry_countdown_sec,'Seconds remaining'],
+      ['Auto Retry Verify Timer',t.auto_retry_verify_sec,'Preset seconds'],
+      ['Auto Retry Gap Timer',t.auto_retry_gap_sec,'Preset seconds'],
+      ['Wind Recovery Timer',t.wind_recovery_seconds,'Preset seconds; elapsed not available'],
+      ['Emergency Hold Timer','NOT AVAILABLE','3-second hold in Firmware; no timer state in telemetry'],
+      ['SD Card',t.sd_logging,'Storage logging status'],
+      ['CC1101 RF TX Running',s.rf,'Physical command not inferred from request'],
+      ['MQTT',t.mqtt_connected,'ESP32 broker connection status']
+    ];
+    $('ladder-device-rows').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]===null||r[1]===undefined?'NOT AVAILABLE':val(r[1])}</td><td>${r[2]}</td></tr>`).join('');
+    $('ladder-trace').textContent=(live?'Telemetry received: '+new Date(stamp).toLocaleTimeString('th-TH'):'Telemetry STALE; disable live interpretation')+' | Safety: '+val(s.reason)+' | Requested: '+val(s.requested)+' | AutoRetry: '+val(s.phase)+' | RF tx running: '+val(s.rf)+' | Reed OPEN/CLOSED: '+val(s.open)+' / '+val(s.closed)+'. Note: diagnostic rendering only; not receiver ACK.';
+  }
+  $('ladder-snapshot').addEventListener('click',()=>{
+    if(typeof telemetry==='object'&&telemetry&&lastRx){current={...telemetry};received=lastRx;draw(current,received);$('ladder-monitor-mode').textContent='SNAPSHOT · LAST TELEMETRY';}
+    else {$('ladder-data-state').textContent='NO TELEMETRY';$('ladder-monitor-mode').textContent='NO DATA';}
+  });
+  $('ladder-live').addEventListener('click',()=>{active=true;$('ladder-monitor-mode').textContent='LIVE · EXISTING MQTT';refresh()});
+  $('ladder-stop').addEventListener('click',()=>{active=false;$('ladder-monitor-mode').textContent='STOPPED';});
+  function refresh(){if(!active||$('swg-ladder').hidden)return;
+    if(typeof telemetry==='object'&&telemetry&&lastRx){current=telemetry;received=lastRx;draw(current,received)}
+    else $('ladder-data-state').textContent='WAITING FOR MQTT';
+  }
+  setInterval(refresh,1000);
+  document.querySelectorAll('[data-nav="ladder"]').forEach(b=>b.addEventListener('click',()=>{active=true;$('ladder-monitor-mode').textContent='LIVE · EXISTING MQTT';setTimeout(refresh,40)}));
+  // initial fixed diagram with no fabricated ON conditions
+  draw({},0);
+})();
+</script>
 </body></html>
