@@ -489,13 +489,13 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 <section data-page="ladder" hidden id="swg-ladder">
 <h2 class="page-title">PLC Ladder & Live Diagnostics <span style="font-size:12px;color:#387ea8">v2.9 PREVIEW</span></h2>
 <p class="ladder-lead">Monitor เส้นสัญญาณแบบ PLC · สีเขียว = กระแส Logic ผ่าน · สีเทา = ไม่ผ่าน · สีแดง = Fault · ใช้สถานะที่ Firmware ส่งมาจริงเท่านั้น</p>
-<div class="ladder-callout"><strong>READ-ONLY / SAFE PREVIEW:</strong> รุ่นนี้อ่าน Telemetry ที่ Cloud รับอยู่แล้ว ไม่ส่งคำสั่ง Request, Force หรือ RF เพิ่ม ระบบ Request–Response/Force จริงจะเปิดใช้ได้หลังตรวจและอัปเดต Firmware เท่านั้น</div>
-<div class="ladder-controls"><button type="button" id="ladder-snapshot">📷 Snapshot จาก Telemetry ล่าสุด</button><button type="button" id="ladder-live">▶ Live (ใช้ Telemetry เดิม)</button><button type="button" id="ladder-stop">■ Stop Monitor</button><span id="ladder-monitor-mode" class="ladder-label">STOPPED</span></div>
+<div class="ladder-callout"><strong>ON-DEMAND DIAGNOSTICS:</strong> ใช้ MQTT Request/Response เฉพาะเมื่อเปิดหน้า Ladder หรือกด Snapshot · ค่า Timer ET/PT/DONE ต้องมาจาก ESP32 เท่านั้น · ต้องใช้ Firmware Diagnostics Patch ที่มาพร้อมชุดนี้ · Force จริง <strong>ยังไม่เปิด</strong> เพราะต้องตรวจวงจรป้องกันเครื่องจักรก่อน</div>
+<div class="ladder-controls"><button type="button" id="ladder-snapshot">📷 Diagnostic Snapshot จาก ESP32</button><button type="button" id="ladder-live">▶ Live Monitor (ขอข้อมูลเมื่อเปิดหน้า)</button><button type="button" id="ladder-stop">■ Stop Monitor</button><span id="ladder-monitor-mode" class="ladder-label">STOPPED</span></div>
 <div class="ladder-summary"><div><small>ESP32 DATA</small><strong id="ladder-data-state">NO DATA</strong></div><div><small>FIRST BLOCKER</small><strong id="ladder-first-block">WAITING</strong></div><div><small>REQUESTED ACTION</small><strong id="ladder-intent">--</strong></div><div><small>ACTUAL RF</small><strong id="ladder-rf">NOT VERIFIED</strong></div></div>
-<div class="panel" style="padding:12px"><div class="ladder-key"><span><i class="ladder-swatch" style="background:#13a873"></i>POWER FLOW ON</span><span><i class="ladder-swatch" style="background:#9ab1bc"></i>OFF / NOT AVAILABLE</span><span><i class="ladder-swatch" style="background:#d94343"></i>FAULT</span><span><i class="ladder-swatch" style="background:#e99a21"></i>FORCED (not enabled)</span></div><div id="ladder-rungs" class="ladder-sheet" aria-label="PLC Ladder Monitor"></div><p class="ladder-lead">เส้นสีเขียวแสดงผลจาก Contact Monitor เท่านั้น ไม่ได้ยืนยันว่า ESP32 ส่ง RF หรือมอเตอร์เคลื่อนที่แล้ว การแสดง Ladder เป็น Diagnostic Projection ไม่ใช่สำเนา PLC Program 1:1</p></div>
-<div class="panel"><h3>TON / Timing Logic — อ้างอิง Firmware V0.7.19</h3><p class="ladder-lead">ค่า PT อ่านจาก Telemetry หากมี; ค่าในวงเล็บเป็นค่าเริ่มต้นจาก Source Code ไม่ใช่ค่าที่ตั้งไว้ใน ESP32 ปัจจุบัน ค่า ET และ DONE จะแสดง NOT AVAILABLE จนกว่า Firmware จะส่ง Diagnostic Snapshot จริง</p><div id="ladder-timing" class="ladder-timing-grid" aria-live="polite"><div>Waiting for Telemetry...</div></div></div>
+<div class="panel" style="padding:12px"><div class="ladder-key"><span><i class="ladder-swatch" style="background:#13a873"></i>POWER FLOW ON</span><span><i class="ladder-swatch" style="background:#9ab1bc"></i>OFF / NOT AVAILABLE</span><span><i class="ladder-swatch" style="background:#d94343"></i>FAULT</span><span><i class="ladder-swatch" style="background:#e99a21"></i>FORCED (disabled pending interlock test)</span></div><div id="ladder-rungs" class="ladder-sheet" aria-label="PLC Ladder Monitor"></div><p class="ladder-lead">เส้นสีเขียวแสดงสภาวะ Contact ตาม Diagnostic จาก ESP32 ไม่ได้ยืนยันการเคลื่อนที่ของมอเตอร์หรือการรับสัญญาณ RF การแสดง Ladder เป็น Diagnostic Projection ไม่ใช่สำเนา PLC Program 1:1</p></div>
+<div class="panel"><h3>TON / Timing Logic — อ้างอิง Firmware V0.7.19</h3><p class="ladder-lead">PT / ET / DONE อ่านจาก Firmware Diagnostics เมื่อมีคำตอบครบ 2 ส่วน; ไม่มีคำตอบจะแสดง NOT AVAILABLE โดยไม่จำลองเวลา</p><div id="ladder-timing" class="ladder-timing-grid" aria-live="polite"><div>Waiting for Telemetry...</div></div></div>
 <div class="panel"><h3>Devices & Timers / อุปกรณ์และเวลา</h3><div style="overflow-x:auto"><table class="ladder-timer-table"><thead><tr><th>Device / Timer</th><th>Current Value</th><th>Diagnostic</th></tr></thead><tbody id="ladder-device-rows"><tr><td colspan="3">Waiting for Telemetry...</td></tr></tbody></table></div></div>
-<div class="panel"><h3>Fault & Command Trace</h3><div id="ladder-trace" class="ladder-callout">No data. Open Cloud connection and request a snapshot.</div><div class="ladder-controls"><button disabled type="button" title="รอ Firmware รองรับ Request–Response">Request Deep Diagnostics (FW pending)</button><button disabled type="button" title="ไม่เปิด Force ใน Preview">Force ON/OFF (FW pending)</button></div></div>
+<div class="panel"><h3>Fault & Command Trace</h3><div id="ladder-trace" class="ladder-callout">เชื่อมต่อ HiveMQ แล้วกด Snapshot เพื่ออ่าน Diagnostic จาก ESP32 โดยตรง</div><div class="ladder-controls"><button disabled type="button" title="รอ Firmware รองรับ Request–Response">Request enabled via Snapshot above</button><button disabled type="button" title="ไม่เปิด Force ใน Preview">Force ON/OFF (INTERLOCK REQUIRED)</button></div></div>
 </section>
 <section data-page="diagnostics" hidden><h2 class="page-title">ตรวจสอบการเชื่อมต่อ</h2><p class="page-intro">แยกสถานะ Browser → HiveMQ → ESP32 → ACK เพื่อหาต้นเหตุได้เร็ว</p>
 <div class="panel"><h2>การเชื่อมต่อและการยืนยันคำสั่ง</h2><div class="grid"><div class="card compact"><small>ESP32 Online</small><strong id="deviceState">--</strong></div><div class="card compact"><small>Last Command ACK</small><strong id="ack">--</strong></div><div class="card compact"><small>Last Telemetry</small><strong id="lastData">--</strong></div><div class="card compact"><small>MQTT Base Topic</small><strong id="topic">--</strong></div></div></div>
@@ -545,7 +545,7 @@ function connected(v){el('brokerStatus').textContent=v?'BROKER CONNECTED':'BROKE
 function draw(id,data){const canvas=el(id);const r=canvas.getBoundingClientRect(),w=Math.max(10,r.width),h=Math.max(10,r.height),dpr=Math.min(devicePixelRatio||1,3);canvas.width=w*dpr;canvas.height=h*dpr;const c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.strokeStyle='#36536b';c.lineWidth=1;for(let i=1;i<4;i++){c.beginPath();c.moveTo(0,i*h/4);c.lineTo(w,i*h/4);c.stroke()}if(data.length<2){c.font='12px system-ui';c.fillStyle='#a0bfd4';c.fillText('Waiting for live telemetry...',12,h/2);return;}const a=Math.min(...data),b=Math.max(...data),spread=Math.max(1,b-a);c.strokeStyle='#67d5d7';c.lineWidth=2;c.beginPath();data.forEach((v,i)=>{const x=5+i*(w-10)/89,y=h-8-(v-a)/spread*(h-16);i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();c.font='11px monospace';c.fillStyle='#c3e3f5';c.fillText('max '+b.toFixed(1),8,15)}
 function ingest(t){telemetry=t;lastRx=Date.now();el('rxCount').textContent=String(rxMessages);el('rpm').textContent=fmt(t.rpm);el('gust').textContent=fmt(t.wind_gust_rpm);el('temp').textContent=fmt(t.temperature_corrected_c??t.temperature_c);el('roof').textContent=t.position||'--';el('mode').textContent=t.control_mode||'--';el('safety').textContent=t.safety_reason||'--';el('schedule').textContent=t.schedule_active?'ACTIVE':'INACTIVE';el('lastData').textContent=new Date().toLocaleTimeString('th-TH');const rpm=t.rpm==null?NaN:Number(t.rpm),temp=(t.temperature_corrected_c??t.temperature_c)==null?NaN:Number(t.temperature_corrected_c??t.temperature_c);if(Number.isFinite(rpm)){historyWind.push(rpm);if(historyWind.length>90)historyWind.shift();draw('windGraph',historyWind)}if(Number.isFinite(temp)){historyTemp.push(temp);if(historyTemp.length>90)historyTemp.shift();draw('tempGraph',historyTemp)}updateButtons()}
 function normalizeHost(x){return x.trim().replace(/^wss?:\/\//i,'').replace(/:8884.*$/,'').replace(/\/$/,'')}
-el('connect').onclick=()=>{const host=normalizeHost(el('host').value),dev=el('device').value.trim(),user=el('user').value.trim(),pass=el('pass').value;el('connectError').textContent='';if(!host||!dev||!user||!pass){el('connectError').textContent='กรอก Host / Device ID / Username / Password ให้ครบ';return}if(!window.mqtt){el('connectError').textContent='ไม่สามารถโหลด MQTT.js ได้ เปิด HTML ผ่าน HTTPS ใน Safari/Chrome';return}base='umbrella/'+dev;el('topic').textContent=base;el('expectedTopic').textContent=base+'/telemetry';rxMessages=0;subscriptionOK=false;telemetry=null;status=null;lastRx=0;el('rxCount').textContent='0';el('subState').textContent='SUBSCRIBING';el('espState').textContent='WAITING STATUS';el('diagMessage').textContent='Connecting and subscribing to '+base+'/# ...';try{localStorage.setItem('swg-hivemq-v710',JSON.stringify({host,device:dev,user}))}catch(_){};client?.end(true);client=mqtt.connect('wss://'+host+':8884/mqtt',{username:user,password:pass,clientId:'swg-v710-mobile-'+Math.random().toString(16).slice(2,10),clean:true,connectTimeout:20000,reconnectPeriod:5000,keepalive:30});swgCloudAttach(client);client.on('connect',()=>{connected(true);modal(false);client.subscribe(base+'/#',{qos:0},(err,granted)=>{const denied=Array.isArray(granted)&&granted.some(g=>g.qos===128);subscriptionOK=!err&&!denied;el('subState').textContent=subscriptionOK?'SUBSCRIBED':'SUBSCRIBE FAILED';if(!subscriptionOK){el('diagMessage').textContent='Access denied or SUBSCRIBE failed. Check HiveMQ credentials and topic ACL.';log('SUBSCRIBE FAIL '+(err?.message||'ACL denied'));}else{el('diagMessage').textContent='Subscribed. Waiting for ESP32 to publish '+base+'/telemetry';log('SUB OK '+base+'/#');}});log('MQTT WSS connected')});client.on('message',(topic,payload)=>{rxMessages++;el('rxCount').textContent=String(rxMessages);el('lastRxTopic').textContent=topic;let obj;try{obj=JSON.parse(payload.toString())}catch(_){log('Invalid JSON on '+topic+' bytes='+payload.length);return}if(topic===base+'/telemetry'){ingest(obj);el('diagMessage').textContent='Live telemetry received ('+payload.length+' bytes)';if(Date.now()-lastTelemetryLog>30000){lastTelemetryLog=Date.now();log('TELEMETRY RX '+payload.length+' B '+topic);}}else if(topic===base+'/status'){status=obj;el('espState').textContent=obj.online===true?'ONLINE':'OFFLINE';el('deviceState').textContent=obj.online===true?'ONLINE':'OFFLINE';updateButtons();log('ESP32 STATUS: '+(obj.online?'ONLINE':'OFFLINE'));}else if(topic===base+'/ack'){el('ack').textContent=(obj.action||'')+' '+(obj.result||'');el('notice').textContent='ESP32 ACK: '+(obj.result||'');log('ACK '+obj.id+': '+obj.action+' '+obj.result)}else log('RX '+topic)});client.on('error',e=>{el('connectError').textContent=e.message;log('ERROR '+e.message)});client.on('offline',()=>{connected(false);el('subState').textContent='OFFLINE';log('MQTT offline')});client.on('close',()=>{connected(false);el('subState').textContent='DISCONNECTED'})};
+el('connect').onclick=()=>{const host=normalizeHost(el('host').value),dev=el('device').value.trim(),user=el('user').value.trim(),pass=el('pass').value;el('connectError').textContent='';if(!host||!dev||!user||!pass){el('connectError').textContent='กรอก Host / Device ID / Username / Password ให้ครบ';return}if(!window.mqtt){el('connectError').textContent='ไม่สามารถโหลด MQTT.js ได้ เปิด HTML ผ่าน HTTPS ใน Safari/Chrome';return}base='umbrella/'+dev;el('topic').textContent=base;el('expectedTopic').textContent=base+'/telemetry';rxMessages=0;subscriptionOK=false;telemetry=null;status=null;lastRx=0;el('rxCount').textContent='0';el('subState').textContent='SUBSCRIBING';el('espState').textContent='WAITING STATUS';el('diagMessage').textContent='Connecting and subscribing to '+base+'/# ...';try{localStorage.setItem('swg-hivemq-v710',JSON.stringify({host,device:dev,user}))}catch(_){};client?.end(true);client=mqtt.connect('wss://'+host+':8884/mqtt',{username:user,password:pass,clientId:'swg-v710-mobile-'+Math.random().toString(16).slice(2,10),clean:true,connectTimeout:20000,reconnectPeriod:5000,keepalive:30});swgCloudAttach(client);client.on('connect',()=>{connected(true);modal(false);client.subscribe(base+'/#',{qos:0},(err,granted)=>{const denied=Array.isArray(granted)&&granted.some(g=>g.qos===128);subscriptionOK=!err&&!denied;el('subState').textContent=subscriptionOK?'SUBSCRIBED':'SUBSCRIBE FAILED';if(!subscriptionOK){el('diagMessage').textContent='Access denied or SUBSCRIBE failed. Check HiveMQ credentials and topic ACL.';log('SUBSCRIBE FAIL '+(err?.message||'ACL denied'));}else{el('diagMessage').textContent='Subscribed. Waiting for ESP32 to publish '+base+'/telemetry';log('SUB OK '+base+'/#');}});log('MQTT WSS connected')});client.on('message',(topic,payload)=>{rxMessages++;el('rxCount').textContent=String(rxMessages);el('lastRxTopic').textContent=topic;let obj;try{obj=JSON.parse(payload.toString())}catch(_){log('Invalid JSON on '+topic+' bytes='+payload.length);return}if(topic===base+'/telemetry'){ingest(obj);el('diagMessage').textContent='Live telemetry received ('+payload.length+' bytes)';if(Date.now()-lastTelemetryLog>30000){lastTelemetryLog=Date.now();log('TELEMETRY RX '+payload.length+' B '+topic);}}else if(topic===base+'/status'){status=obj;el('espState').textContent=obj.online===true?'ONLINE':'OFFLINE';el('deviceState').textContent=obj.online===true?'ONLINE':'OFFLINE';updateButtons();log('ESP32 STATUS: '+(obj.online?'ONLINE':'OFFLINE'));}else if(topic===base+'/ack'){el('ack').textContent=(obj.action||'')+' '+(obj.result||'');el('notice').textContent='ESP32 ACK: '+(obj.result||'');log('ACK '+obj.id+': '+obj.action+' '+obj.result)}else if(topic===base+'/diag/response'){/* handled by PLC Ladder monitor */}else log('RX '+topic)});client.on('error',e=>{el('connectError').textContent=e.message;log('ERROR '+e.message)});client.on('offline',()=>{connected(false);el('subState').textContent='OFFLINE';log('MQTT offline')});client.on('close',()=>{connected(false);el('subState').textContent='DISCONNECTED'})};
 el('disconnect').onclick=()=>{client?.end(true);client=null;connected(false);log('Disconnected')};
 function command(action){if(!client?.connected)return;if(action==='OPEN' && (!status?.openAllowed || !confirm('OPEN จะผ่าน Safety และยังไม่สั่ง RF จริง ยืนยันหรือไม่?')))return;if(action==='CLOSE'&&!confirm('ส่งคำสั่ง CLOSE แบบจำลอง?'))return;const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const cmd={device:el('device').value.trim(),id,action,ts:Math.floor(Date.now()/1000)};client.publish(base+'/cmd',JSON.stringify(cmd),{qos:1,retain:false},err=>{if(err)log('SEND ERROR '+err.message);else log('TX '+action+' id='+id)});el('notice').textContent='รอ ACK จาก ESP32: '+action}
 for(let a of ['OPEN','CLOSE','STOP'])el(a.toLowerCase()+'Btn').onclick=()=>command(a);
@@ -2893,132 +2893,158 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
   #cloud-settings .cloud-days label{padding:7px 9px;font-size:12.5px}
 }
 </style>
+<style id="swg-ladder-online-css">
+#swg-ladder .swg-ladder-comments{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 12px;line-height:1.4;color:#42657b;font-size:10px}
+#swg-ladder .swg-ladder-comments span{padding:3px 6px;background:#f0f8fb;border-radius:7px;border:1px solid #e2eef4}
+#swg-ladder .swg-ladder-comments b{color:#175b76}
+#swg-ladder .ladder-progress{height:7px;border-radius:10px;background:#dfebee;overflow:hidden;margin:7px 0}
+#swg-ladder .ladder-progress span{display:block;height:100%;border-radius:10px;background:#0daa77;transition:width .35s ease}
+</style>
 <script id="swg-ladder-v29-script">
 'use strict';
-/* SWG-DECODE V2.9 Ladder Preview - reads existing telemetry variable; zero additional MQTT messages. */
+/* SWG-DECODE V2.9 online diagnostic on-demand. No commands, no RF, no fabricated timers. */
 (function(){
-  const $=id=>document.getElementById(id);
-  let active=false, current=null, received=0;
-  const nameMap={
-    mode:'AUTO mode / โหมดอัตโนมัติ',rtc:'DS3231 RTC Valid / เวลาถูกต้อง',schedule:'Schedule Active / อยู่ในเวลาที่ตั้ง',
-    closed:'Reed CLOSED / หลังคาปิดสุด',open:'Reed OPEN / หลังคาเปิดสุด',reed:'Reed Guard / ไม่มี Conflict',
-    wind:'Wind Below Warning / ลมไม่เกิน Warning',temp:'DS18B20 Temp High / อุณหภูมิสูงถึง Open Trigger',
-    cool:'Temp Low / อุณหภูมิต่ำถึง Close Trigger',critical:'Wind Critical / ลมถึงระดับ Critical',
-    emergency:'Emergency Bypass / โหมดทดสอบ',rf:'RF TX Running / กำลังส่ง RF'
-  };
-  const bool=(v)=>typeof v==='boolean'?v:null;
-  const num=v=>typeof v==='number'&&Number.isFinite(v)?v:null;
-  const val=v=>v===null||v===undefined?'NOT AVAILABLE':typeof v==='boolean'?(v?'ON':'OFF'):String(v);
-  const state=(t)=>{
-    const rpm=num(t.wind_corrected_rpm)??num(t.rpm), gust=num(t.wind_gust_rpm),warning=num(t.wind_warning_rpm), critical=num(t.wind_critical_rpm), temperature=num(t.temperature_corrected_c)??num(t.temperature_c),high=num(t.temp_open_c),low=num(t.temp_close_c);
-    const reedConflict=bool(t.reed_conflict_confirmed);
-    return {rpm,gust,warning,critical,temperature,high,low,
-      mode:t.control_mode==null?null:t.control_mode==='AUTO',rtc:bool(t.rtc_ok),schedule:bool(t.schedule_active),
-      closed:t.position==null?null:t.position==='CLOSED',open:t.position==null?null:t.position==='OPEN',
-      reed:reedConflict==null?null:!reedConflict,
-      wind:rpm!=null&&gust!=null&&warning!=null?Math.max(rpm,gust)<warning:null,
-      critical:rpm!=null&&gust!=null&&critical!=null?Math.max(rpm,gust)>=critical:null,
-      temp:temperature!=null&&high!=null?temperature>=high:null,
-      cool:temperature!=null&&low!=null?temperature<low:null,
-      emergency:t.control_mode==null?null:t.control_mode==='EMERGENCY',
-      rf:bool(t.rf_tx_running),
-      requested:t.requested_action??null,phase:t.auto_retry_phase??null,
-      reason:t.safety_reason??null
-    };
-  };
-  const green='#13a873',gray='#9ab1bc',red='#d94343';
-  function rung(title,defs,coil,coilState,note){
-    const W=760,Y=57,left=30,step=124,end=left+defs.length*step;
-    let powered=true,unknown=false,prev=left,segments='';
-    const text=(x,y,str,sz=11,fill='#285473')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" fill="${fill}">${String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}</text>`;
-    for(let i=0;i<defs.length;i++){
-      const d=defs[i],x=left+step*i+62,ok=d.value===null?null:(d.nc?!d.value:!!d.value),front=powered&&!unknown;
-      const before=front?green:gray,after=front&&ok===true?green:gray;
-      segments+=`<path d="M${prev} ${Y} H${x-15}" stroke="${before}" stroke-width="3" fill="none"/>`;
-      segments+=`<path d="M${x-12} ${Y-13}V${Y+13} M${x+12} ${Y-13}V${Y+13}" stroke="${ok===true?green:ok===null?gray:red}" stroke-width="3"/>`;
-      if(d.nc)segments+=`<path d="M${x-12} ${Y+13}L${x+12} ${Y-13}" stroke="${ok===true?green:gray}" stroke-width="2"/>`;
-      segments+=`<path d="M${x+15} ${Y} H${x+42}" stroke="${after}" stroke-width="3"/>`;
-      segments+=text(x,18,d.key,10)+text(x,98,ok===null?'N/A':ok?'ON':'OFF',11,ok===true?green:ok===false?red:gray);
-      prev=x+42;if(ok===null)unknown=true;powered=powered&&ok===true;
-    }
-    const coilX=660,color=coilState===true?green:coilState===false?gray:gray;
-    segments+=`<path d="M${prev} ${Y}H${coilX-22}" stroke="${powered&&!unknown?green:gray}" stroke-width="3"/>`;
-    segments+=`<path d="M${coilX-17} ${Y-17}Q${coilX-33} ${Y} ${coilX-17} ${Y+17} M${coilX+17} ${Y-17}Q${coilX+33} ${Y} ${coilX+17} ${Y+17}" stroke="${color}" stroke-width="3" fill="none"/>`;
-    segments+=`<path d="M${coilX+23} ${Y}H730" stroke="${color}" stroke-width="3"/>`;
-    segments+=text(coilX,18,coil,10)+text(coilX,98,coilState===null?'NOT SENT':coilState?'TRUE':'FALSE',10,color);
-    return `<div class="ladder-rung"><div class="ladder-rung-title"><span>${title}</span><span>${note}</span></div><svg viewBox="0 0 ${W} 114" role="img"><path d="M${left} 5V105 M730 5V105" stroke="#9cbac9" stroke-width="2"/>${segments}</svg></div>`;
+ const $=id=>document.getElementById(id), G='#08a675', O='#93aab5', R='#dd4545';
+ const b=v=>typeof v==='boolean'?v:null, n=v=>typeof v==='number'&&Number.isFinite(v)?v:null;
+ const text=v=>v==null?'NOT AVAILABLE':typeof v==='boolean'?(v?'ON':'OFF'):String(v);
+ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const info={mode:'AUTO / Automatic operation',rtc:'DS3231 / RTC time valid',schedule:'Schedule / within allowed time',
+   reed:'Reed Sensor / no conflict',closed:'REED CLOSED / fully retracted',open:'REED OPEN / fully extended',
+   cpr:'Wind encoder / CPR calibrated',approved:'Wind calibration / thresholds approved',
+   wind:'Wind safe / below warning',critical:'Wind Critical / latched alarm',
+   tvalid:'DS18B20 / valid temperature',hot:'Temperature ≥ OPEN threshold',cool:'Temperature ≤ CLOSE threshold',
+   hotDone:'TON HOT / opening delay complete',coolDone:'TON COOL / closing delay complete',
+   reed_conflict:'Reed Guard / conflict must be OFF (NC)',
+   emergency:'Emergency Bypass / current operating mode',rf:'CC1101 / actual TX burst flag',
+   retry:'AutoRetry / target verification',settled:'Reed target stable for configured time'};
+ let enabled=false,diag=null,received=0,lastSnap=0,pending=null,sequence=0,attached=null,monitorTick=null,fail='WAITING FOR SNAPSHOT';
+ const invalidate=(s)=>{diag=null;received=0;fail=s;draw();};
+ function getState(d){
+   if(!d)return Object.fromEntries(Object.keys(info).map(x=>[x,null]));
+   const speed=n(d.wind_rpm),gust=n(d.gust_rpm),warning=n(d.wind_warning);
+   const temperature=n(d.temp_c), hi=n(d.temp_open),lo=n(d.temp_close);
+   return {mode:d.mode==='AUTO',rtc:b(d.rtc),schedule:b(d.schedule),reed:b(d.reed_conflict)===null?null:!d.reed_conflict,
+     open:b(d.reed_open),closed:b(d.reed_closed),cpr:b(d.cpr),approved:b(d.wind_approved),
+     wind:speed!=null&&gust!=null&&warning!=null&&b(d.wind_latched)!=null ?
+       Math.max(speed,gust)<warning&&!d.wind_latched:null,
+     critical:b(d.wind_latched),tvalid:b(d.temperature_valid),
+     hot:temperature!=null&&hi!=null?temperature>=hi:null,cool:temperature!=null&&lo!=null?temperature<=lo:null,
+     hotDone:b(d.timers?.temp_open?.done),coolDone:b(d.timers?.temp_close?.done),
+     emergency:d.mode==='EMERGENCY',rf:b(d.rf_tx_running),
+     retry:d.retry_phase==='VERIFYING',settled:b(d.timers?.reed_settle?.done)};
+ }
+ function rung(name,inputs,coil,coilValue,note){
+   const W=900,Y=68,dx=inputs.length>6?104:115,left=22,coilX=820;let x0=left,power=true,hasUnknown=false,svg='';
+   const lbl=(x,y,s,size=11,color='#244966')=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" fill="${color}">${esc(s)}</text>`;
+   svg+=`<path d="M${left} 7V125 M885 7V125" stroke="#a2bfcd" stroke-width="2" fill="none"/>`;
+   for(let i=0;i<inputs.length;i++){
+     const c=inputs[i],x=left+dx*i+dx/2,cond=c.v===null?null:(c.nc?!c.v:!!c.v),flow=power&&!hasUnknown;
+     svg+=`<path d="M${x0} ${Y} H${x-15}" stroke="${flow?G:O}" stroke-width="3.5" fill="none"/>`;
+     // Conducting contact gets GREEN bars; failing contact gets RED bars inside as requested.
+     const contactColor=cond==null?O:cond?G:R;
+     svg+=`<path d="M${x-11} ${Y-14}V${Y+14} M${x+11} ${Y-14}V${Y+14}" stroke="${contactColor}" stroke-width="4" stroke-linecap="round"/>`;
+     if(c.nc)svg+=`<path d="M${x-12} ${Y+14} L${x+12} ${Y-14}" stroke="${contactColor}" stroke-width="2"/>`;
+     svg+=`<path d="M${x+14} ${Y}H${x+dx/2}" stroke="${flow&&cond===true?G:O}" stroke-width="3.5"/>`;
+     svg+=lbl(x,22,c.key,10)+lbl(x,112,cond==null?'N/A':cond?'ON':'OFF',12,contactColor);
+     x0=x+dx/2;if(cond===null)hasUnknown=true;power=power&&cond===true;
+   }
+   const energised=power&&!hasUnknown;
+   svg+=`<path d="M${x0} ${Y}H${coilX-24}" stroke="${energised?G:O}" stroke-width="3.5" fill="none"/>`;
+   const color=coilValue==null?O:coilValue?G:O;
+   svg+=`<path d="M${coilX-16} ${Y-18}Q${coilX-36} ${Y} ${coilX-16} ${Y+18} M${coilX+16} ${Y-18}Q${coilX+36} ${Y} ${coilX+16} ${Y+18}" stroke="${color}" stroke-width="4" fill="none"/>`;
+   svg+=`<path d="M${coilX+22} ${Y} H885" stroke="${energised&&coilValue===true?G:O}" stroke-width="3.5"/>`;
+   svg+=lbl(coilX,22,coil,11)+lbl(coilX,112,coilValue===null?'UNKNOWN':coilValue?'ON':'OFF',11,color);
+   const mismatch=coilValue===true&&!energised;
+   return `<div class="ladder-rung"><div class="ladder-rung-title"><span>${esc(name)}</span><span>${esc(note)}${mismatch?' · CHECK ACTUAL LOGIC PATH':''}</span></div><svg viewBox="0 0 ${W} 128" aria-label="${esc(name)}"><title>${esc(name)} · ${esc(note)}</title>${svg}</svg><div class="swg-ladder-comments">${inputs.map(v=>`<span title="${esc(info[v.key]||v.key)}"><b>${esc(v.key)}</b> ${esc(info[v.key]||'Logic state')}</span>`).join('')}</div></div>`;
+ }
+ function set(id,value){const e=$(id);if(e)e.textContent=value}
+ const fmtMs=v=>!v?'0s':v>=60000?(v/60000).toFixed(1)+'m':v>=1000?(v/1000).toFixed(1)+'s':v+'ms';
+ function draw(){
+  const alive=diag && received && Date.now()-received<16000;
+  const d=alive?diag:null,s=getState(d);
+  set('ladder-data-state',alive?'ESP32 SNAPSHOT · '+Math.floor((Date.now()-received)/1000)+'s':fail);
+  set('ladder-intent',d?text(d.request):'NOT AVAILABLE');
+  set('ladder-rf',d?text(d.rf_tx_running):'NOT VERIFIED');
+  const first=d?d.reason==='NORMAL'?'NONE':d.reason:'NOT AVAILABLE';
+  set('ladder-first-block',first);
+  const ins=(...names)=>names.map(key=>({key,v:s[key]}));
+  const rg=[
+    rung('R001 · AUTO OPEN PERMISSIVES',[...ins('mode','rtc','schedule','cpr','approved','wind'),{key:'reed_conflict',v:d?b(d.reed_conflict):null,nc:true}],'OPEN PERMIT',null,'Diagnostic projection'),
+    rung('R002 · TEMP HIGH → TON OPEN',ins('mode','closed','tvalid','hot','hotDone'),'REQUEST OPEN',d?d.request==='REQUEST_OPEN':null,'Source updateSafety()'),
+    rung('R003 · TEMP LOW → TON CLOSE',ins('mode','open','tvalid','cool','coolDone'),'REQUEST CLOSE',d?d.request==='REQUEST_CLOSE':null,'Source updateSafety()'),
+    rung('R004 · WIND CRITICAL SAFETY',ins('critical','open'),'SAFE RETRACT',d?d.request==='SAFE_RETRACT_REQUEST':null,'Critical latch · source priority applies'),
+    rung('R005 · REED VERIFY / RETRY',ins('retry','reed','settled'),'VERIFY PASS',null,'Monitor-only RF AUTO disabled'),
+    rung('R006 · EMERGENCY BYPASS / RF',ins('emergency'),'RF TX RUNNING',d?b(d.rf_tx_running):null,'RF is independent of AUTO output')
+  ];
+  $('ladder-rungs').innerHTML=rg.join('');
+  const names=[['temp_open','T001 · TEMP OPEN','High temp delay while CLOSED'],
+   ['temp_close','T002 · TEMP CLOSE','Low temp delay while OPEN'],
+   ['wind_recovery','T003 · WIND RECOVERY','Below WARNING after critical latch'],
+   ['retry_verify','T004 · RETRY VERIFY','Target endpoint verification timeout'],
+   ['retry_gap','T005 · RETRY GAP','Wait before next logical retry intent'],
+   ['reed_settle','T006 · REED SETTLE','Stable target Reed before confirmation'],
+   ['hold_ap','T007 · EMERGENCY AP HOLD','Local AP hold before RF request'],
+   ['hold_cloud','T008 · EMERGENCY CLOUD HOLD','Cloud hold before RF request']];
+  $('ladder-timing').innerHTML=names.map(([k,label,desc])=>{
+   const t=d?.timers?.[k],status=t?(t.done?'DONE':t.en?'TIMING':'IDLE'):'NOT AVAILABLE';
+   return `<div class="ladder-time-card"><strong>${esc(label)}</strong><div class="ladder-time-val">PT ${t?fmtMs(t.pt):'N/A'} · ET ${t?fmtMs(t.et):'N/A'}</div><div class="ladder-progress"><span style="width:${t&&t.pt?Math.min(100,100*t.et/t.pt):t&&t.done?100:0}%"></span></div><small>Q / DONE: <span class="ladder-time-status">${status}</span></small><small>${desc}</small></div>`;
+  }).join('');
+  const rows=[['Mode',d?.mode,'AUTO / MANUAL / EMERGENCY'],['Safety / First blocker',d?.reason,'Actual Firmware reason'],
+   ['Wind RPM / Gust',d?text(d.wind_rpm)+' / '+text(d.gust_rpm):null,'Wind Warning '+text(d?.wind_warning)+' / Critical '+text(d?.wind_critical)],
+   ['DS18B20 °C',d?.temp_c,'OPEN ≥ '+text(d?.temp_open)+' °C, CLOSE ≤ '+text(d?.temp_close)+' °C'],
+   ['DS3231 RTC',d?.rtc,'RTC valid'],['Schedule',d?.schedule,'Schedule active'],
+   ['Reed OPEN / CLOSED',d?text(d.reed_open)+' / '+text(d.reed_closed):null,'Debounced inputs'],
+   ['Reed conflict',d?.reed_conflict,'Fault if both active'],['Reed vibration',d?.reed_vibration,'Unstable sensor diagnostic'],
+   ['AutoRetry',d?.retry_phase,'No AUTO physical RF'],['CC1101 RF TX',d?.rf_tx_running,'RF TX flag is not receiver ACK'],
+   ['Force output enable',d?.force_enabled,'HARD DISABLED · hardware interlock not validated']];
+  $('ladder-device-rows').innerHTML=rows.map(([k,v,desc])=>`<tr><td>${esc(k)}</td><td>${esc(text(v))}</td><td>${esc(desc)}</td></tr>`).join('');
+  set('ladder-trace',d?'Source snapshot #'+d.seq+' · device millis '+d.ms+' · safety '+text(d.safety)+' / '+text(d.reason)+' · requested '+text(d.request)+' · RF_TX '+text(d.rf_tx_running)+' · Force OFF (locked)':'No complete, fresh diagnostic response. '+fail+'; ordinary telemetry must not be used to invent timer progress.');
+ }
+ function cleanPending(){pending=null}
+ function receive(topic,buf){
+  if(!base || topic!==base+'/diag/response')return;
+  let obj;try{obj=JSON.parse(buf.toString())}catch(_){fail='INVALID DIAGNOSTIC JSON';draw();return}
+  if(!pending||obj.id!==pending.id||obj.device!==pending.device||obj.schema!==1||obj.parts!==2||!Number.isInteger(obj.seq))return;
+  if(obj.part!==1&&obj.part!==2)return;
+  if(pending.seq!=null && pending.seq!==obj.seq)return;
+  pending.seq=obj.seq;pending.parts[obj.part]=obj.data;
+  if(pending.parts[1]&&pending.parts[2]){
+    const a=pending.parts[1],bb=pending.parts[2];
+    if(a.seq!==obj.seq||a.schema!==1||!bb.timers){fail='INCOMPLETE SCHEMA';cleanPending();draw();return}
+    diag={...a,timers:bb.timers};received=Date.now();lastSnap=received;cleanPending();fail='OK';draw();
   }
-  function draw(t,stamp){
-    const s=state(t),stale=Date.now()-stamp>20000,live=!stale;
-    $('ladder-data-state').textContent=live?'LIVE · '+Math.round((Date.now()-stamp)/1000)+'s':'STALE / NO DATA';
-    const keys=['mode','rtc','schedule','reed','closed','wind','temp'];
-    const first=keys.find(k=>s[k]!==true);
-    $('ladder-first-block').textContent=live?first?(s[first]===null?'UNKNOWN: ':'BLOCKED: ')+first.toUpperCase():'NONE':'STALE DATA';
-    $('ladder-intent').textContent=live?val(s.requested):'NOT AVAILABLE';
-    $('ladder-rf').textContent=live?val(s.rf):'NOT VERIFIED';
-    const good=(a,b,c,d,e)=>[
-      {key:a,value:live?s[a]:null},{key:b,value:live?s[b]:null},{key:c,value:live?s[c]:null},{key:d,value:live?s[d]:null},{key:e,value:live?s[e]:null}];
-    const rg=[
-      rung('R001 · AUTO OPEN PERMISSIONS',good('mode','rtc','schedule','wind','reed'),'OPEN PERMIT',null,'Logical contacts'),
-      rung('R002 · TEMP OPEN DEMAND',good('mode','schedule','closed','wind','temp'),'OPEN REQUEST',live?s.requested==='REQUEST_OPEN':null,'Compare to actual request'),
-      rung('R003 · AUTO CLOSE: COOL',good('mode','rtc','open','reed','cool'),'CLOSE REQUEST',live?s.requested==='REQUEST_CLOSE':null,'Temperature logic'),
-      rung('R004 · WIND CRITICAL',[{key:'REED OPEN',value:live?s.open:null},{key:'WIND CRIT',value:live?s.critical:null}],'RETRACT REQ',live?s.requested==='SAFE_RETRACT_REQUEST':null,'Highest wind event'),
-      rung('R005 · EMERGENCY BYPASS', [{key:'EMERGENCY',value:live?s.emergency:null}],'RF TX ACTIVE',live?s.rf:null,'Physical RF separate'),
-    ];
-    $('ladder-rungs').innerHTML=rg.join('');
-    const rows=[
-      ['DS18B20 Temperature',s.temperature,'Temp >= '+val(s.high)+'°C / Close < '+val(s.low)+'°C'],
-      ['Magnetic Encoder RPM',s.rpm,'Warning '+val(s.warning)+' RPM / Critical '+val(s.critical)+' RPM'],
-      ['Wind Gust',s.gust,'3-second peak (if delivered)'],
-      ['DS3231 RTC',s.rtc,'Time valid'],
-      ['Schedule',s.schedule,'Within configured day / time'],
-      ['Reed OPEN / CLOSED',val(s.open)+' / '+val(s.closed),'Physical endpoints'],
-      ['ReedGuard',s.reed,'Conflict free'],
-      ['Auto Retry Phase',s.phase,'Elapsed / Preset must come from firmware'],
-      ['Auto Retry Countdown',t.auto_retry_countdown_sec,'Seconds remaining'],
-      ['Auto Retry Verify Timer',t.auto_retry_verify_sec,'Preset seconds'],
-      ['Auto Retry Gap Timer',t.auto_retry_gap_sec,'Preset seconds'],
-      ['Wind Recovery Timer',t.wind_recovery_seconds,'Preset seconds; elapsed not available'],
-      ['Emergency Hold Timer','NOT AVAILABLE','3-second hold in Firmware; no timer state in telemetry'],
-      ['SD Card',t.sd_logging,'Storage logging status'],
-      ['CC1101 RF TX Running',s.rf,'Physical command not inferred from request'],
-      ['MQTT',t.mqtt_connected,'ESP32 broker connection status']
-    ];
-    // V0.7.19 source constants: tempOpenDelaySec=180, tempCloseDelaySec=300,
-    // windRecoverySec=300, autoRetryVerifySec=60, autoRetryGapSec=10,
-    // autoRetrySettleMs=500, EMERGENCY_HOLD_MS=3000.
-    // PT from telemetry only when exposed. ET/DONE are NOT exposed in normal telemetry.
-    const timers=[
-      ['T_TEMP_OPEN','Temperature Open Delay','temp_open_delay_sec',180,'s','High temperature while CLOSED; hotSince'],
-      ['T_TEMP_CLOSE','Temperature Close Delay','temp_close_delay_sec',300,'s','Low temperature while OPEN; coolSince'],
-      ['T_WIND_RECOVERY','Wind Critical Recovery','wind_recovery_seconds',300,'s','Wind below recovery threshold continuously'],
-      ['T_RETRY_VERIFY','AutoRetry Target Verify','auto_retry_verify_sec',60,'s','Wait for target Reed confirmation'],
-      ['T_RETRY_GAP','AutoRetry Retry Gap','auto_retry_gap_sec',10,'s','Delay between retry intents'],
-      ['T_REED_SETTLE','Reed Target Settle','auto_retry_settle_ms',500,'ms','Target Reed stable before confirmation'],
-      ['T_EMERGENCY_HOLD','Emergency RF Hold',null,3000,'ms','Server-validated 3-second hold; not a Force permission']
-    ];
-    $('ladder-timing').innerHTML=timers.map(([tag,label,key,defaultPt,unit,comment])=>{
-      const pt=key&&live&&num(t[key])!==null?num(t[key]):null;
-      const ptText=pt===null?'NOT AVAILABLE (source default '+defaultPt+' '+unit+')':pt+' '+unit+' (telemetry)';
-      return `<div class="ladder-time-card"><strong>${tag} · ${label}</strong><div class="ladder-time-val">PT: ${ptText}</div><small>ET: <span class="ladder-time-status">NOT AVAILABLE</span> · DONE: <span class="ladder-time-status">UNKNOWN</span></small><small>${comment}</small></div>`;
-    }).join('');
-    $('ladder-device-rows').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]===null||r[1]===undefined?'NOT AVAILABLE':val(r[1])}</td><td>${r[2]}</td></tr>`).join('');
-    $('ladder-trace').textContent=(live?'Telemetry received: '+new Date(stamp).toLocaleTimeString('th-TH'):'Telemetry STALE; disable live interpretation')+' | Safety: '+val(s.reason)+' | Requested: '+val(s.requested)+' | AutoRetry: '+val(s.phase)+' | RF tx running: '+val(s.rf)+' | Reed OPEN/CLOSED: '+val(s.open)+' / '+val(s.closed)+'. Note: diagnostic rendering only; not receiver ACK.';
-  }
-  $('ladder-snapshot').addEventListener('click',()=>{
-    if(typeof telemetry==='object'&&telemetry&&lastRx){current={...telemetry};received=lastRx;draw(current,received);$('ladder-monitor-mode').textContent='SNAPSHOT · LAST TELEMETRY';}
-    else {$('ladder-data-state').textContent='NO TELEMETRY';$('ladder-monitor-mode').textContent='NO DATA';}
+ }
+ function attach(){if(typeof client==='undefined'||!client?.connected||!base)return false;
+  if(attached===client)return true;
+  if(attached){try{attached.off('message',receive)}catch(_){}}
+  client.on('message',receive);attached=client;return true;
+ }
+ function request(){
+  if(!attach()){fail='MQTT OFFLINE';draw();return}
+  if(diag && Date.now()-received<2600){fail='RECENT SNAPSHOT';draw();return}
+  if(pending){if(Date.now()-pending.at<8500)return;pending=null;fail='INCOMPLETE / TIMEOUT';}
+  const device=base.slice('umbrella/'.length);
+  if(!device){fail='DEVICE NOT CONFIGURED';draw();return}
+  const id='ladder'+Date.now().toString(36)+(++sequence).toString(36);
+  pending={id,device,at:Date.now(),parts:{},seq:null};fail='WAITING FOR ESP32 PART 1/2';
+  client.publish(base+'/diag/request',JSON.stringify({id,device,action:'SNAPSHOT',ts:String(Math.floor(Date.now()/1000))}),{qos:0,retain:false},err=>{
+    if(err){pending=null;fail='MQTT PUBLISH FAILED';draw()}
   });
-  $('ladder-live').addEventListener('click',()=>{active=true;$('ladder-monitor-mode').textContent='LIVE · EXISTING MQTT';refresh()});
-  $('ladder-stop').addEventListener('click',()=>{active=false;$('ladder-monitor-mode').textContent='STOPPED';});
-  function refresh(){if(!active||$('swg-ladder').hidden)return;
-    if(typeof telemetry==='object'&&telemetry&&lastRx){current=telemetry;received=lastRx;draw(current,received)}
-    else $('ladder-data-state').textContent='WAITING FOR MQTT';
-  }
-  setInterval(refresh,1000);
-  document.querySelectorAll('[data-nav="ladder"]').forEach(b=>b.addEventListener('click',()=>{active=true;$('ladder-monitor-mode').textContent='LIVE · EXISTING MQTT';setTimeout(refresh,40)}));
-  // initial fixed diagram with no fabricated ON conditions
-  draw({},0);
+ }
+ function stop(){enabled=false;pending=null;set('ladder-monitor-mode','STOPPED');if(monitorTick){clearInterval(monitorTick);monitorTick=null}}
+ $('ladder-snapshot').addEventListener('click',()=>{stop();request();set('ladder-monitor-mode','SNAPSHOT · REQUEST SENT')});
+ $('ladder-live').addEventListener('click',()=>{enabled=true;set('ladder-monitor-mode','LIVE · ON-DEMAND / 5s');if(!monitorTick){monitorTick=setInterval(()=>{
+    if(!$('swg-ladder')||$('swg-ladder').hidden){stop();return}
+    if(pending&&Date.now()-pending.at>8500){pending=null;fail='INCOMPLETE / TIMEOUT';draw()}
+    if(enabled&&(!pending)&&Date.now()-lastSnap>=5000)request();
+  },1000)}if(Date.now()-lastSnap>=3000)request()});
+ $('ladder-stop').addEventListener('click',stop);
+ document.querySelectorAll('[data-nav="ladder"]').forEach(x=>x.addEventListener('click',()=>{
+   // Opening the page does not auto-publish; user must select Snapshot or Live.
+   draw();
+ }));
+ setInterval(()=>{if(pending&&Date.now()-pending.at>8500){pending=null;fail='INCOMPLETE / TIMEOUT'}if(diag && Date.now()-received>16000){fail='STALE DIAGNOSTICS'}draw()},1800);
+ draw();
 })();
 </script>
 </body></html>
