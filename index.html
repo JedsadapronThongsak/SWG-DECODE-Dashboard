@@ -2141,18 +2141,26 @@ let spinning=false,frameId=0,lastFrame=0,pointerX=null,dragActive=false;
 /* SWG_MECHANICAL_ROOF45_V1: purely 360 visual preview. Geometry moves; NO opacity crossfade. */
 const ROOF_MOTION_MS=45000;
 let roofPosition=1,roofFrom=1,roofGoal=1,roofStarted=0,roofMoving=false,roofRAF=0,livePrev='unknown';
+/* SWG_CANOPY_COVERS_CASE_V2 — 8-angle geometric canopy covers roof cassette when fully open.
+ * Visual-only. 45s full-travel / proportional remaining duration, no cross-fade.
+ * The original 8-view car photography, MQTT, safety and RF logic are unchanged.
+ */
 const roofShape=[
-  [48,479,265,165,181], [95,480,286,170,183], [94,475,278,158,183], [98,422,260,159,181],
-  [50,421,235,160,181], [53,388,220,170,184], [38,425,232,151,180], [81,435,258,149,179]
+ // left, right, cassette center X, canopy apex Y, cassette foot Y, front-fabric centroid X
+ [32,489,322,132,181,280], [24,494,341,142,192,300],
+ [35,489,289,135,182,270], [79,431,258,134,179,258],
+ [31,478,254,134,182,252], [25,472,191,139,191,222],
+ [25,476,203,130,181,244], [72,440,264,128,181,264]
 ];
 function roofMotion(target,instant=false){
  target=Math.max(0,Math.min(1,target));
  if(roofRAF){cancelAnimationFrame(roofRAF);roofRAF=0;}
  roofFrom=roofPosition;roofGoal=target;
  if(instant||Math.abs(roofFrom-target)<.0001){roofPosition=target;roofMoving=false;render();return;}
+ const ms=ROOF_MOTION_MS*Math.abs(roofGoal-roofFrom);
  roofStarted=performance.now();roofMoving=true;
  function tick(t){
-   let p=Math.min(1,Math.max(0,(t-roofStarted)/ROOF_MOTION_MS));
+   const p=Math.min(1,Math.max(0,(t-roofStarted)/ms));
    roofPosition=roofFrom+(roofGoal-roofFrom)*p;
    render();
    if(p<1)roofRAF=requestAnimationFrame(tick);
@@ -2161,36 +2169,55 @@ function roofMotion(target,instant=false){
  roofRAF=requestAnimationFrame(tick);
 }
 function drawMechanicalRoof(n,x,y,s){
- // Geometry is defined in each of the original eight 512x512 360-degree views.
- // Awning extends horizontally from the roof box, remains low over the car,
- // and retracts back to the original mount without changing car body pixels.
  const p=Math.max(0,Math.min(1,roofPosition));
- if(p<=.001)return;
- const a=roofShape[n], L=a[0],R=a[1],M=a[2],top=a[3],mount=a[4];
- const half=33+(R-L-66)*p*.5;
- const cx=M,cy=mount-2-(mount-top-2)*Math.min(1,p);
- const left=cx-half,right=cx+half;
+ if(p<=.001)return; // CLOSED: retain the original cassette photograph.
+ const a=roofShape[n];
+ const left=a[0],right=a[1],caseX=a[2],apexY=a[3],footY=a[4],frontX=a[5];
+ const spread=Math.pow(p,0.72); // Actual fabric expands from cassette, not opacity/fade.
+ const lt=caseX+(left-caseX)*spread, rt=caseX+(right-caseX)*spread;
+ const apex={x:caseX,y:footY-12-(footY-apexY-12)*p};
+ const rearLeft={x:caseX+(lt-caseX)*.79,y:footY-10-15*p};
+ const rearRight={x:caseX+(rt-caseX)*.79,y:footY-10-15*p};
+ const farLeft={x:lt,y:footY-12+4*p};
+ const farRight={x:rt,y:footY-12+4*p};
+ const nearLeft={x:caseX+(lt-caseX)*.73,y:footY-4+5*p};
+ const nearRight={x:caseX+(rt-caseX)*.73,y:footY-4+5*p};
+ const front={x:caseX+(frontX-caseX)*spread,y:footY+1+17*p};
  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
- // Arms articulate upward/outward (not a fade/overlay).
- ctx.lineCap='round';ctx.lineWidth=4;ctx.strokeStyle='#253541';
- ctx.beginPath();ctx.moveTo(M-22,mount);ctx.lineTo(M-25-half*.47,cy+9);ctx.moveTo(M+22,mount);ctx.lineTo(M+25+half*.47,cy+9);ctx.stroke();
- // Narrow aerodynamic sail with curved top and a thin leading edge.
- const h=4+9*p;const grad=ctx.createLinearGradient(0,cy-6,0,cy+h);
- grad.addColorStop(0,'#1b3558');grad.addColorStop(.53,'#172d4c');grad.addColorStop(1,'#0b1c35');
- ctx.fillStyle=grad;ctx.strokeStyle='#0a2039';ctx.lineWidth=1;
- ctx.beginPath();ctx.moveTo(left,cy+h*.5);
- ctx.quadraticCurveTo(cx,cy-4-6*p,right,cy+h*.5);
- ctx.quadraticCurveTo(cx,cy+h+1,left,cy+h*.5);
- ctx.closePath();ctx.fill();ctx.stroke();
- ctx.strokeStyle='rgba(158,190,223,.65)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(left+5,cy+h*.4);ctx.quadraticCurveTo(cx,cy-4-5*p,right-5,cy+h*.4);ctx.stroke();
+ ctx.lineCap='round';ctx.lineJoin='round';
+ // The braces remain below the sheet: visible during partial unfolding only.
+ if(p<.92){
+   ctx.strokeStyle='#26313c';ctx.lineWidth=2.8;
+   ctx.beginPath();ctx.moveTo(caseX-11,footY+3);ctx.lineTo(nearLeft.x*.77+caseX*.23,nearLeft.y+1);
+   ctx.moveTo(caseX+11,footY+3);ctx.lineTo(nearRight.x*.77+caseX*.23,nearRight.y+1);ctx.stroke();
+ }
+ // Top + forward umbrella fabric: rear->front facets occlude the central cassette.
+ // Never use a transparent layer: the fully open sheet physically hides the black box.
+ const v=[farLeft,rearLeft,apex,rearRight,farRight,nearRight,front,nearLeft];
+ const colors=['#607a99','#748eae','#8ca1be','#617c9c','#6985a8','#536f92','#7791b2','#829bbb'];
+ for(let i=0;i<v.length;i++){
+   const b=v[i],c=v[(i+1)%v.length];
+   ctx.beginPath();ctx.moveTo(apex.x,apex.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.closePath();
+   ctx.fillStyle=colors[i];ctx.fill();
+ }
+ // Hem and stitched seams trace the moving geometry; no ghosted cassette.
+ ctx.strokeStyle='#172b42';ctx.lineWidth=1.6;
+ ctx.beginPath();ctx.moveTo(v[0].x,v[0].y);
+ for(let i=1;i<v.length;i++)ctx.lineTo(v[i].x,v[i].y);
+ ctx.closePath();ctx.stroke();
+ ctx.strokeStyle='rgba(219,233,248,.48)';ctx.lineWidth=.75;
+ for(const b of [farLeft,rearLeft,rearRight,farRight,nearRight,front,nearLeft]){
+   ctx.beginPath();ctx.moveTo(apex.x,apex.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+ }
+ // Center crown is fabric, not a storage case.
+ ctx.fillStyle='#8399b7';ctx.beginPath();ctx.ellipse(apex.x,apex.y+1,5.5,2.3,0,0,Math.PI*2);ctx.fill();
  ctx.restore();
 }
 function roofPreviewLabel(){
  const el=q('swgRoof45Status');if(!el)return;
  let pct=Math.round(roofPosition*100);
- el.textContent=(roofMoving?(roofGoal>roofFrom?'OPENING':'CLOSING'):'AWNING')+' '+pct+'%'+(roofMoving?' · 45s visual':' · Preview');
+ el.textContent=(roofMoving?(roofGoal>roofFrom?'OPENING':'CLOSING'):'AWNING')+' '+pct+'%'+(roofMoving?' · Mechanical 45s':' · Visual Preview');
 }
-
 const labels={open:['OPEN · กางเต็มแล้ว','OPEN · fully extended'],closed:['CLOSED · หุบแล้ว','CLOSED · retracted'],moving:['MOVING · ไม่ยืนยันปลายทาง','MOVING · unverified'],unknown:['UNKNOWN · รอตรวจสอบ','UNKNOWN · position unverified'],fault:['FAULT · REED CONFLICT','FAULT · reed conflict']};
 const isEn=()=>document.documentElement.dataset.swgLang==='en';
 function label(state){return (labels[state]||labels.unknown)[isEn()?1:0]}
