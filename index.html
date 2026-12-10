@@ -809,8 +809,7 @@ window.addEventListener('resize',()=>{draw('windGraph',historyWind);draw('tempGr
     });
   }
   function syncRealLimits(t){
-    // Real ESP32 NVS values are shown even before local approval, clearly
-    // labeled PROVISIONAL (not a safe/approved threshold). Never use Browser guesses.
+    // Wind limits are read directly from ESP32 NVS; DIAG17 does not require operator attestation.
     const windOK=t.wind_limits_configured===true;
     settings.wind.lsl=null; // Firmware has no wind LSL parameter
     settings.wind.usl=asNumber(t.wind_warning_rpm);
@@ -822,7 +821,7 @@ window.addEventListener('resize',()=>{draw('windGraph',historyWind);draw('tempGr
     updateLimitReadouts();
     el('windConfigState').textContent=settings.wind.usl!==null&&settings.wind.emergency!==null?
       'ESP32 Wind: WARNING '+settings.wind.usl+' RPM · CRITICAL '+settings.wind.emergency+' RPM · '+
-       (windOK?'LOCALLY APPROVED':'PENDING PHYSICAL APPROVAL (provisional display only)'):
+       (windOK?'LIMITS CONFIGURED':'LIMITS NOT CONFIGURED'):
       'ESP32 Wind: NOT CONFIGURED — set both limits in Wind Settings';
     el('tempConfigState').textContent=settings.temp.lsl!==null&&settings.temp.usl!==null?
       'ESP32 Temperature: CLOSE ≤ '+settings.temp.lsl+' °C · OPEN ≥ '+settings.temp.usl+' °C':
@@ -1681,7 +1680,7 @@ setTab('overview');updateOperatorActions();refreshModePicker();
 
     test('wind_limits_configured','Wind Warning/Critical configured');
     if(t.wind_limits_configured!==true||t.wind_warning_rpm==null||t.wind_critical_rpm==null)
-      add('PENDING','Wind Warning/Critical RPM','Firmware ยังไม่มีค่า Limit จริงที่อนุมัติ — ห้ามใช้ค่า Browser แทน');
+      add('PENDING','Wind Warning/Critical RPM','Firmware ยังไม่มีค่า Wind Limit ที่ถูกต้อง — ห้ามใช้ค่า Browser แทน');
     else add('PASS','Wind Warning/Critical RPM',String(t.wind_warning_rpm)+' / '+String(t.wind_critical_rpm)+' RPM');
     if(t.reed_conflict_confirmed===true||t.reed_open_stable===true&&t.reed_closed_stable===true)
       add('FAULT','Reed OPEN/CLOSED','เซนเซอร์สองตัว Active พร้อมกัน');
@@ -3555,7 +3554,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
    r('R007 · AUTO MODE / RETRY FAULT LATCH',join(c('auto','retryEn'),[nc('retryLock')],c('reedOK','vibFree')),'AUTO RETRY PERMIT','No reset or Force of physical lockout'),
    r('R008 · OPEN ORIGIN / SENSOR PERMISSIVE',c('reedOK','vibFree','originCl','rtc'),'OPEN ORIGIN','Real Reed endpoint; UNKNOWN is not assumed safe'),
    r('R009 · WIND OPEN APPROVAL',join(c('windCfg','windData','windAge','windSafe','schedule'),[nc('windLatch')]),'OPEN WIND OK','Warning threshold and critical latch'),
-   r('R010 · CLOSE ORIGIN / WIND VALID',c('reedOK','vibFree','originOp','windCfg','windData','windAge'),'CLOSE GUARD','Wind limits must be valid; no OPEN-only warning gate'),
+   r('R010 · CLOSE ORIGIN / WIND VALID',c('reedOK','vibFree','originOp','windCfg','windData','windAge'),'CLOSE GUARD','Wind limits/CPR must be valid; no approval step required'),
    r('R011 · RF NORMAL MODE / SAFETY',c('modeN','arm','safetyAge','rtc'),'RF COMMON','RF mode and safety data; no fixed 60s cooldown'),
    r('R012 · AUTO REQUEST / RETRY RUNNING',c('auto','retryEn','retryAct','retrySrc'),'AUTO DEMAND','Check d.request separately; not equivalent to transmission'),
    r('R013 · RF WORKER / MEMORY',c('worker','txIdle','heap'),'RF HARDWARE','CC1101 verified by ccProbe at actual send, not inferred here'),
