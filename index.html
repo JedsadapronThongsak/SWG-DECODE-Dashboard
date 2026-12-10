@@ -417,7 +417,7 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 @media(max-width:600px){.brand small.firmware-version{font-size:9px;letter-spacing:0}}
 </style>
 
-<header><div class="top"><div class="brand"><h1><svg class="swg-cloud-logo" width="38" height="38" viewBox="0 0 56 48" aria-hidden="true"><defs><linearGradient id="sCloud" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00d3ed"/><stop offset="1" stop-color="#196de7"/></linearGradient></defs><path d="M15 40H43C55 39 55 22 45 21C45 7 29 4 22 16C11 12 3 23 8 31C2 38 9 41 15 40Z" fill="none" stroke="url(#sCloud)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SWG-DECODE</span></h1><small>CLOUD HMI v2.9.5 TELEMETRY FIX · XPENG G6</small><small class="firmware-version">ESP32 FIRMWARE v0.7.19 · SOURCE BASELINE</small></div><div class="connect"><span class="status" id="brokerStatus">ยังไม่เชื่อมต่อ</span><button id="openSettings" type="button" aria-label="ตั้งค่าเชื่อมต่อ Cloud / Cloud connection settings">เชื่อมต่อ Cloud ⚙</button><span class="swg-utility-actions"><button type="button" id="swgLanguageButton" class="swg-language-button" aria-label="Switch language to English">EN</button><span class="swg-lang-segment" role="group" aria-label="Language"><button type="button" id="swgLangTH">TH</button><button type="button" id="swgLangEN">EN</button></span><button type="button" class="swg-help-button" data-nav="help" aria-label="Help / วิธีใช้งาน">? <span>Help</span></button></span></div></div>
+<header><div class="top"><div class="brand"><h1><svg class="swg-cloud-logo" width="38" height="38" viewBox="0 0 56 48" aria-hidden="true"><defs><linearGradient id="sCloud" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00d3ed"/><stop offset="1" stop-color="#196de7"/></linearGradient></defs><path d="M15 40H43C55 39 55 22 45 21C45 7 29 4 22 16C11 12 3 23 8 31C2 38 9 41 15 40Z" fill="none" stroke="url(#sCloud)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SWG-DECODE</span></h1><small>CLOUD HMI v2.9.6 TWO-PART TIMER FIX · XPENG G6</small><small class="firmware-version">ESP32 FIRMWARE v0.7.19 · SOURCE BASELINE</small></div><div class="connect"><span class="status" id="brokerStatus">ยังไม่เชื่อมต่อ</span><button id="openSettings" type="button" aria-label="ตั้งค่าเชื่อมต่อ Cloud / Cloud connection settings">เชื่อมต่อ Cloud ⚙</button><span class="swg-utility-actions"><button type="button" id="swgLanguageButton" class="swg-language-button" aria-label="Switch language to English">EN</button><span class="swg-lang-segment" role="group" aria-label="Language"><button type="button" id="swgLangTH">TH</button><button type="button" id="swgLangEN">EN</button></span><button type="button" class="swg-help-button" data-nav="help" aria-label="Help / วิธีใช้งาน">? <span>Help</span></button></span></div></div>
 <nav aria-label="เมนูหลัก"><button type="button" data-nav="overview" class="selected">ภาพรวม</button><button type="button" data-nav="control">ควบคุม</button><button type="button" data-nav="settings">ตั้งค่า</button><button type="button" data-nav="diagnostics">ตรวจสอบ</button><button type="button" data-nav="ladder">🪜 PLC Ladder</button></nav></header>
 <main><div id="hmiToast" class="toast" aria-live="polite"></div>
 <section data-page="overview"><h2 class="page-title">ภาพรวมระบบ</h2><p class="page-intro">ค่าจาก ESP32 ตามเวลาจริง · ไม่มีการจำลองตัวเลขบนหน้าจอ</p>
@@ -560,7 +560,7 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 </div>
 <div class="panel"><h2>เครื่องมือสำหรับผู้ดูแล</h2><p class="help">การทดสอบ Sheets และ Reset Fault ไม่เกี่ยวกับการเปลี่ยนโหมด โปรดใช้เมื่อทราบผลกระทบ</p><div class="cloud-actions"><button id="testSheetCloud">ส่งรายการ TEST ไป Sheets</button><button id="resetRetryCloud">รีเซ็ต Auto Retry Lockout</button><button id="rebootCloud" class="danger">Restart ESP32</button></div><p class="mini">การรีสตาร์ตจะตัด Cloud ชั่วคราว และอาจทำให้ Firmware กลับเป็น AUTO ตามการออกแบบ</p></div></section>
 <section data-page="ladder" hidden id="swg-ladder">
-<h2 class="page-title">PLC Ladder & Live Diagnostics <span style="font-size:12px;color:#387ea8">v2.9.5 TELEMETRY FIX</span></h2>
+<h2 class="page-title">PLC Ladder & Live Diagnostics <span style="font-size:12px;color:#387ea8">v2.9.6 TWO-PART TIMER FIX</span></h2>
 <p class="ladder-lead">Monitor เส้นสัญญาณแบบ PLC · สีเขียว = กระแส Logic ผ่าน · สีเทา = ไม่ผ่าน · สีแดง = Fault · ใช้สถานะที่ Firmware ส่งมาจริงเท่านั้น</p>
 <div class="ladder-callout"><strong>ON-DEMAND DIAGNOSTICS:</strong> อ่าน MQTT Telemetry รุ่นปัจจุบันโดยอัตโนมัติ · Diagnostic Snapshot เพิ่มเติมใช้ได้เมื่อ ESP32 รองรับ · ค่า Timer ET/PT/DONE และ First Blocker ที่ไม่ส่งมาจริงจะแสดง NOT AVAILABLE · Force จริง <strong>ไม่เปิดจาก Cloud</strong> เพราะต้องตรวจวงจรป้องกันเครื่องจักรก่อน</div>
 <div id="ladder-legacy-compat" class="swg-compat-notice" role="status"><strong>Waiting for MQTT Telemetry</strong> · Ladder ใช้ข้อมูลเดิมของ ESP32 ได้โดยไม่ต้องอัปเดต Firmware ส่วน Timer ET/PT/DONE และ RF First Blocker ละเอียดจะรอ Diagnostic Firmware</div>
@@ -577,7 +577,7 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 <section id="ladder-interlock-notifications" aria-live="polite">Waiting for ESP32 full interlock snapshot…</section><div class="swg-compact-head"><strong>QUICK LADDER · 5 MAIN RUNGS</strong><span>Full interlocks remain available below · Diagnostic only</span></div>
 <div id="ladder-rungs" class="ladder-sheet" aria-label="PLC Ladder Quick Monitor"></div>
 <details id="swg-ladder-advanced" class="swg-advanced"><summary>⚙ Advanced Diagnostics · 20 Logic Rungs + 8 Timers <span>กดดู Interlock ทั้งหมด</span></summary><p class="ladder-lead">Full source-based diagnostic projection · ไม่มีการตัด Interlock ใน Firmware · ค่าที่ไม่ได้รับจาก ESP32 แสดง N/A</p><div id="ladder-advanced-rungs" class="ladder-sheet" aria-label="Advanced PLC Ladder Diagnostics"></div></details><p class="ladder-lead">เส้นสีเขียวแสดงสภาวะ Contact ตาม Diagnostic จาก ESP32 ไม่ได้ยืนยันการเคลื่อนที่ของมอเตอร์หรือการรับสัญญาณ RF การแสดง Ladder เป็น Diagnostic Projection ไม่ใช่สำเนา PLC Program 1:1</p></div>
-<div class="panel"><h3>TON / Timing Logic — อ้างอิง Firmware V0.7.19</h3><p class="ladder-lead">PT / ET / DONE อ่านจาก Firmware Diagnostics เมื่อมีคำตอบครบ 2 ส่วน; ไม่มีคำตอบจะแสดง NOT AVAILABLE โดยไม่จำลองเวลา</p><div id="ladder-timing" class="ladder-timing-grid" aria-live="polite"><div>Waiting for Telemetry...</div></div></div>
+<div class="panel"><h3>TON / Timing Logic — อ้างอิง Firmware V0.7.19</h3><p class="ladder-lead">PT / ET / DONE อ่านจาก Firmware Diagnostics เมื่อมีคำตอบครบ 2 ส่วน; ไม่มีคำตอบจะแสดง NOT AVAILABLE โดยไม่จำลองเวลา</p><div id="ladder-timer-diagnostic" class="swg-compat-notice" role="status">Timer ET/PT/DONE: รอ Diagnostic Snapshot จาก ESP32</div><div id="ladder-timing" class="ladder-timing-grid" aria-live="polite"><div>Waiting for Telemetry...</div></div></div>
 <div class="panel"><h3>Devices & Timers / อุปกรณ์และเวลา</h3><div style="overflow-x:auto"><table class="ladder-timer-table"><thead><tr><th>Device / Timer</th><th>Current Value</th><th>Diagnostic</th></tr></thead><tbody id="ladder-device-rows"><tr><td colspan="3">Waiting for Telemetry...</td></tr></tbody></table></div></div>
 <div class="panel"><h3>Fault & Command Trace</h3><div id="ladder-trace" class="ladder-callout">เชื่อมต่อ HiveMQ แล้วกด Snapshot เพื่ออ่าน Diagnostic จาก ESP32 โดยตรง</div><div class="ladder-controls"><button disabled type="button" title="รอ Firmware รองรับ Request–Response">Request enabled via Snapshot above</button></div></div>
 
@@ -612,7 +612,7 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 
 <!-- Keep hidden config group for protocol compatibility. Operator mode is handled exclusively on Control page. -->
 <div class="hidden-support"><div id="cfg_control"></div><button id="read_control"></button><button id="save_control"></button></div>
-<footer>SWG-DECODE Cloud HMI v2.9.5 TELEMETRY FIX · Firmware V0.7.19 (source baseline) · RF AUTO/MOTOR OFF · EMERGENCY RF Bench ต้องแยกมอเตอร์จริง · Safety ต้องทดสอบแยก</footer></main>
+<footer>SWG-DECODE Cloud HMI v2.9.6 TWO-PART TIMER FIX · Firmware V0.7.19 (source baseline) · RF AUTO/MOTOR OFF · EMERGENCY RF Bench ต้องแยกมอเตอร์จริง · Safety ต้องทดสอบแยก</footer></main>
 <div class="sheet" id="modal" role="dialog" aria-modal="true" aria-label="เชื่อมต่อ HiveMQ"><div class="inner"><h2>เชื่อมต่อ HiveMQ Cloud</h2><p class="muted">เปิดอินเทอร์เน็ตก่อน · ESP32 ใช้ TLS 8883, Browser ใช้ WSS 8884/mqtt</p><label for="host">HiveMQ Host</label><input id="host" placeholder="xxxxxxxx.s1.eu.hivemq.cloud" autocomplete="off"><label for="device">Device ID</label><input id="device" value="umbrella-001" autocomplete="off"><label for="user">Dashboard MQTT Username</label><input id="user" autocomplete="username"><label for="pass">Dashboard MQTT Password</label><input id="pass" type="password" autocomplete="current-password"><p class="mini">เบราว์เซอร์จะจำ Host, Device ID และ Username เท่านั้น ไม่บันทึก Password</p><p id="connectError" class="notice error"></p><div class="form-actions"><button id="cancel">ยกเลิก</button><button id="connect" class="primary">เชื่อมต่อ</button></div><button id="disconnect" style="display:none;width:100%;margin-top:10px" class="danger">ตัดการเชื่อมต่อ</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.15.2/dist/mqtt.min.js"></script>
 <script>
@@ -3003,7 +3003,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
    reed_conflict:'Reed Guard / conflict must be OFF (NC)',
    emergency:'Emergency Bypass / current operating mode',rf:'CC1101 / actual TX burst flag',
    retry:'AutoRetry / target verification',settled:'Reed target stable for configured time'};
- let enabled=false,diag=null,received=0,lastSnap=0,pending=null,sequence=0,attached=null,monitorTick=null,fail='WAITING FOR SNAPSHOT';
+ let enabled=false,diag=null,received=0,lastSnap=0,lastRequest=0,pending=null,sequence=0,attached=null,monitorTick=null,fail='WAITING FOR SNAPSHOT';
  const invalidate=(s)=>{diag=null;received=0;fail=s;draw();};
 
 
@@ -3319,7 +3319,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
  }
  function extGuardRungs(d){
   const g=d?.guards;
-  if(!g)return [rung('R007 · FULL RF INTERLOCKS NOT AVAILABLE',[], 'WAITING',null,'Firmware must publish guards in Diagnostic schema (3 MQTT parts)')];
+  if(!g)return [rung('R007 · FULL RF INTERLOCKS NOT AVAILABLE',[], 'WAITING',null,'Firmware does not publish RF guards in the 2-part diagnostic schema')];
   const c=(...keys)=>keys.map(key=>({key,v:typeof g[key]==='boolean'?g[key]:null}));
   const nc=(key)=>({key,v:typeof g[key]==='boolean'?g[key]:null,nc:true});
   const join=(...objects)=>objects.flat();
@@ -3353,7 +3353,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
  }
  function updateInterlockNotifications(d){
   const panel=$('ladder-interlock-notifications');if(!panel)return;
-  if(!d?.guards){panel.innerHTML='<b>NOT AVAILABLE</b> · Full interlock snapshot requires new Firmware; do not infer RF permission from old telemetry.';return;}
+  if(!d?.guards){panel.innerHTML='<b>NOT AVAILABLE</b> · Full interlock snapshot is not included in this Firmware diagnostic schema; RF permission cannot be confirmed.';return;}
   if(d.source==='MQTT_TELEMETRY'){
     const flags=[];
     if(d.guards.retryLock===true)flags.push('AUTO RETRY FAULT LOCKOUT · reported by ESP32');
@@ -3389,7 +3389,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
   const alive=diag && received && Date.now()-received<16000;
   const fallback=alive?null:legacyFromTelemetry();const d=alive?diag:fallback;updateForceMode(d);const s=getState(d);
   set('ladder-data-state',alive?'ESP32 DIAGNOSTIC · '+Math.floor((Date.now()-received)/1000)+'s · '+(d?.ladder_build||'BUILD UNKNOWN'):fallback?'LIVE MQTT TELEMETRY · '+Math.floor(fallback.telemetry_age_ms/1000)+'s · LEGACY COMPAT':fail);
-  const compat=$('ladder-legacy-compat');if(compat)compat.innerHTML=alive?'<strong>FULL DIAGNOSTICS</strong> · รับค่า Source Guards และ Timer จาก ESP32':fallback?'<strong>MQTT LIVE · Firmware เดิม</strong> · Reed, Temperature, Wind, Mode, Safety และ RF TX แสดงตามค่าที่ส่งมาจริง · Timer ET/PT/DONE, RF Worker และ Exact First Blocker ยังต้องรอ Firmware Diagnostics':'<strong>NO LIVE DATA</strong> · ตรวจสอบการเชื่อมต่อ MQTT และ Topic ของอุปกรณ์ก่อน';
+  const compat=$('ladder-legacy-compat');if(compat)compat.innerHTML=alive?'<strong>ESP32 DIAGNOSTICS</strong> · ได้รับ Timer จาก ESP32 · Source RF Guards ยังไม่มีใน Firmware นี้':fallback?'<strong>MQTT LIVE · Firmware เดิม</strong> · Reed, Temperature, Wind, Mode, Safety และ RF TX แสดงตามค่าที่ส่งมาจริง · Timer ET/PT/DONE, RF Worker และ Exact First Blocker ยังต้องรอ Firmware Diagnostics':'<strong>NO LIVE DATA</strong> · ตรวจสอบการเชื่อมต่อ MQTT และ Topic ของอุปกรณ์ก่อน';
   set('ladder-intent',d?text(d.request):'NOT AVAILABLE');
   set('ladder-rf',d?text(d.rf_tx_running):'NOT VERIFIED');
   const first=d?(d.source==='MQTT_TELEMETRY'?'NOT VERIFIED · TELEMETRY':d.reason==='NORMAL'?'NONE':d.reason):'NOT AVAILABLE';
@@ -3458,6 +3458,23 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
    ['reed_settle','T006 · REED SETTLE','Stable target Reed before confirmation'],
    ['hold_ap','T007 · EMERGENCY AP HOLD','Local AP hold before RF request'],
    ['hold_cloud','T008 · EMERGENCY CLOUD HOLD','Cloud hold before RF request']];
+  const timerPanel=$('ladder-timer-diagnostic');
+  if(timerPanel){
+    const complete=!!(alive&&d?.timers&&names.some(([k])=>{
+      const t=d.timers[k];return t&&Number.isFinite(t.pt)&&Number.isFinite(t.et);
+    }));
+    if(complete){
+      const available=names.filter(([k])=>Number.isFinite(d.timers?.[k]?.pt)&&Number.isFinite(d.timers?.[k]?.et)).length;
+      timerPanel.innerHTML='<strong>ESP32 TIMER DIAGNOSTICS RECEIVED</strong> · '+available+'/8 timers with PT/ET · '+Math.floor((Date.now()-received)/1000)+'s ago. Countdown is projected only for up to 6 seconds between real samples.';
+    }else if(pending){
+      const parts=Object.keys(pending.parts).sort().join(', ')||'none';
+      timerPanel.innerHTML='<strong>WAITING FOR ESP32 DIAGNOSTIC</strong> · received parts: '+esc(parts)+'/1,2. MQTT telemetry alone does not include verified ET/PT/DONE.';
+    }else if(fallback){
+      timerPanel.innerHTML='<strong>TIMER DATA NOT AVAILABLE IN CURRENT MQTT TELEMETRY</strong> · Wind/Reed/Mode can show normally, but timer ET/PT/DONE requires both diagnostic response parts from ESP32. Select Snapshot to check firmware support. '+(fail==='INCOMPLETE / TIMEOUT'?'Last request timed out or incomplete.':'');
+    }else{
+      timerPanel.innerHTML='<strong>TIMER DATA NOT AVAILABLE</strong> · '+esc(fail)+' · Connect HiveMQ, confirm ESP32 telemetry, then request Diagnostic Snapshot.';
+    }
+  }
   $('ladder-timing').innerHTML=names.map(([k,label,desc])=>{
 
    const t=d?.timers?.[k];
@@ -3490,14 +3507,15 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
  function receive(topic,buf){
   if(!base || topic!==base+'/diag/response')return;
   let obj;try{obj=JSON.parse(buf.toString())}catch(_){fail='INVALID DIAGNOSTIC JSON';draw();return}
-  if(!pending||obj.id!==pending.id||obj.device!==pending.device||obj.schema!==1||obj.parts!==3||!Number.isInteger(obj.seq))return;
-  if(obj.part!==1&&obj.part!==2&&obj.part!==3)return;
+  if(!pending||obj.id!==pending.id||obj.device!==pending.device)return;
+  if(obj.schema!==1||obj.parts!==2||!Number.isInteger(obj.seq)){fail='UNSUPPORTED DIAGNOSTIC SCHEMA (requires schema 1, 2 parts)';pending=null;draw();return;}
+  if(obj.part!==1&&obj.part!==2)return;
   if(pending.seq!=null && pending.seq!==obj.seq)return;
   pending.seq=obj.seq;pending.parts[obj.part]=obj.data;
-  if(pending.parts[1]&&pending.parts[2]&&pending.parts[3]){
-    const a=pending.parts[1],bb=pending.parts[2],cc=pending.parts[3];
-    if(a.seq!==obj.seq||a.schema!==1||!bb.timers||!cc.guards){fail='INCOMPLETE SCHEMA';cleanPending();draw();return}
-    diag={...a,timers:bb.timers,guards:cc.guards};received=Date.now();receivedPerf=performance.now();lastSnap=received;cleanPending();fail='OK';draw();
+  if(pending.parts[1]&&pending.parts[2]){
+    const a=pending.parts[1],bb=pending.parts[2];
+    if(a.seq!==obj.seq||a.schema!==1||!bb.timers){fail='INCOMPLETE SCHEMA';cleanPending();draw();return}
+    diag={...a,timers:bb.timers};received=Date.now();receivedPerf=performance.now();lastSnap=received;cleanPending();fail='OK';draw();
   }
  }
  function attach(){if(typeof client==='undefined'||!client?.connected||!base)return false;
@@ -3512,7 +3530,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
   const device=base.slice('umbrella/'.length);
   if(!device){fail='DEVICE NOT CONFIGURED';draw();return}
   const id='ladder'+Date.now().toString(36)+(++sequence).toString(36);
-  pending={id,device,at:Date.now(),parts:{},seq:null};fail='WAITING FOR ESP32 PART 1/3';
+  lastRequest=Date.now();pending={id,device,at:lastRequest,parts:{},seq:null};fail='WAITING FOR ESP32 PART 1/2';
   client.publish(base+'/diag/request',JSON.stringify({id,device,action:'SNAPSHOT',ts:String(Math.floor(Date.now()/1000))}),{qos:0,retain:false},err=>{
     if(err){pending=null;fail='MQTT PUBLISH FAILED';draw()}
   });
@@ -3522,8 +3540,8 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
  $('ladder-live').addEventListener('click',()=>{enabled=true;set('ladder-monitor-mode',legacyFromTelemetry()&&!diag?'LIVE · MQTT TELEMETRY / 5s':'LIVE · ON-DEMAND / 5s');if(!monitorTick){monitorTick=setInterval(()=>{
     if(!$('swg-ladder')||$('swg-ladder').hidden){stop();return}
     if(pending&&Date.now()-pending.at>8500){pending=null;fail='INCOMPLETE / TIMEOUT';draw()}
-    if(enabled&&(!pending)&&Date.now()-lastSnap>=5000&&(!legacyFromTelemetry()||!!diag))request();
-  },1000)}if(Date.now()-lastSnap>=3000)request()});
+    if(enabled&&!pending&&Date.now()-lastSnap>=5000&&Date.now()-lastRequest>=5000)request();
+  },1000)}if(Date.now()-lastRequest>=3000)request()});
  $('ladder-stop').addEventListener('click',stop);
  document.querySelectorAll('[data-nav="ladder"]').forEach(x=>x.addEventListener('click',()=>{
    // Opening the page does not auto-publish; user must select Snapshot or Live.
