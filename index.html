@@ -82,7 +82,16 @@
  #swg-ladder .ladder-controls button{padding:9px;font-size:12px}
 }
 </style>
-</head><body>
+<style id="swg-full-interlock-style">
+#swg-ladder #ladder-interlock-notifications{margin:12px 0;padding:14px;border:1px solid #b7d4e1;border-radius:14px;background:#f5fbff;color:#244a60;font:13px system-ui,sans-serif;line-height:1.5}
+#swg-ladder .swg-notice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+#swg-ladder .swg-notice-grid>div{border:1px solid #d4e4ef;background:white;padding:9px;border-radius:9px;min-width:0}
+#swg-ladder .swg-notice-grid p{margin:5px 0;overflow-wrap:anywhere;font-size:12px}
+#swg-ladder .swg-blockers{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+#swg-ladder .swg-blocker{background:#fff1e2;color:#994d1f;border:1px solid #f0d0b2;padding:6px 9px;border-radius:7px;font-size:12px}
+#swg-ladder .swg-good{background:#e6f8ee;color:#146949;padding:7px 9px;border-radius:7px}
+#swg-ladder .ladder-rung-title span{overflow-wrap:anywhere}
+</style></head><body>
 <meta name="theme-color" content="#0b1728"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SWG HMI"><meta name="format-detection" content="telephone=no"><link rel="apple-touch-icon" href="data:image/png;base64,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">
 <title>SWG-DECODE | XPENG G6 · Cloud HMI v2.9 PLC Ladder PREVIEW</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -548,7 +557,7 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 <div class="ladder-controls"><button type="button" class="ladder-force-physical" data-direction="OPEN" id="ladder-force-rf-open" disabled>HOLD 3s · FORCE OPEN RF</button><button type="button" class="ladder-force-physical" data-direction="CLOSE" id="ladder-force-rf-close" disabled>HOLD 3s · FORCE CLOSE RF</button><button type="button" class="force-stop" id="ladder-force-rf-stop" disabled>Cancel pending RF frames</button></div>
 <div class="mini" id="ladder-force-real-state">LIVE RF LOCKED — requires local AP, EMERGENCY Mode, explicit confirmation and 3-second hold</div></div></details></div>
 <div class="ladder-inline-hint">↔ เลื่อน Ladder ซ้าย–ขวาเพื่อดูทุก Contact · แตะ Contact เพื่อ Force</div>
-<div id="ladder-rungs" class="ladder-sheet" aria-label="PLC Ladder Monitor"></div><p class="ladder-lead">เส้นสีเขียวแสดงสภาวะ Contact ตาม Diagnostic จาก ESP32 ไม่ได้ยืนยันการเคลื่อนที่ของมอเตอร์หรือการรับสัญญาณ RF การแสดง Ladder เป็น Diagnostic Projection ไม่ใช่สำเนา PLC Program 1:1</p></div>
+<section id="ladder-interlock-notifications" aria-live="polite">Waiting for ESP32 full interlock snapshot…</section><div id="ladder-rungs" class="ladder-sheet" aria-label="PLC Ladder Monitor"></div><p class="ladder-lead">เส้นสีเขียวแสดงสภาวะ Contact ตาม Diagnostic จาก ESP32 ไม่ได้ยืนยันการเคลื่อนที่ของมอเตอร์หรือการรับสัญญาณ RF การแสดง Ladder เป็น Diagnostic Projection ไม่ใช่สำเนา PLC Program 1:1</p></div>
 <div class="panel"><h3>TON / Timing Logic — อ้างอิง Firmware V0.7.19</h3><p class="ladder-lead">PT / ET / DONE อ่านจาก Firmware Diagnostics เมื่อมีคำตอบครบ 2 ส่วน; ไม่มีคำตอบจะแสดง NOT AVAILABLE โดยไม่จำลองเวลา</p><div id="ladder-timing" class="ladder-timing-grid" aria-live="polite"><div>Waiting for Telemetry...</div></div></div>
 <div class="panel"><h3>Devices & Timers / อุปกรณ์และเวลา</h3><div style="overflow-x:auto"><table class="ladder-timer-table"><thead><tr><th>Device / Timer</th><th>Current Value</th><th>Diagnostic</th></tr></thead><tbody id="ladder-device-rows"><tr><td colspan="3">Waiting for Telemetry...</td></tr></tbody></table></div></div>
 <div class="panel"><h3>Fault & Command Trace</h3><div id="ladder-trace" class="ladder-callout">เชื่อมต่อ HiveMQ แล้วกด Snapshot เพื่ออ่าน Diagnostic จาก ESP32 โดยตรง</div><div class="ladder-controls"><button disabled type="button" title="รอ Firmware รองรับ Request–Response">Request enabled via Snapshot above</button></div></div>
@@ -3122,7 +3131,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
     case 'retry':return d.retry_phase||'NO RETRY';
     case 'settled':return 'T06 '+time('reed_settle').label;
     case 'rf':return d.rf_tx_running?'RF TX RUNNING':'RF TX IDLE';
-    default:return 'ESP32 SIGNAL';
+    default:return guardDetail(key,d);
    }
  }
  function timerRung(k,label,note,d){
@@ -3201,10 +3210,101 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
  }
  function set(id,value){const e=$(id);if(e)e.textContent=value}
  const fmtMs=v=>!v?'0s':v>=60000?(v/60000).toFixed(1)+'m':v>=1000?(v/1000).toFixed(1)+'s':v+'ms';
+
+ // Source-derived predicate chain. All guard flags are sampled at ESP32, not guessed from UI.
+ const fullGuardInfo={
+  auto:'AUTO mode',retryEn:'Auto Retry enabled',retryLock:'Auto Retry fault latch (NC)',
+  reedOK:'Reed conflict clear',vibFree:'Reed vibration clear',
+  arm:'Normal RF arm / local AP',modeN:'AUTO or MANUAL allowed',cool60:'RF 60-second cooldown completed',
+  safetyAge:'Safety data freshness <= 2500 ms',windAge:'Wind sample freshness <= 2500 ms',
+  rtc:'DS3231 RTC valid',originCl:'Reed confirmed CLOSED (OPEN origin)',
+  originOp:'Reed confirmed OPEN (CLOSE origin)',windCfg:'Wind limits approved + CPR + range',
+  windData:'Encoder RPM finite',windSafe:'Below warning/gust + critical latch clear',
+  schedule:'Schedule active',windLatch:'Wind critical latch (NC for OPEN)',
+  retryAct:'Auto Retry running',retrySrc:'Retry source AUTO',
+  demandOpen:'Request OPEN present',demandClose:'Request CLOSE or Safe Retract',
+  worker:'RF worker task exists',txIdle:'No RF TX active',sheetIdle:'Sheets upload inactive',
+  mqttPark:'MQTT parked state RUNNING',heap:'RF min heap + largest block satisfied',
+  ccCached:'CC1101 last cached probe (NOT live chip scan)',txRunning:'RF TX running',
+  apHoldDone:'Emergency AP hold timer DONE',cloudHoldDone:'Emergency Cloud hold timer DONE'
+ };
+ Object.assign(info,fullGuardInfo);
+ function guardDetail(k,d){
+  const g=d?.guards;if(!g)return 'SOURCE GUARDS N/A';
+  const formatMs=m=>typeof m==='number'?fmtCompactMs(m):'N/A';
+  if(k==='arm')return g.arm?'ARM '+formatMs(g.arm_left_ms)+' LEFT':'NOT ARMED';
+  if(k==='cool60')return g.cool60?'COOLDOWN CLEAR':formatMs(g.cooldown_left_ms)+' LEFT';
+  if(k==='safetyAge')return formatMs(g.safety_age_ms)+' OLD / 2.5s MAX';
+  if(k==='windAge')return formatMs(g.wind_age_ms)+' OLD / 2.5s MAX';
+  if(k==='heap')return (g.heap_free??'--')+' / '+(g.heap_large??'--')+' B';
+  if(k==='retryLock')return d.retry_phase||'UNKNOWN';
+  if(k==='windSafe')return String(d.wind_rpm??'--')+'/'+String(d.gust_rpm??'--')+' RPM';
+  if(k==='windLatch')return g.windLatch?'LATCH ACTIVE':'NO LATCH';
+  if(k==='ccCached')return g.ccCached?'CACHED FOUND':'NOT PROVEN';
+  if(k==='txRunning')return g.txRunning?'TX CURRENTLY ON':'TX IDLE';
+  if(k==='demandOpen'||k==='demandClose')return d.request||'N/A';
+  return g[k]===true?'ON / PASS':g[k]===false?'OFF / BLOCK':'UNKNOWN';
+ }
+ function extGuardRungs(d){
+  const g=d?.guards;
+  if(!g)return [rung('R007 · FULL RF INTERLOCKS NOT AVAILABLE',[], 'WAITING',null,'Firmware must publish guards in Diagnostic schema (3 MQTT parts)')];
+  const c=(...keys)=>keys.map(key=>({key,v:typeof g[key]==='boolean'?g[key]:null}));
+  const nc=(key)=>({key,v:typeof g[key]==='boolean'?g[key]:null,nc:true});
+  const join=(...objects)=>objects.flat();
+  const good=(arr)=>arr.every(x=>x.v!==null&&(x.nc?!x.v:x.v));
+  const r=(id,inputs,label,note)=>rung(id,inputs,label,good(inputs),note+' · ESP32 source predicates / monitor');
+  const activeDirection=d?.request==='REQUEST_OPEN'?'OPEN':['REQUEST_CLOSE','SAFE_RETRACT_REQUEST'].includes(d?.request)?'CLOSE':null;
+  const gate=activeDirection==='OPEN'?g.gate_open:activeDirection==='CLOSE'?g.gate_close:null;
+  return [
+   r('R007 · AUTO MODE / RETRY FAULT LATCH',join(c('auto','retryEn'),[nc('retryLock')],c('reedOK','vibFree')),'AUTO RETRY PERMIT','No reset or Force of physical lockout'),
+   r('R008 · OPEN ORIGIN / SENSOR PERMISSIVE',c('reedOK','vibFree','originCl','rtc'),'OPEN ORIGIN','Real Reed endpoint; UNKNOWN is not assumed safe'),
+   r('R009 · WIND OPEN APPROVAL',join(c('windCfg','windData','windAge','windSafe','schedule'),[nc('windLatch')]),'OPEN WIND OK','Warning threshold and critical latch'),
+   r('R010 · CLOSE ORIGIN / WIND VALID',c('reedOK','vibFree','originOp','windCfg','windData','windAge'),'CLOSE GUARD','Wind threshold must be approved; no OPEN-only warning gate'),
+   r('R011 · RF NORMAL ARM / COOLDOWN',c('modeN','arm','cool60','safetyAge','rtc'),'RF COMMON','ARM and cooldown independent of temperature/schedule'),
+   r('R012 · AUTO REQUEST / RETRY RUNNING',c('auto','retryEn','retryAct','retrySrc'),'AUTO DEMAND','Check d.request separately; not equivalent to transmission'),
+   r('R013 · RF WORKER / NETWORK / MEMORY',c('worker','txIdle','sheetIdle','mqttPark','heap'),'RF HARDWARE','CC1101 verified by ccProbe at actual send, not inferred here'),
+   r('R014 · WIND CRITICAL LATCH',c('windLatch'),'CRITICAL LATCH','ON means wind critical latch active; OPEN blocked'),
+   r('R015 · REAL RF TX FLAG',c('txRunning'),'ACTUAL TX','TX running != receiver ACK or motor movement'),
+   rung('R016 · RF GATE / FIRST BLOCK REASON',
+     [{key:'arm',v:g.arm},{key:'cool60',v:g.cool60},{key:'safetyAge',v:g.safetyAge},
+      {key:'windAge',v:g.windAge},{key:'heap',v:g.heap}],
+     'TX ELIGIBLE',activeDirection?gate==='RF_GATE_OK_NORMAL'&&g.worker&&g.txIdle&&g.sheetIdle&&g.mqttPark&&g.heap:null,
+     'Direction '+(activeDirection||'NO AUTO DEMAND')+' · RF gate '+(gate||'NOT APPLICABLE')+' · HW gate independent'),
+   r('R017 · MANUAL RF CONTROL MODE',c('manual','arm','cool60','safetyAge','reedOK','vibFree'),'MANUAL GATE','Direction-specific origin and wind still apply'),
+   r('R018 · EMERGENCY BYPASS MODE',c('emergency'),'EMERG MODE','Hardware isolation / 3s AP or Cloud hold required before actual RF'),
+   rung('R019 · EMERGENCY HOLD AP & CLOUD',[
+     {key:'apHoldDone',v:d?.timers?.hold_ap?.done===true},
+     {key:'cloudHoldDone',v:d?.timers?.hold_cloud?.done===true}],
+     'HOLD STATUS',null,'Separate hold stages; AP/Cloud are ALTERNATIVES, not serial permission'),
+   r('R020 · CC1101 CACHED PROBE',c('ccCached'),'CC CACHED','Not a live interlock; firmware probes CC1101 at physical send')
+  ].map(markup=>markup.replaceAll('data-force-key=', 'data-readonly-key='));
+ }
+ function updateInterlockNotifications(d){
+  const panel=$('ladder-interlock-notifications');if(!panel)return;
+  if(!d?.guards){panel.innerHTML='<b>NOT AVAILABLE</b> · Full interlock snapshot requires new Firmware; do not infer RF permission from old telemetry.';return;}
+  const g=d.guards;
+  const demand=d.request==='REQUEST_OPEN'?'OPEN':['REQUEST_CLOSE','SAFE_RETRACT_REQUEST'].includes(d.request)?'CLOSE':null;
+  const gate=demand==='OPEN'?g.gate_open:demand==='CLOSE'?g.gate_close:null;
+  const blocks=[];
+  if(g.retryLock===true)blocks.push('AUTO RETRY FAULT LOCKOUT');
+  if(g.arm===false)blocks.push('RF NOT ARMED');
+  if(g.cool60===false)blocks.push('RF COOLDOWN '+fmtCompactMs(g.cooldown_left_ms)+' LEFT');
+  if(g.safetyAge===false)blocks.push('SAFETY DATA STALE');
+  if(g.windAge===false)blocks.push('WIND SAMPLE STALE');
+  if(g.reedOK===false||g.vibFree===false)blocks.push('REED CONFLICT / VIBRATION');
+  if(g.worker===false||g.txIdle===false||g.sheetIdle===false||g.mqttPark===false||g.heap===false)blocks.push('RF WORKER / NETWORK / HEAP NOT READY');
+  if(gate&&gate!=='RF_GATE_OK_NORMAL')blocks.push('RF '+demand+' FIRST GATE: '+gate);
+  if(!demand)blocks.push('NO AUTO COMMAND · '+(d.request||'UNKNOWN'));
+  if(g.ccCached===false)blocks.push('CC1101 CACHED PROBE NOT VERIFIED (not a definitive hardware failure)');
+  const summary=blocks.length?blocks.map(x=>'<div class="swg-blocker">⚠ '+esc(x)+'</div>').join(''):'<div class="swg-good">RF guards observed PASS for current request; receiver acknowledgement still unavailable.</div>';
+  panel.innerHTML='<b>INTERLOCK NOTIFICATIONS · ESP32</b><div class="swg-notice-grid"><div><strong>MODE / REQUEST</strong><p>'+esc((d.mode||'--')+' · '+(d.request||'--'))+'</p></div><div><strong>RF OPEN GATE</strong><p>'+esc(g.gate_open||'N/A')+'</p></div><div><strong>RF CLOSE GATE</strong><p>'+esc(g.gate_close||'N/A')+'</p></div><div><strong>LAST RF</strong><p>'+esc((g.last_rf_dir||'--')+' / '+(g.last_rf_result||'--'))+'</p></div></div><div class="swg-blockers">'+summary+'</div><small>Read-only. Checklist and diagnostic Force do NOT grant RF permission. First blocker order follows rfNormalGate().</small>';
+  set('ladder-first-block',demand?(gate||'UNKNOWN'):(g.retryLock?'AUTO RETRY LOCKOUT':'NO AUTO DEMAND'));
+ }
+
  function draw(){
   const alive=diag && received && Date.now()-received<16000;
   const d=alive?diag:null;updateForceMode(d);const s=getState(d);
-  set('ladder-data-state',alive?'ESP32 SNAPSHOT · '+Math.floor((Date.now()-received)/1000)+'s':fail);
+  set('ladder-data-state',alive?'ESP32 SNAPSHOT · '+Math.floor((Date.now()-received)/1000)+'s · '+(d?.ladder_build||'BUILD UNKNOWN'):fail);
   set('ladder-intent',d?text(d.request):'NOT AVAILABLE');
   set('ladder-rf',d?text(d.rf_tx_running):'NOT VERIFIED');
   const first=d?d.reason==='NORMAL'?'NONE':d.reason:'NOT AVAILABLE';
@@ -3213,6 +3313,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
   set('ladder-live-wind',d&&typeof d.wind_rpm==='number'?d.wind_rpm.toFixed(1)+' RPM':'NOT AVAILABLE');
   set('ladder-live-mps',d&&typeof d.wind_mps==='number'?d.wind_mps.toFixed(2)+' m/s':'NOT CONFIGURED');
   refreshForceButtons();
+  updateInterlockNotifications(d);
   const ins=(...names)=>names.map(key=>({key,v:s[key]}));
   const previewCoil=(arr)=>!arr.length?null:arr.some(c=>c.v===null)?null:arr.every(c=>(c.nc?!c.v:!!c.v));
   const hasF=forceSim.size>0;
@@ -3223,7 +3324,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
     make('R002 · TEMP HIGH → TON OPEN',ins('mode','closed','tvalid','hot','hotDone'),'REQUEST OPEN',d?d.request==='REQUEST_OPEN':null,'Source updateSafety()'),
     make('R003 · TEMP LOW → TON CLOSE',ins('mode','open','tvalid','cool','coolDone'),'REQUEST CLOSE',d?d.request==='REQUEST_CLOSE':null,'Source updateSafety()'),
     make('R004 · WIND CRITICAL SAFETY',ins('critical','open'),'SAFE RETRACT',d?d.request==='SAFE_RETRACT_REQUEST':null,'Critical latch · source priority applies'),
-    make('R005 · REED VERIFY / RETRY',ins('retry','reed','settled'),'VERIFY PASS',null,'Monitor-only RF AUTO disabled'),
+    make('R005 · REED VERIFY / RETRY',ins('retry','reed','settled'),'VERIFY PASS',null,'Reed verification / Normal RF has separate permissives'),
     make('R006 · EMERGENCY BYPASS / RF',ins('emergency'),'RF TX RUNNING',d?b(d.rf_tx_running):null,'RF is independent of AUTO output')
   ];
   const timerDefs=[
@@ -3238,7 +3339,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
   ];
   const timers=timerDefs.map(([k,label,note])=>timerRung(k,label,note,d));
   const ladderEl=$('ladder-rungs'), ladderX=ladderEl.scrollLeft;
-  ladderEl.innerHTML=rg.concat(timers).join('');ladderEl.scrollLeft=ladderX;
+  ladderEl.innerHTML=rg.concat(extGuardRungs(d),timers).join('');ladderEl.scrollLeft=ladderX;
   const names=[['temp_open','T001 · TEMP OPEN','High temp delay while CLOSED'],
    ['temp_close','T002 · TEMP CLOSE','Low temp delay while OPEN'],
    ['wind_recovery','T003 · WIND RECOVERY','Below WARNING after critical latch'],
@@ -3270,7 +3371,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
    ['DS3231 RTC',d?.rtc,'RTC valid'],['Schedule',d?.schedule,'Schedule active'],
    ['Reed OPEN / CLOSED',d?text(d.reed_open)+' / '+text(d.reed_closed):null,'Debounced inputs'],
    ['Reed conflict',d?.reed_conflict,'Fault if both active'],['Reed vibration',d?.reed_vibration,'Unstable sensor diagnostic'],
-   ['AutoRetry',d?.retry_phase,'No AUTO physical RF'],['CC1101 RF TX',d?.rf_tx_running,'RF TX flag is not receiver ACK'],
+   ['AutoRetry',d?.retry_phase,'Source AUTO Retry / RF output gate shown in R011–R016'],['CC1101 RF TX',d?.rf_tx_running,'RF TX flag is not receiver ACK; read RF Gate & First Blocker above'],
    ['ESP32 Diagnostic Force',d?.forced?JSON.stringify(d.forced):null,'RAM-only · 60-second TTL · AP Emergency · no physical I/O'],['Emergency RF Output',d?.emergency_force_output_available,'AP local 3-second verified hold required']];
   $('ladder-device-rows').innerHTML=rows.map(([k,v,desc])=>`<tr><td>${esc(k)}</td><td>${esc(text(v))}</td><td>${esc(desc)}</td></tr>`).join('');
   set('ladder-trace',d?'Source snapshot #'+d.seq+' · device millis '+d.ms+' · safety '+text(d.safety)+' / '+text(d.reason)+' · requested '+text(d.request)+' · RF_TX '+text(d.rf_tx_running)+' · Diagnostic Force stored on ESP32 RAM; RF hold is separate guarded physical path':'No complete, fresh diagnostic response. '+fail+'; ordinary telemetry must not be used to invent timer progress.');
@@ -3279,14 +3380,14 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
  function receive(topic,buf){
   if(!base || topic!==base+'/diag/response')return;
   let obj;try{obj=JSON.parse(buf.toString())}catch(_){fail='INVALID DIAGNOSTIC JSON';draw();return}
-  if(!pending||obj.id!==pending.id||obj.device!==pending.device||obj.schema!==1||obj.parts!==2||!Number.isInteger(obj.seq))return;
-  if(obj.part!==1&&obj.part!==2)return;
+  if(!pending||obj.id!==pending.id||obj.device!==pending.device||obj.schema!==1||obj.parts!==3||!Number.isInteger(obj.seq))return;
+  if(obj.part!==1&&obj.part!==2&&obj.part!==3)return;
   if(pending.seq!=null && pending.seq!==obj.seq)return;
   pending.seq=obj.seq;pending.parts[obj.part]=obj.data;
-  if(pending.parts[1]&&pending.parts[2]){
-    const a=pending.parts[1],bb=pending.parts[2];
-    if(a.seq!==obj.seq||a.schema!==1||!bb.timers){fail='INCOMPLETE SCHEMA';cleanPending();draw();return}
-    diag={...a,timers:bb.timers};received=Date.now();receivedPerf=performance.now();lastSnap=received;cleanPending();fail='OK';draw();
+  if(pending.parts[1]&&pending.parts[2]&&pending.parts[3]){
+    const a=pending.parts[1],bb=pending.parts[2],cc=pending.parts[3];
+    if(a.seq!==obj.seq||a.schema!==1||!bb.timers||!cc.guards){fail='INCOMPLETE SCHEMA';cleanPending();draw();return}
+    diag={...a,timers:bb.timers,guards:cc.guards};received=Date.now();receivedPerf=performance.now();lastSnap=received;cleanPending();fail='OK';draw();
   }
  }
  function attach(){if(typeof client==='undefined'||!client?.connected||!base)return false;
@@ -3301,7 +3402,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
   const device=base.slice('umbrella/'.length);
   if(!device){fail='DEVICE NOT CONFIGURED';draw();return}
   const id='ladder'+Date.now().toString(36)+(++sequence).toString(36);
-  pending={id,device,at:Date.now(),parts:{},seq:null};fail='WAITING FOR ESP32 PART 1/2';
+  pending={id,device,at:Date.now(),parts:{},seq:null};fail='WAITING FOR ESP32 PART 1/3';
   client.publish(base+'/diag/request',JSON.stringify({id,device,action:'SNAPSHOT',ts:String(Math.floor(Date.now()/1000))}),{qos:0,retain:false},err=>{
     if(err){pending=null;fail='MQTT PUBLISH FAILED';draw()}
   });
