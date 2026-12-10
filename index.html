@@ -186,9 +186,36 @@ section[data-page="settings"] .mini{color:#3c6078!important}
  #swg-ladder .ladder-rung{min-width:740px}
 }
 
-</style></head><body>
+</style>
+<style id="swg-v2915-simple-ui">
+#swg-ladder .swg-simple-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:4px 0 12px}
+#swg-ladder .swg-simple-header .sub{margin:4px 0 0;color:#44657a;font-size:13px;line-height:1.55}
+#swg-ladder .swg-simple-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#edf7ff;border:1px solid #bed7e6;color:#134463;font-size:12px;font-weight:800}
+#swg-ladder .ladder-controls-simple{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:stretch;margin:12px 0}
+#swg-ladder .ladder-controls-simple button{width:100%;height:46px;justify-content:center}
+#swg-ladder .ladder-controls-simple .ladder-label{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1px solid #bfd5e3;background:#eef7fd;font-size:12px;font-weight:800;padding:8px 10px;text-align:center}
+#swg-ladder .swg-lite-details{border:1px solid #c7ddeb;border-radius:14px;background:#f7fbff;margin:10px 0;overflow:hidden}
+#swg-ladder .swg-lite-details summary{cursor:pointer;list-style:none;padding:12px 14px;font-size:13px;font-weight:800;color:#174764;display:flex;align-items:center;justify-content:space-between}
+#swg-ladder .swg-lite-details summary::-webkit-details-marker{display:none}
+#swg-ladder .swg-lite-details .inner{padding:0 14px 14px}
+#swg-ladder .swg-lite-note{margin:0;color:#476579;font-size:12px;line-height:1.65}
+#swg-ladder .ladder-summary.compact{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#swg-ladder .ladder-summary.compact>div{padding:10px 11px}
+#swg-ladder .ladder-summary.compact small{font-size:10px}
+#swg-ladder .swg-link-check.compact{margin-top:8px}
+#swg-ladder .swg-keyline{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;color:#40627a;font-size:12px}
+#swg-ladder .swg-keyline span{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid #d6e4ed;border-radius:999px;background:#fff}
+#swg-ladder .ladder-force-shell{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important}
+#swg-ladder .ladder-force-shell>.panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+#swg-ladder .ladder-inline-hint{display:none!important}
+#swg-ladder .swg-compact-head{margin-top:14px}
+#swg-ladder .swg-advanced summary{font-size:13px}
+@media(max-width:820px){#swg-ladder .ladder-controls-simple{grid-template-columns:repeat(2,minmax(0,1fr))}#swg-ladder .ladder-summary.compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){#swg-ladder .swg-simple-header{margin-bottom:8px}#swg-ladder .swg-simple-badge{width:100%;justify-content:center}#swg-ladder .ladder-controls-simple{grid-template-columns:1fr}#swg-ladder .ladder-summary.compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head><body>
 <meta name="theme-color" content="#0b1728"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SWG HMI"><meta name="format-detection" content="telephone=no"><link rel="apple-touch-icon" href="data:image/png;base64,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">
-<title>SWG-DECODE | XPENG G6 · Cloud HMI v2.9.14 RF08-DIAG15</title>
+<title>SWG-DECODE | XPENG G6 · Cloud HMI v2.9.15 RF08-DIAG15</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* ===== SWG-DECODE HMI · Visual refresh (CSS only — logic/IDs/classes unchanged) ===== */
@@ -496,7 +523,7 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 @media(max-width:600px){.brand small.firmware-version{font-size:9px;letter-spacing:0}}
 </style>
 
-<header><div class="top"><div class="brand"><h1><svg class="swg-cloud-logo" width="38" height="38" viewBox="0 0 56 48" aria-hidden="true"><defs><linearGradient id="sCloud" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00d3ed"/><stop offset="1" stop-color="#196de7"/></linearGradient></defs><path d="M15 40H43C55 39 55 22 45 21C45 7 29 4 22 16C11 12 3 23 8 31C2 38 9 41 15 40Z" fill="none" stroke="url(#sCloud)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SWG-DECODE</span></h1><small>CLOUD HMI v2.9.14 RF08-DIAG15 MATCHED · XPENG G6</small><small class="firmware-version">TARGET ESP32 FIRMWARE v0.7.19 RF08-DIAG15 · VERIFY LIVE BUILD</small></div><div class="connect"><span class="status" id="brokerStatus">ยังไม่เชื่อมต่อ</span><button id="openSettings" type="button" aria-label="ตั้งค่าเชื่อมต่อ Cloud / Cloud connection settings">เชื่อมต่อ Cloud ⚙</button><span class="swg-utility-actions"><button type="button" id="swgLanguageButton" class="swg-language-button" aria-label="Switch language to English">EN</button><span class="swg-lang-segment" role="group" aria-label="Language"><button type="button" id="swgLangTH">TH</button><button type="button" id="swgLangEN">EN</button></span><button type="button" class="swg-help-button" data-nav="help" aria-label="Help / วิธีใช้งาน">? <span>Help</span></button></span></div></div>
+<header><div class="top"><div class="brand"><h1><svg class="swg-cloud-logo" width="38" height="38" viewBox="0 0 56 48" aria-hidden="true"><defs><linearGradient id="sCloud" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00d3ed"/><stop offset="1" stop-color="#196de7"/></linearGradient></defs><path d="M15 40H43C55 39 55 22 45 21C45 7 29 4 22 16C11 12 3 23 8 31C2 38 9 41 15 40Z" fill="none" stroke="url(#sCloud)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SWG-DECODE</span></h1><small>CLOUD HMI v2.9.15 RF08-DIAG15 SIMPLE · XPENG G6</small><small class="firmware-version">TARGET ESP32 FIRMWARE v0.7.19 RF08-DIAG15 · VERIFY LIVE BUILD</small></div><div class="connect"><span class="status" id="brokerStatus">ยังไม่เชื่อมต่อ</span><button id="openSettings" type="button" aria-label="ตั้งค่าเชื่อมต่อ Cloud / Cloud connection settings">เชื่อมต่อ Cloud ⚙</button><span class="swg-utility-actions"><button type="button" id="swgLanguageButton" class="swg-language-button" aria-label="Switch language to English">EN</button><span class="swg-lang-segment" role="group" aria-label="Language"><button type="button" id="swgLangTH">TH</button><button type="button" id="swgLangEN">EN</button></span><button type="button" class="swg-help-button" data-nav="help" aria-label="Help / วิธีใช้งาน">? <span>Help</span></button></span></div></div>
 <nav aria-label="เมนูหลัก"><button type="button" data-nav="overview" class="selected">ภาพรวม</button><button type="button" data-nav="control">ควบคุม</button><button type="button" data-nav="settings">ตั้งค่า</button><button type="button" data-nav="diagnostics">ตรวจสอบ</button><button type="button" data-nav="ladder">🪜 PLC Ladder</button></nav></header>
 <main><div id="hmiToast" class="toast" aria-live="polite"></div>
 <section data-page="overview"><h2 class="page-title">ภาพรวมระบบ</h2><div class="notice error" role="note"><strong>RF AUTO24 · NO TIMED ARM</strong> — AUTO/MANUAL อาจส่ง RF จริงได้ทันทีหลัง Boot เมื่อ Local Safety Gates ผ่าน โดยไม่ต้องเชื่อม AP หรือ Cloud. ไม่มี Receiver ACK และปุ่ม STOP ไม่รับประกันหยุดมอเตอร์จริง ต้องมีวงจรตัดกำลังอิสระและทดสอบ Reed/Timeout ก่อนต่อกับหลังคาจริง.</div><p class="page-intro">ค่าจาก ESP32 ตามเวลาจริง · ไม่มีการจำลองตัวเลขบนหน้าจอ</p><div class="notice info" role="note"><strong>OFFLINE-FIRST CONTROL · SOW</strong> — AUTO และคำสั่ง Local AP ตรวจ Safety ภายใน ESP32 โดยไม่ต้องพึ่ง Internet / HiveMQ / Google Sheets / Cloud Dashboard · Cloud Offline หมายถึงไม่สามารถดูหรือสั่งจากระยะไกล ไม่ได้หมายถึง Local RF ถูกบล็อก · <strong>RF AUTO/MANUAL ไม่ต้อง ARM ผ่าน AP แต่ต้องผ่าน Hardware/Safety Gate ก่อนส่งจริง</strong> (Receiver ยังไม่มี ACK)</div>
@@ -638,33 +665,67 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 <details><summary>6. Network / AP / HiveMQ (ขั้นสูง)</summary><p class="help">⚠ การเปลี่ยน SSID, Host, Port, Device ID, Username หรือรหัสผ่านจะมีผลหลัง Restart; หากตั้งผิดอาจต้องกลับไปกู้ผ่าน AP. การแก้สิทธิ์สำคัญต้องใช้ Admin Key</p><div id="cfg_network" class="cloud-grid"></div><div class="cloud-actions"><button id="read_network">อ่านค่า</button><button id="discard_network" class="ghost">ยกเลิกแก้ไข</button><button id="save_network" class="primary">บันทึก Network (ขั้นสูง)</button></div></details>
 </div>
 <div class="panel"><h2>เครื่องมือสำหรับผู้ดูแล</h2><p class="help">การทดสอบ Sheets และ Reset Fault ไม่เกี่ยวกับการเปลี่ยนโหมด โปรดใช้เมื่อทราบผลกระทบ</p><div class="cloud-actions"><button id="testSheetCloud">ส่งรายการ TEST ไป Sheets</button><button id="resetRetryCloud">รีเซ็ต Auto Retry Lockout</button><button id="rebootCloud" class="danger">Restart ESP32</button></div><p class="mini">การรีสตาร์ตจะตัด Cloud ชั่วคราว และอาจทำให้ Firmware กลับเป็น AUTO ตามการออกแบบ</p></div></section>
-<section data-page="ladder" hidden id="swg-ladder"><p class="notice info"><strong>LOCAL RF IS NETWORK-INDEPENDENT</strong> · Wi-Fi STA, MQTT, Sheets และ Dashboard ไม่ใช่ RF Interlock. Cloud Snapshot ต้องมี MQTT จึงจะแสดงสด; หากออฟไลน์ ให้ใช้ ESP32 Local AP / OLED ตรวจค่าแทน. LOW HEAP, Worker, RTC, Reed, Wind, Schedule ยังคงเป็นเงื่อนไขของ RF; ไม่มี AP ARM Timer.</p>
-<h2 class="page-title">PLC Ladder & Live Diagnostics <span style="font-size:12px;color:#387ea8">v2.9.14 RF08-DIAG15 MATCHED</span></h2>
-<p class="ladder-lead">Monitor เส้นสัญญาณแบบ PLC · สีเขียว = กระแส Logic ผ่าน · สีเทา = ไม่ผ่าน · สีแดง = Fault · ใช้สถานะที่ Firmware ส่งมาจริงเท่านั้น</p>
-<div class="ladder-callout"><strong>ON-DEMAND DIAGNOSTICS:</strong> อ่าน MQTT Telemetry รุ่นปัจจุบันโดยอัตโนมัติ · Diagnostic Snapshot เพิ่มเติมใช้ได้เมื่อ ESP32 รองรับ · ค่า Timer ET/PT/DONE และ First Blocker ที่ไม่ส่งมาจริงจะแสดง NOT AVAILABLE · Force จริง <strong>ไม่เปิดจาก Cloud</strong> เพราะต้องตรวจวงจรป้องกันเครื่องจักรก่อน</div>
-<div id="ladder-legacy-compat" class="swg-compat-notice" role="status"><strong>Waiting for MQTT Telemetry</strong> · Ladder ใช้ข้อมูลเดิมของ ESP32 ได้โดยไม่ต้องอัปเดต Firmware ส่วน Timer ET/PT/DONE และ RF First Blocker ละเอียดจะรอ Diagnostic Firmware</div>
-<div class="swg-link-check" id="swg-link-check" role="status" aria-live="polite">
-  <div><small>MQTT BROKER</small><strong id="swg-link-broker">WAITING</strong></div>
-  <div><small>SUBSCRIPTION</small><strong id="swg-link-sub">WAITING</strong></div>
-  <div><small>ESP32 TELEMETRY</small><strong id="swg-link-device">NO DATA</strong></div>
-  <div><small>DIAGNOSTIC SNAPSHOT</small><strong id="swg-link-diag">WAITING</strong></div>
+<section data-page="ladder" hidden id="swg-ladder">
+<div class="swg-simple-header">
+  <div>
+    <h2 class="page-title">PLC Ladder <span style="font-size:12px;color:#387ea8">v2.9.15 RF08-DIAG15 SIMPLE</span></h2>
+    <p class="sub">มุมมองแบบย่อสำหรับใช้งานจริง: ดูสถานะหลักก่อน แล้วค่อยเปิดรายละเอียดเมื่อจำเป็น</p>
+  </div>
+  <div class="swg-simple-badge">Cloud display only · logic from ESP32</div>
 </div>
-<div class="swg-data-help" id="swg-data-help" role="status">เชื่อมต่อ MQTT แล้วเปิดหน้า PLC Ladder เพื่อขอข้อมูลจริงจาก ESP32 โดยอัตโนมัติ</div>
-<div class="ladder-controls"><button type="button" id="ladder-snapshot">📷 Diagnostic Snapshot จาก ESP32</button><button type="button" id="ladder-live">▶ Live Monitor (MQTT request)</button><button type="button" id="ladder-stop">■ Stop Monitor</button><span id="ladder-monitor-mode" class="ladder-label">STOPPED</span></div>
-<div class="ladder-summary"><div><small>ESP32 DATA</small><strong id="ladder-data-state">NO DATA</strong></div><div><small>FIRST BLOCKER</small><strong id="ladder-first-block">WAITING</strong></div><div><small>REQUESTED ACTION</small><strong id="ladder-intent">--</strong></div><div><small>ACTUAL RF</small><strong id="ladder-rf">NOT VERIFIED</strong></div><div><small>DS18B20 · LIVE °C</small><strong class="ladder-reading" id="ladder-live-temp">NOT AVAILABLE</strong></div><div><small>WIND · LIVE RPM</small><strong class="ladder-reading" id="ladder-live-wind">NOT AVAILABLE</strong></div><div><small>WIND · m/s (IF CALIBRATED)</small><strong class="ladder-reading" id="ladder-live-mps">NOT CONFIGURED</strong></div></div>
-<div class="panel" style="padding:12px"><div class="ladder-key"><span><i class="ladder-swatch" style="background:#13a873"></i>POWER FLOW ON</span><span><i class="ladder-swatch" style="background:#9ab1bc"></i>OFF / NOT AVAILABLE</span><span><i class="ladder-swatch" style="background:#d94343"></i>FAULT</span><span><i class="ladder-swatch" style="background:#e99a21"></i>FORCED CONTACT (SIMULATION)</span></div><div class="panel" id="ladder-force-section"><details id="ladder-force-cloud-collapse"><summary>🔒 PLC FORCE · Local AP only · แตะเพื่อดูรายละเอียด</summary><div class="ladder-force-inner"><h3>PLC FORCE · แตะ Contact แล้วเลือก ON / OFF</h3>
+<div class="ladder-controls ladder-controls-simple">
+  <button type="button" id="ladder-snapshot">📷 Snapshot</button>
+  <button type="button" id="ladder-live">▶ Live Monitor</button>
+  <button type="button" id="ladder-stop">■ Stop Monitor</button>
+  <span id="ladder-monitor-mode" class="ladder-label">STOPPED</span>
+</div>
+<div class="ladder-summary compact">
+  <div><small>ESP32 DATA</small><strong id="ladder-data-state">NO DATA</strong></div>
+  <div><small>FIRST BLOCKER</small><strong id="ladder-first-block">WAITING</strong></div>
+  <div><small>REQUEST</small><strong id="ladder-intent">--</strong></div>
+  <div><small>ACTUAL RF</small><strong id="ladder-rf">NOT VERIFIED</strong></div>
+  <div><small>TEMP °C</small><strong class="ladder-reading" id="ladder-live-temp">NOT AVAILABLE</strong></div>
+  <div><small>WIND RPM</small><strong class="ladder-reading" id="ladder-live-wind">NOT AVAILABLE</strong></div>
+  <div><small>WIND m/s</small><strong class="ladder-reading" id="ladder-live-mps">NOT CONFIGURED</strong></div>
+</div>
+<details class="swg-lite-details">
+  <summary>Connection & data status <span>ดูรายละเอียด</span></summary>
+  <div class="inner">
+    <div id="ladder-legacy-compat" class="swg-compat-notice" role="status"><strong>Waiting for MQTT Telemetry</strong> · Ladder ใช้ข้อมูลเดิมของ ESP32 ได้โดยไม่ต้องอัปเดต Firmware ส่วน Timer ET/PT/DONE และ RF First Blocker ละเอียดจะรอ Diagnostic Firmware</div>
+    <div class="swg-link-check compact" id="swg-link-check" role="status" aria-live="polite">
+      <div><small>MQTT BROKER</small><strong id="swg-link-broker">WAITING</strong></div>
+      <div><small>SUBSCRIPTION</small><strong id="swg-link-sub">WAITING</strong></div>
+      <div><small>ESP32 TELEMETRY</small><strong id="swg-link-device">NO DATA</strong></div>
+      <div><small>DIAGNOSTIC SNAPSHOT</small><strong id="swg-link-diag">WAITING</strong></div>
+    </div>
+    <div class="swg-data-help" id="swg-data-help" role="status">เชื่อมต่อ MQTT แล้วเปิดหน้า PLC Ladder เพื่อขอข้อมูลจริงจาก ESP32 โดยอัตโนมัติ</div>
+    <p class="swg-lite-note">ถ้า Broker Connected แต่ ESP32 Data ยังเป็น NO DATA ให้ตรวจ Device ID, Topic และสิทธิ์ MQTT ของ ESP32</p>
+  </div>
+</details>
+<details class="swg-lite-details">
+  <summary>Guide & legend <span>ดูรายละเอียด</span></summary>
+  <div class="inner">
+    <p class="swg-lite-note">สีเขียว = Logic ผ่าน · สีเทา = OFF หรือยังไม่มีข้อมูล · สีแดง = Fault · ค่า Timer และ First Blocker จะแสดงเมื่อ Firmware ส่งข้อมูลจริงเท่านั้น</p>
+    <div class="swg-keyline"><span><i class="ladder-swatch" style="background:#13a873"></i>Power flow ON</span><span><i class="ladder-swatch" style="background:#9ab1bc"></i>OFF / N/A</span><span><i class="ladder-swatch" style="background:#d94343"></i>Fault</span><span><i class="ladder-swatch" style="background:#e99a21"></i>Forced (simulation)</span></div>
+  </div>
+</details>
+<details class="swg-lite-details">
+  <summary>Force & advanced tools <span>Local AP only</span></summary>
+  <div class="inner ladder-force-shell">
+    <div class="panel"><div class="panel" id="ladder-force-section"><details id="ladder-force-cloud-collapse"><summary>🔒 PLC FORCE · Local AP only · แตะเพื่อดูรายละเอียด</summary><div class="ladder-force-inner"><h3>PLC FORCE · แตะ Contact แล้วเลือก ON / OFF</h3>
 <div class="ladder-force-sim"><strong>Contact Force ON / OFF · ESP32 DIAGNOSTIC FORCE</strong><details><summary style="font-size:12px;color:#336882;cursor:pointer">รายละเอียด Force / Safety</summary><p class="force-note">แตะ Contact/Coil บน Ladder เพื่อ Force ON/OFF · ค่า Force ถูกเก็บใน RAM ของ ESP32 60 วินาที <b>มีผลเฉพาะ Diagnostic ไม่แก้ Sensor, Safety หรือ RF Output จริง</b></p></details>
 <div class="ladder-controls"><span class="ladder-label" id="ladder-force-selected">SELECT A CONTACT</span><button type="button" id="ladder-force-on">Force ON</button><button type="button" id="ladder-force-off">Force OFF</button><button type="button" id="ladder-force-release">Release</button><button type="button" id="ladder-force-release-all">Release All</button></div><p class="mini" id="ladder-sim-status">ต้องเชื่อม Local AP และอยู่ใน EMERGENCY Mode จึง Force Diagnostic บน ESP32 ได้</p></div>
 <details><summary style="cursor:pointer;font-size:12px;color:#315977">Emergency RF output controls (Local AP only)</summary><div class="ladder-force-real" id="ladder-real-force"><strong>EMERGENCY RF OUTPUT · EXISTING HOLD 3s (SEPARATE FROM LADDER FORCE)</strong><p class="force-note">ใช้คำสั่ง Emergency RF เดิมของ Firmware ผ่าน <code>/api/hold/start</code> และ <code>/api/manual</code> โดย <b>กดค้างต่อเนื่อง 3 วินาที</b> · ไม่สามารถ Force ข้าม Server Hold · การส่ง RF ไม่มี Receiver ACK และ STOP ไม่ยืนยันว่ามอเตอร์หยุด</p>
 <label class="force-note"><input id="ladder-force-ack" type="checkbox"> ยืนยันว่าทดสอบกับ Receiver ที่แยกออกจากมอเตอร์/หลังคาจริง และมีวิธีตัดกำลังอิสระ</label>
 <div class="ladder-controls"><button type="button" class="ladder-force-physical" data-direction="OPEN" id="ladder-force-rf-open" disabled>HOLD 3s · FORCE OPEN RF</button><button type="button" class="ladder-force-physical" data-direction="CLOSE" id="ladder-force-rf-close" disabled>HOLD 3s · FORCE CLOSE RF</button><button type="button" class="force-stop" id="ladder-force-rf-stop" disabled>Cancel pending RF frames</button></div>
-<div class="mini" id="ladder-force-real-state">LIVE RF LOCKED — requires local AP, EMERGENCY Mode, explicit confirmation and 3-second hold</div></div></details></div></div></details></div>
-<div class="ladder-inline-hint">มือถือ: ใช้ Quick Ladder แบบการ์ดที่อ่านครบทุก Contact · เปิดแผนผังเต็มเมื่อต้องการ · Cloud แสดงผลเท่านั้น</div>
-<section id="ladder-interlock-notifications" aria-live="polite">Waiting for ESP32 full interlock snapshot…</section><div class="swg-compact-head"><strong>QUICK LADDER · 5 MAIN RUNGS</strong><span>Full interlocks remain available below · Diagnostic only</span></div>
+<div class="mini" id="ladder-force-real-state">LIVE RF LOCKED — requires local AP, EMERGENCY Mode, explicit confirmation and 3-second hold</div></div></details></div></div></details></div></div>
+  </div>
+</details>
+<section id="ladder-interlock-notifications" aria-live="polite">Waiting for ESP32 full interlock snapshot…</section><div class="swg-compact-head"><strong>QUICK LADDER · MAIN STATUS</strong><span>รายละเอียดเต็มอยู่ด้านล่าง · Diagnostic only</span></div>
 <div class="swg-mobile-rungs" id="swg-mobile-rungs" aria-label="Mobile Ladder live contacts"></div>
- <button id="swg-show-full-ladder" class="swg-toggle-schematic" type="button" aria-expanded="false">ดูแผนผัง Ladder เต็ม (เลื่อนซ้าย–ขวา)</button>
+ <button id="swg-show-full-ladder" class="swg-toggle-schematic" type="button" aria-expanded="false">เปิด Full Ladder</button>
  <div id="ladder-rungs" class="ladder-sheet" aria-label="PLC Ladder Quick Monitor"></div>
-<details id="swg-ladder-advanced" class="swg-advanced"><summary>⚙ Advanced Diagnostics · 20 Logic Rungs + 8 Timers <span>กดดู Interlock ทั้งหมด</span></summary><p class="ladder-lead">Full source-based diagnostic projection · ไม่มีการตัด Interlock ใน Firmware · ค่าที่ไม่ได้รับจาก ESP32 แสดง N/A</p><div id="ladder-advanced-rungs" class="ladder-sheet" aria-label="Advanced PLC Ladder Diagnostics"></div></details><p class="ladder-lead">เส้นสีเขียวแสดงสภาวะ Contact ตาม Diagnostic จาก ESP32 ไม่ได้ยืนยันการเคลื่อนที่ของมอเตอร์หรือการรับสัญญาณ RF การแสดง Ladder เป็น Diagnostic Projection ไม่ใช่สำเนา PLC Program 1:1</p></div>
+<details id="swg-ladder-advanced" class="swg-advanced"><summary>⚙ Full diagnostics · 20 Logic Rungs + 8 Timers <span>กดดูรายละเอียดทั้งหมด</span></summary><p class="ladder-lead">Full source-based diagnostic projection · ไม่มีการตัด Interlock ใน Firmware · ค่าที่ไม่ได้รับจาก ESP32 แสดง N/A</p><div id="ladder-advanced-rungs" class="ladder-sheet" aria-label="Advanced PLC Ladder Diagnostics"></div></details><p class="ladder-lead">เส้นสีเขียวแสดงสภาวะ Contact ตาม Diagnostic จาก ESP32 ไม่ได้ยืนยันการเคลื่อนที่ของมอเตอร์หรือการรับสัญญาณ RF การแสดง Ladder เป็น Diagnostic Projection ไม่ใช่สำเนา PLC Program 1:1</p></div>
 <div class="panel"><h3>TON / Timing Logic — อ้างอิง Firmware V0.7.19</h3><p class="ladder-lead">PT / ET / DONE อ่านจาก Firmware Diagnostics เมื่อมีคำตอบครบส่วน Timer; ไม่มีคำตอบจะแสดง NOT AVAILABLE โดยไม่จำลองเวลา</p><div id="ladder-timer-diagnostic" class="swg-compat-notice" role="status">Timer ET/PT/DONE: รอ Diagnostic Snapshot จาก ESP32 · RF08-DIAG09 อ่านได้โดยไม่เปิด Remote Manual</div><div id="ladder-timing" class="ladder-timing-grid" aria-live="polite"><div>Waiting for Telemetry...</div></div></div>
 <div class="panel"><h3>Devices & Timers / อุปกรณ์และเวลา</h3><div style="overflow-x:auto"><table class="ladder-timer-table"><thead><tr><th>Device / Timer</th><th>Current Value</th><th>Diagnostic</th></tr></thead><tbody id="ladder-device-rows"><tr><td colspan="3">Waiting for Telemetry...</td></tr></tbody></table></div></div>
 <div class="panel"><h3>Fault & Command Trace</h3><div id="ladder-trace" class="ladder-callout">เชื่อมต่อ HiveMQ แล้วกด Snapshot เพื่ออ่าน Diagnostic จาก ESP32 โดยตรง</div><div class="ladder-controls"><button disabled type="button" title="รอ Firmware รองรับ Request–Response">Request enabled via Snapshot above</button></div></div>
@@ -700,7 +761,7 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 
 <!-- Keep hidden config group for protocol compatibility. Operator mode is handled exclusively on Control page. -->
 <div class="hidden-support"><div id="cfg_control"></div><button id="read_control"></button><button id="save_control"></button></div>
-<footer>SWG-DECODE Cloud HMI v2.9.14 RF08-DIAG15 AUTO24 MATCHED · Firmware V0.7.19-RF08-DIAG15 (matched) · AUTO/MANUAL RF MAY TRANSMIT WHEN SAFETY PASSES · MOTOR GPIO OFF · Bench RF ต้องแยก Receiver/มอเตอร์จริง · Safety ต้องทดสอบแยก</footer></main>
+<footer>SWG-DECODE Cloud HMI v2.9.15 RF08-DIAG15 AUTO24 MATCHED · Firmware V0.7.19-RF08-DIAG15 (matched) · AUTO/MANUAL RF MAY TRANSMIT WHEN SAFETY PASSES · MOTOR GPIO OFF · Bench RF ต้องแยก Receiver/มอเตอร์จริง · Safety ต้องทดสอบแยก</footer></main>
 <div class="sheet" id="modal" role="dialog" aria-modal="true" aria-label="เชื่อมต่อ HiveMQ"><div class="inner"><h2>เชื่อมต่อ HiveMQ Cloud</h2><p class="muted">เปิดอินเทอร์เน็ตก่อน · ESP32 ใช้ TLS 8883, Browser ใช้ WSS 8884/mqtt</p><label for="host">HiveMQ Host</label><input id="host" placeholder="xxxxxxxx.s1.eu.hivemq.cloud" autocomplete="off"><label for="device">Device ID</label><input id="device" value="umbrella-001" autocomplete="off"><label for="user">Dashboard MQTT Username</label><input id="user" autocomplete="username"><label for="pass">Dashboard MQTT Password</label><input id="pass" type="password" autocomplete="current-password"><p class="mini">เบราว์เซอร์จะจำ Host, Device ID และ Username เท่านั้น ไม่บันทึก Password</p><p id="connectError" class="notice error"></p><div class="form-actions"><button id="cancel">ยกเลิก</button><button id="connect" class="primary">เชื่อมต่อ</button></div><button id="disconnect" style="display:none;width:100%;margin-top:10px" class="danger">ตัดการเชื่อมต่อ</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.15.2/dist/mqtt.min.js"></script>
 <script>
@@ -3700,7 +3761,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
  toggle?.addEventListener('click',()=>{
    const show=$('swg-ladder').classList.toggle('swg-mobile-show-schematic');
    toggle.setAttribute('aria-expanded',String(show));
-   toggle.textContent=show?'ซ่อนแผนผัง Ladder เต็ม':'ดูแผนผัง Ladder เต็ม (เลื่อนซ้าย–ขวา)';
+   toggle.textContent=show?'ซ่อนแผนผัง Ladder เต็ม':'เปิด Full Ladder';
  });
  // A subscription ACK from main MQTT client is distinct from a connected broker.
  window.__swgLadderOnBrokerSubscribe=()=>{
