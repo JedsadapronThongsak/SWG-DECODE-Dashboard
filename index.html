@@ -91,6 +91,14 @@
 #swg-ladder .swg-blocker{background:#fff1e2;color:#994d1f;border:1px solid #f0d0b2;padding:6px 9px;border-radius:7px;font-size:12px}
 #swg-ladder .swg-good{background:#e6f8ee;color:#146949;padding:7px 9px;border-radius:7px}
 #swg-ladder .ladder-rung-title span{overflow-wrap:anywhere}
+</style><style id="swg-compact-five-style">
+#swg-ladder .swg-compact-head{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0 8px;color:#145174;font-size:13px}
+#swg-ladder .swg-compact-head strong{font-weight:900}#swg-ladder .swg-compact-head span{font-size:11px;color:#567b90}
+#swg-ladder .swg-advanced{border:1px solid #c2dbe7;border-radius:15px;background:#f4faff;padding:11px;margin:14px 0}
+#swg-ladder .swg-advanced summary{cursor:pointer;color:#155376;font-size:14px;font-weight:800;padding:8px;list-style-position:inside}
+#swg-ladder .swg-advanced summary span{font-weight:400;font-size:12px;color:#627f94;margin-left:10px}
+#swg-ladder .swg-advanced .ladder-sheet{margin-top:11px}
+#swg-ladder #ladder-rungs{border-color:#a7d6ca;background:#fafffd}
 </style></head><body>
 <meta name="theme-color" content="#0b1728"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SWG HMI"><meta name="format-detection" content="telephone=no"><link rel="apple-touch-icon" href="data:image/png;base64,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">
 <title>SWG-DECODE | XPENG G6 · Cloud HMI v2.9 PLC Ladder PREVIEW</title>
@@ -557,7 +565,9 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 <div class="ladder-controls"><button type="button" class="ladder-force-physical" data-direction="OPEN" id="ladder-force-rf-open" disabled>HOLD 3s · FORCE OPEN RF</button><button type="button" class="ladder-force-physical" data-direction="CLOSE" id="ladder-force-rf-close" disabled>HOLD 3s · FORCE CLOSE RF</button><button type="button" class="force-stop" id="ladder-force-rf-stop" disabled>Cancel pending RF frames</button></div>
 <div class="mini" id="ladder-force-real-state">LIVE RF LOCKED — requires local AP, EMERGENCY Mode, explicit confirmation and 3-second hold</div></div></details></div>
 <div class="ladder-inline-hint">↔ เลื่อน Ladder ซ้าย–ขวาเพื่อดูทุก Contact · แตะ Contact เพื่อ Force</div>
-<section id="ladder-interlock-notifications" aria-live="polite">Waiting for ESP32 full interlock snapshot…</section><div id="ladder-rungs" class="ladder-sheet" aria-label="PLC Ladder Monitor"></div><p class="ladder-lead">เส้นสีเขียวแสดงสภาวะ Contact ตาม Diagnostic จาก ESP32 ไม่ได้ยืนยันการเคลื่อนที่ของมอเตอร์หรือการรับสัญญาณ RF การแสดง Ladder เป็น Diagnostic Projection ไม่ใช่สำเนา PLC Program 1:1</p></div>
+<section id="ladder-interlock-notifications" aria-live="polite">Waiting for ESP32 full interlock snapshot…</section><div class="swg-compact-head"><strong>QUICK LADDER · 5 MAIN RUNGS</strong><span>Full interlocks remain available below · Diagnostic only</span></div>
+<div id="ladder-rungs" class="ladder-sheet" aria-label="PLC Ladder Quick Monitor"></div>
+<details id="swg-ladder-advanced" class="swg-advanced"><summary>⚙ Advanced Diagnostics · 20 Logic Rungs + 8 Timers <span>กดดู Interlock ทั้งหมด</span></summary><p class="ladder-lead">Full source-based diagnostic projection · ไม่มีการตัด Interlock ใน Firmware · ค่าที่ไม่ได้รับจาก ESP32 แสดง N/A</p><div id="ladder-advanced-rungs" class="ladder-sheet" aria-label="Advanced PLC Ladder Diagnostics"></div></details><p class="ladder-lead">เส้นสีเขียวแสดงสภาวะ Contact ตาม Diagnostic จาก ESP32 ไม่ได้ยืนยันการเคลื่อนที่ของมอเตอร์หรือการรับสัญญาณ RF การแสดง Ladder เป็น Diagnostic Projection ไม่ใช่สำเนา PLC Program 1:1</p></div>
 <div class="panel"><h3>TON / Timing Logic — อ้างอิง Firmware V0.7.19</h3><p class="ladder-lead">PT / ET / DONE อ่านจาก Firmware Diagnostics เมื่อมีคำตอบครบ 2 ส่วน; ไม่มีคำตอบจะแสดง NOT AVAILABLE โดยไม่จำลองเวลา</p><div id="ladder-timing" class="ladder-timing-grid" aria-live="polite"><div>Waiting for Telemetry...</div></div></div>
 <div class="panel"><h3>Devices & Timers / อุปกรณ์และเวลา</h3><div style="overflow-x:auto"><table class="ladder-timer-table"><thead><tr><th>Device / Timer</th><th>Current Value</th><th>Diagnostic</th></tr></thead><tbody id="ladder-device-rows"><tr><td colspan="3">Waiting for Telemetry...</td></tr></tbody></table></div></div>
 <div class="panel"><h3>Fault & Command Trace</h3><div id="ladder-trace" class="ladder-callout">เชื่อมต่อ HiveMQ แล้วกด Snapshot เพื่ออ่าน Diagnostic จาก ESP32 โดยตรง</div><div class="ladder-controls"><button disabled type="button" title="รอ Firmware รองรับ Request–Response">Request enabled via Snapshot above</button></div></div>
@@ -3339,7 +3349,32 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
   ];
   const timers=timerDefs.map(([k,label,note])=>timerRung(k,label,note,d));
   const ladderEl=$('ladder-rungs'), ladderX=ladderEl.scrollLeft;
-  ladderEl.innerHTML=rg.concat(extGuardRungs(d),timers).join('');ladderEl.scrollLeft=ladderX;
+  // Compact view is intentionally a VIEW ONLY; firmware safety, RF and DOE timers are untouched.
+  const g=d?.guards;
+  const gb=(key)=>g&&typeof g[key]==='boolean'?g[key]:null;
+  const guardContacts=(...keys)=>keys.map(key=>({key,v:gb(key)}));
+  const valid=(arr)=>arr.every(x=>x.v!==null&&x.v!==undefined);
+  const all=(arr)=>valid(arr)?arr.every(x=>x.v===true):null;
+  const openInputs=ins('mode','closed','tvalid','hot','hotDone');
+  const closeInputs=ins('mode','open','tvalid','cool','coolDone');
+  const safetyInputs=guardContacts('reedOK','vibFree','windData','windAge','safetyAge');
+  const rfInputs=guardContacts('arm','cool60','worker','txIdle','sheetIdle','mqttPark','heap');
+  const command=d?.request||'UNKNOWN';
+  const direction=command==='REQUEST_OPEN'?'OPEN':['REQUEST_CLOSE','SAFE_RETRACT_REQUEST'].includes(command)?'CLOSE':null;
+  const gate=direction==='OPEN'?g?.gate_open:direction==='CLOSE'?g?.gate_close:null;
+  const commonReady=all(rfInputs);
+  const rfReady=commonReady===null||!direction||!gate?null:(commonReady&&gate==='RF_GATE_OK_NORMAL');
+  const txVal=d&&typeof d.rf_tx_running==='boolean'?d.rf_tx_running:null;
+  const reedText=d?.reed?.position||d?.position||'NOT AVAILABLE';
+  const quickRungs=[
+    rung('Q001 · AUTO OPEN',openInputs,'REQUEST OPEN',d?command==='REQUEST_OPEN':null,'Temperature / Schedule / TON · Diagnostic projection'),
+    rung('Q002 · AUTO CLOSE',closeInputs,'REQUEST CLOSE',d?command==='REQUEST_CLOSE':null,'Temperature / Wind / TON · Refer to actual command for priority'),
+    rung('Q003 · SAFETY PERMIT',safetyInputs,'SAFETY',all(safetyInputs),'Reed + Vibration + Wind freshness + Safety freshness · Source guards required'),
+    rung('Q004 · RF READY',rfInputs,'RF READY',rfReady,'Direction '+(direction||'NONE')+' · Gate '+(gate||'NOT AVAILABLE')+' · independent physical CC1101 probe'),
+    rung('Q005 · RF TX / REED FEEDBACK',[{key:'txRunning',v:txVal}],'RF TX ACTIVE',txVal,'Reed '+reedText+' · TX started does not prove receiver ACK or movement')
+  ];
+  ladderEl.innerHTML=quickRungs.join('');ladderEl.scrollLeft=ladderX;
+  const advEl=$('ladder-advanced-rungs');if(advEl){const advX=advEl.scrollLeft;advEl.innerHTML=rg.concat(extGuardRungs(d),timers).join('');advEl.scrollLeft=advX;}
   const names=[['temp_open','T001 · TEMP OPEN','High temp delay while CLOSED'],
    ['temp_close','T002 · TEMP CLOSE','Low temp delay while OPEN'],
    ['wind_recovery','T003 · WIND RECOVERY','Below WARNING after critical latch'],
