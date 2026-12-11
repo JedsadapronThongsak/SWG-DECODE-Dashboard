@@ -638,6 +638,25 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 <details><summary>5. Google Sheets / Batch Upload</summary><p class="help">เลือกประเภทข้อมูลและช่วงเวลาที่ส่งขึ้น Google Sheets; Token เดิมจะไม่ถูกแสดงกลับมาที่ Browser</p><div id="cfg_sheets" class="cloud-grid"></div><div class="cloud-actions"><button id="read_sheets">อ่านค่า</button><button id="discard_sheets" class="ghost">ยกเลิกแก้ไข</button><button id="save_sheets" class="primary">บันทึก Google Sheets</button></div></details>
 <details><summary>6. Network / AP / HiveMQ (ขั้นสูง)</summary><p class="help">⚠ การเปลี่ยน SSID, Host, Port, Device ID, Username หรือรหัสผ่านจะมีผลหลัง Restart; หากตั้งผิดอาจต้องกลับไปกู้ผ่าน AP. การแก้สิทธิ์สำคัญต้องใช้ Admin Key</p><div id="cfg_network" class="cloud-grid"></div><div class="cloud-actions"><button id="read_network">อ่านค่า</button><button id="discard_network" class="ghost">ยกเลิกแก้ไข</button><button id="save_network" class="primary">บันทึก Network (ขั้นสูง)</button></div></details>
 </div>
+<details><summary>7. Multi-WiFi Manager · Pocket + Home 1–10</summary>
+<p class="help">อ่าน/บันทึก Parameter จาก ESP32 ผ่าน MQTT Config ACL / Admin Key โดยตรง · ข้อมูลจริงอยู่ใน NVS เดียวกับ Local AP <code>/wifi-profiles</code> · SSID ต้องเป็น 2.4 GHz · Password เดิมไม่ถูกส่งกลับมา</p>
+<div class="cloud-actions"><button type="button" id="swgWifiReadGlobal" class="primary">อ่านค่าระบบ Wi-Fi</button></div>
+<div id="cfg_wifi_manager" class="cloud-grid"></div>
+<div class="cloud-actions"><button type="button" id="read_wifi_manager">อ่านค่าทั้งหมวด</button><button type="button" id="save_wifi_manager" class="primary">บันทึก Global Settings</button></div>
+<p class="mini" id="swgWifiConnectionText">สถานะ Profile: รอข้อมูลจาก ESP32</p>
+<label for="swgWifiProfileSelect">เลือก Profile ที่จะแก้ไขแยกอิสระ</label>
+<select id="swgWifiProfileSelect"><option value="0">Pocket Wi-Fi</option><option value="1">Home Wi-Fi 1</option><option value="2">Home Wi-Fi 2</option><option value="3">Home Wi-Fi 3</option><option value="4">Home Wi-Fi 4</option><option value="5">Home Wi-Fi 5</option><option value="6">Home Wi-Fi 6</option><option value="7">Home Wi-Fi 7</option><option value="8">Home Wi-Fi 8</option><option value="9">Home Wi-Fi 9</option><option value="10">Home Wi-Fi 10</option></select>
+<div id="swgWifiProfilePanels">
+<div id="swgWifiPanel0" ><div id="cfg_wifi_p0" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p0">อ่าน Profile 0</button><button type="button" id="save_wifi_p0" class="primary">บันทึก Profile 0</button></div></div><div id="swgWifiPanel1" hidden><div id="cfg_wifi_p1" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p1">อ่าน Profile 1</button><button type="button" id="save_wifi_p1" class="primary">บันทึก Profile 1</button></div></div><div id="swgWifiPanel2" hidden><div id="cfg_wifi_p2" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p2">อ่าน Profile 2</button><button type="button" id="save_wifi_p2" class="primary">บันทึก Profile 2</button></div></div><div id="swgWifiPanel3" hidden><div id="cfg_wifi_p3" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p3">อ่าน Profile 3</button><button type="button" id="save_wifi_p3" class="primary">บันทึก Profile 3</button></div></div><div id="swgWifiPanel4" hidden><div id="cfg_wifi_p4" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p4">อ่าน Profile 4</button><button type="button" id="save_wifi_p4" class="primary">บันทึก Profile 4</button></div></div><div id="swgWifiPanel5" hidden><div id="cfg_wifi_p5" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p5">อ่าน Profile 5</button><button type="button" id="save_wifi_p5" class="primary">บันทึก Profile 5</button></div></div><div id="swgWifiPanel6" hidden><div id="cfg_wifi_p6" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p6">อ่าน Profile 6</button><button type="button" id="save_wifi_p6" class="primary">บันทึก Profile 6</button></div></div><div id="swgWifiPanel7" hidden><div id="cfg_wifi_p7" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p7">อ่าน Profile 7</button><button type="button" id="save_wifi_p7" class="primary">บันทึก Profile 7</button></div></div><div id="swgWifiPanel8" hidden><div id="cfg_wifi_p8" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p8">อ่าน Profile 8</button><button type="button" id="save_wifi_p8" class="primary">บันทึก Profile 8</button></div></div><div id="swgWifiPanel9" hidden><div id="cfg_wifi_p9" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p9">อ่าน Profile 9</button><button type="button" id="save_wifi_p9" class="primary">บันทึก Profile 9</button></div></div><div id="swgWifiPanel10" hidden><div id="cfg_wifi_p10" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p10">อ่าน Profile 10</button><button type="button" id="save_wifi_p10" class="primary">บันทึก Profile 10</button></div></div></div>
+<p class="mini">Password: เว้นว่างเพื่อคงรหัสเดิม, CLEAR เพื่อล้างรหัส · Cloud บันทึกทีละ Parameter และรอ ACK · หากเปลี่ยน Profile ที่กำลังเชื่อมต่อ อาจเกิดการตัด Cloud ชั่วคราว; Local AP ใช้กู้คืนได้</p>
+</details>
+
+<details><summary>8. RF Priority Mode · RF ก่อน งานข้อมูลทีหลัง</summary>
+<p class="help">ขณะ CC1101 เตรียมส่ง/ส่งจริง พัก MQTT Telemetry/Diagnostic, Google Sheets, SD Write และ Wi-Fi Roaming เฉพาะส่วนที่เปิดใช้งาน · Keepalive, Cloud Control และ ACK ทำงานต่อ · RF Burst/Verify/Retry ไม่เปลี่ยน</p>
+<div id="cfg_rf_priority" class="cloud-grid"></div>
+<div class="cloud-actions"><button type="button" id="read_rf_priority">อ่าน RF Priority จาก ESP32</button><button type="button" id="save_rf_priority" class="primary">บันทึก RF Priority</button></div>
+<p class="mini" id="swgRfPriorityLive">รอค่าจาก ESP32 · Local AP: /rf-priority · Google Sheets อาจจอด MQTT ชั่วคราวหากเริ่ม HTTPS ก่อน RF แล้ว</p>
+</details>
 <div class="panel"><h2>เครื่องมือสำหรับผู้ดูแล</h2><p class="help">การทดสอบ Sheets และ Reset Fault ไม่เกี่ยวกับการเปลี่ยนโหมด โปรดใช้เมื่อทราบผลกระทบ</p><div class="cloud-actions"><button id="testSheetCloud">ส่งรายการ TEST ไป Sheets</button><button id="resetRetryCloud">รีเซ็ต Auto Retry Lockout</button><button id="rebootCloud" class="danger">Restart ESP32</button></div><p class="mini">การรีสตาร์ตจะตัด Cloud ชั่วคราว และอาจทำให้ Firmware กลับเป็น AUTO ตามการออกแบบ</p></div></section>
 <section data-page="ladder" hidden id="swg-ladder"><p class="notice info"><strong>LOCAL RF IS NETWORK-INDEPENDENT</strong> · Wi-Fi STA, MQTT, Sheets และ Dashboard ไม่ใช่ RF Interlock. Cloud Snapshot ต้องมี MQTT จึงจะแสดงสด; หากออฟไลน์ ให้ใช้ ESP32 Local AP / OLED ตรวจค่าแทน. LOW HEAP, Worker, RTC, Reed, Wind, Schedule ยังคงเป็นเงื่อนไขของ RF; ไม่มี AP ARM Timer.</p>
 <h2 class="page-title">PLC Ladder & Live Diagnostics <span style="font-size:12px;color:#387ea8">v2.9.16 RF08-DIAG18 T009</span></h2>
@@ -1140,6 +1159,15 @@ window.addEventListener('resize',()=>{draw('windGraph',historyWind);draw('tempGr
 // Important: this page only displays successful ESP32 ACKs; it cannot claim that
 // a command or parameter has been applied merely because MQTT publish succeeded.
 const CLOUD_FIELDS={
+  rf_priority:[
+    ['enable','เปิด RF Priority Mode','boolean'],
+    ['pause_telemetry','พัก MQTT Telemetry','boolean'],
+    ['pause_diagnostics','พัก Diagnostic Snapshot','boolean'],
+    ['pause_sd','พัก SD Write/Mount รอบใหม่','boolean'],
+    ['pause_sheets','พัก Google Sheets Upload รอบใหม่','boolean'],
+    ['pause_roaming','พัก Wi-Fi Scan/Roaming','boolean'],
+    ['resume_ms','หน่วงเวลาคืนงานหลัง RF (ms)','number',0,10000],
+  ],
   schedule:[
     ['schedule_enable','เปิดใช้ตารางเวลา','boolean'],
     ['schedule_start','เวลาเริ่ม (ตามนาฬิกา)','time'],
@@ -1210,6 +1238,34 @@ const CLOUD_FIELDS={
     ['mode','Control mode (AUTO / MANUAL / EMERGENCY)','mode'],
   ],
 };
+
+// DIAG19: Wi-Fi parameters use the same group/key contract on AP and Cloud.
+CLOUD_FIELDS.wifi_manager=[
+ ['enable','Multi-WiFi Enable','boolean'],
+ ['auto_roaming','Auto Roaming','boolean'],
+ ['prefer_home','Home First Preference','boolean'],
+ ['connectivity_check','DNS Internet Check (optional)','boolean'],
+ ['policy','Connection Policy','wifipolicy'],
+ ['scan_connected','Scan Connected (sec)','number',30,900],
+ ['scan_disconnected','Scan Disconnected (sec)','number',10,300],
+ ['connect_timeout','Connect Timeout (sec)','number',5,45],
+ ['max_attempts','Max Attempts','number',1,5],
+ ['retry_backoff','Retry Backoff (sec)','number',5,300],
+ ['min_rssi','Min RSSI (dBm)','number',-90,-40],
+ ['rssi_hysteresis','RSSI Hysteresis (dB)','number',3,20],
+ ['candidate_stable','Candidate Stable (sec)','number',5,120],
+ ['min_hold','Minimum Connection Hold (sec)','number',30,1800],
+ ['failback_timeout','Failback Timeout (sec)','number',30,300]
+];
+for(let i=0;i<=10;i++)CLOUD_FIELDS['wifi_p'+i]=[
+ ['label','Profile Label','text'],['ssid','SSID (2.4 GHz)','text'],
+ ['password','Password (blank keep / CLEAR erase)','secret'],
+ ['priority','Priority (1 highest)','number',1,11],
+ ['min_rssi','Minimum RSSI (dBm)','number',-90,-40],
+ ['bssid','BSSID Lock (blank no lock / CLEAR erase)','text'],
+ ['auto_connect','Auto Connect','boolean'],['enable','Enable Profile','boolean']
+];
+
 const cloudState={};
 const cloudInputs={};
 const cloudSaving={};
@@ -1259,6 +1315,8 @@ function cloudRenderForm(group){
         const l=document.createElement('label');const b=document.createElement('input');
         b.type='checkbox';b.dataset.bit=String(i);l.append(b,document.createTextNode(' '+name));input.append(l);
       }
+    } else if(type==='wifipolicy'){
+       input=document.createElement('select');for(const v of ['HOME_FIRST','BEST_SIGNAL','CUSTOM_PRIORITY']){const o=document.createElement('option');o.value=v;o.textContent=v;input.append(o);}
     } else if(type==='mode'){
       input=document.createElement('select');for(const mode of ['AUTO','MANUAL','EMERGENCY']){
         const opt=document.createElement('option');opt.value=mode;opt.textContent=mode;input.append(opt);
@@ -1280,6 +1338,16 @@ for(const g of Object.keys(CLOUD_FIELDS))cloudRenderForm(g);
 function cloudApplyState(group,values){
   if(!cloudInputs[group])return;
   cloudState[group]={...cloudState[group],...values};
+  if(group==='rf_priority'){
+    const x=el('swgRfPriorityLive');
+    if(x)x.textContent='ESP32: '+(values.active?'RF PRIORITY ACTIVE':'STANDBY')+
+      ' · RF bursts: '+(values.bursts??'--')+
+      ' · MQTT: '+(values.mqtt_connected?'CONNECTED':'OFFLINE')+
+      ' · Sheets MQTT park: '+(values.google_mqtt_park??'--')+
+      ' · SD deferred: '+(values.sd_deferred??'--')+
+      ' · Telemetry deferred: '+(values.telemetry_deferred??'--')+
+      ' · Refresh โดยกดอ่านค่าหมวดนี้';
+  }
   if(cloudSaving[group])return; // preserve unsaved user edits during multi-key Save
   for(const field of CLOUD_FIELDS[group]){
     const [key,,type]=field, input=cloudInputs[group][key];
@@ -1297,6 +1365,7 @@ function cloudApplyState(group,values){
     el('cfgArmed').textContent=(values.cloud_config_enabled===true?'CLOUD SETTINGS ENABLED':'CLOUD NOT ARMED: ADMIN KEY REQUIRED')+
      ' · '+(values.cloud_emergency_enabled===true?'EMERGENCY BENCH RF PERMISSION ENABLED':'EMERGENCY CLOUD OFF');
   }
+  if(group==='wifi_manager'){const n=el('swgWifiConnectionText');if(n)n.textContent='Global configuration confirmed by ESP32 · Profile status: read /api/status on Local AP';}
   if(group==='control'){
     if(values.mode)el('mode').textContent=values.mode;
     if(values.safety_reason)el('safety').textContent=values.safety_reason;
@@ -1363,6 +1432,21 @@ for(const group of Object.keys(CLOUD_FIELDS)){
   el('save_'+group).onclick=()=>cloudSave(group);
   el('read_'+group).onclick=()=>cloudRead(group).catch(e=>cloudLogStatus(e.message));
 }
+
+// Wi-Fi manager: one active editable Profile at a time; all groups have equal MQTT read/write.
+const swgWifiSel=el('swgWifiProfileSelect');
+if(swgWifiSel){
+ swgWifiSel.addEventListener('change',()=>{
+   for(let i=0;i<11;i++)el('swgWifiPanel'+i).hidden=i!==Number(swgWifiSel.value);
+   const group='wifi_p'+swgWifiSel.value;
+   if(cloudConnected())cloudRead(group).catch(e=>cloudLogStatus(e.message));
+ });
+ el('swgWifiReadGlobal').addEventListener('click',async()=>{
+   try{await cloudRead('wifi_manager');await cloudRead('wifi_p'+swgWifiSel.value)}
+   catch(e){cloudLogStatus(e.message)}
+ });
+}
+
 el('readAll').onclick=()=>cloudRead().catch(e=>cloudLogStatus(e.message));
 el('readCloudKey').onclick=()=>cloudRead().catch(e=>cloudLogStatus('Authorization/Read: '+e.message));
 el('enableCloudManual').onclick=async()=>{
@@ -3378,30 +3462,6 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
     default:return guardDetail(key,d);
    }
  }
- function timerRung(k,label,note,d){
-   const t=d?.timers?.[k]; const tm=timerLive(t),ON=t?.en===true,done=t?.done===true;
-   const wire=ON?G:O,box=done?G:ON?'#cf8513':O;
-   const labelText=esc(tm.label), detailText=esc(tm.detail);
-   const svg=`<svg viewBox="0 0 900 140" role="img" aria-label="${esc(label)} timer on Ladder">
-     <path d="M22 5V135 M885 5V135" stroke="#a2bfcd" stroke-width="2"/>
-     <path d="M22 63H170" stroke="${wire}" stroke-width="4"/>
-     <path d="M170 45V81 M195 45V81" stroke="${wire}" stroke-width="4"/>
-     <path d="M195 63H365" stroke="${wire}" stroke-width="4"/>
-     <rect x="365" y="15" width="330" height="106" rx="12" fill="#f0f9fc" stroke="${box}" stroke-width="3"/>
-     <text x="390" y="37" fill="#295775" font-size="14" font-weight="700">TON · ${esc(label)}</text>
-     <text x="390" y="60" fill="#1e5774" font-size="13">${detailText}</text>
-     <text x="390" y="91" fill="${box}" font-size="22" font-weight="800">${labelText}</text>
-     <text x="390" y="109" fill="#53758b" font-size="11">ESP32 PT / ET · ${ON?'EN = ON':'EN = OFF'}</text>
-     <path d="M695 63H792" stroke="${ON?G:O}" stroke-width="4"/>
-     <path d="M800 42Q780 63 800 84 M835 42Q855 63 835 84" stroke="${done?G:O}" fill="none" stroke-width="4"/>
-     <path d="M847 63H885" stroke="${done?G:O}" stroke-width="4"/>
-     <text x="182" y="28" text-anchor="middle" fill="#34566b" font-size="12">EN</text>
-     <text x="817" y="29" text-anchor="middle" fill="#34566b" font-size="11">Q/DONE</text>
-     <text x="817" y="112" text-anchor="middle" fill="${done?G:R}" font-size="12">${t?(done?'ON':'OFF'):'N/A'}</text>
-    </svg>`;
-   return `<div class="ladder-rung"><div class="ladder-rung-title"><span>${esc(label)} · ${esc(note)}</span><span>${esc(tm.label)} · ${esc(tm.detail)}</span></div>${svg}</div>`;
- }
-
  // Legacy V0.7.19 compact MQTT telemetry bridge.
  // DO NOT infer timer progress, command requests, First Blocker or safety freshness.
  function legacyFromTelemetry(){
@@ -3475,36 +3535,103 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
    const out={...raw};for(const [k,v] of forceSim)if(k in out)out[k]=v;
    return out;
  }
+ /* ===== AB-style Ladder renderer (presentation only) =====
+    Same inputs, same NC rule, same power-flow rule, same coil value, same Force keys as the previous rung().
+    Only the drawing changed: tag names, ] [ / ]/[ contacts, green TRUE boxes, green power-flow wires. */
+ const AB_G='#1fae57',AB_ON='#5fe08f',AB_OFF='#8796a5',AB_RED='#d94343',AB_FORCE='#e08a12',AB_FFILL='#ffe2b3',AB_INK='#14202e';
+ const AB_TAG={mode:'AUTO_MODE',rtc:'RTC_VALID',schedule:'SCHEDULE_ON',cpr:'CPR_CALIBRATED',approved:'WIND_CFG_OK',wind:'WIND_BELOW_WARN',
+   reed_conflict:'REED_CONFLICT',closed:'REED_CLOSED',open:'REED_OPEN',tvalid:'TEMP_VALID',hot:'TEMP_HOT',cool:'TEMP_COOL',
+   hotDone:'T001.DN',coolDone:'T002.DN',critical:'WIND_CRIT_LATCH',retry:'RETRY_VERIFY',reed:'REED_OK',settled:'T006.DN',
+   emergency:'EMERGENCY_MODE',rf:'RF_TX_RUN',auto:'AUTO_MODE',manual:'MANUAL_MODE',retryEn:'RETRY_ENABLED',retryLock:'RETRY_LOCKOUT',
+   reedOK:'REED_OK',vibFree:'REED_NO_VIB',arm:'RF_ARMED',modeN:'MODE_AUTO_MAN',safetyAge:'SAFETY_FRESH',windAge:'WIND_FRESH',
+   originCl:'ORIGIN_CLOSED',originOp:'ORIGIN_OPEN',windCfg:'WIND_CFG_CPR',windData:'WIND_DATA_OK',windSafe:'WIND_SAFE',
+   windLatch:'WIND_CRIT_LATCH',retryAct:'RETRY_RUNNING',retrySrc:'RETRY_SRC_AUTO',demandOpen:'DEMAND_OPEN',demandClose:'DEMAND_CLOSE',
+   worker:'RF_WORKER',txIdle:'RF_TX_IDLE',sheetIdle:'SHEETS_IDLE',mqttPark:'MQTT_RUNNING',heap:'HEAP_OK',ccCached:'CC1101_CACHED',
+   txRunning:'RF_TX_RUN',apHoldDone:'T007.DN',cloudHoldDone:'T008.DN'};
+ const abTag=k=>AB_TAG[k]||String(k).toUpperCase();
+ const ablOpen=new Set();
+ const abMobile=()=>window.matchMedia&&matchMedia('(max-width:700px)').matches;
+ function abWrap(id,name,note,pill,tone,why,svg,extra){
+   const open=!abMobile()||ablOpen.has(id);
+   return `<article class="abl-rung${open?'':' abl-col'}" data-abl="${esc(id)}"><div class="abl-h" role="button" tabindex="0" aria-expanded="${open}"><b>${esc(id)}</b><strong>${esc(name)}</strong><em class="abl-pill ${tone}">${esc(pill)}</em><span class="abl-note">${esc(note)}</span>${why?`<span class="abl-why">${esc(why)}</span>`:''}</div><div class="abl-s">${svg}</div>${extra||''}</article>`;
+ }
  function rung(name,inputs,coil,coilValue,note){
-   const W=900,Y=68,dx=inputs.length>6?104:115,left=22,coilX=820;let x0=left,power=inputs.some(c=>typeof c.v==='boolean'),hasUnknown=false,svg='';
-   const lbl=(x,y,s,size=11,color='#244966')=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" fill="${color}">${esc(s)}</text>`;
-   svg+=`<path d="M${left} 7V150 M885 7V150" stroke="#a2bfcd" stroke-width="2" fill="none"/>`;
-   for(let i=0;i<inputs.length;i++){
-     const c=inputs[i],x=left+dx*i+dx/2,cond=typeof c.v!=='boolean'?null:(c.nc?!c.v:c.v),flow=power&&!hasUnknown;
-     svg+=`<path d="M${x0} ${Y} H${x-15}" stroke="${flow?G:O}" stroke-width="3.5" fill="none"/>`;
-     // Conducting contact gets GREEN bars; failing contact gets RED bars inside as requested.
-     const forced=forceSim.has(c.key),contactColor=forced?'#dd8a19':cond==null?O:cond?G:R;
-     svg+=`<g class="ladder-contact ${selectedForce===c.key?'selected':''}" data-force-key="${esc(c.key)}"><path d="M${x-11} ${Y-14}V${Y+14} M${x+11} ${Y-14}V${Y+14}" stroke="${contactColor}" stroke-width="4" stroke-linecap="round"/>`;
-     if(c.nc)svg+=`<path d="M${x-12} ${Y+14} L${x+12} ${Y-14}" stroke="${contactColor}" stroke-width="2"/>`;
-     svg+=`<rect x="${x-19}" y="${Y-22}" width="38" height="44" fill="transparent"/></g>`;
-     svg+=`<path d="M${x+14} ${Y}H${x+dx/2}" stroke="${flow&&cond===true?G:O}" stroke-width="3.5"/>`;
-     svg+=lbl(x,20,c.key,11)+lbl(x,109,forced?'FORCE '+(c.v?'ON':'OFF'):cond==null?'N/A':cond?'ON':'OFF',11,contactColor);
+   const CW=120,Y=56,L=14,n=inputs.length,W=Math.max(1000,L+n*CW+70+150),R=W-12,coilX=R-62;
+   let x0=L,power=inputs.some(c=>typeof c.v==='boolean'),hasUnknown=false,svg='',why='';
+   const t=(x,y,s,size,color,weight,anchor)=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor||'middle'}" fill="${color}"${weight?` font-weight="${weight}"`:''}>${esc(s)}</text>`;
+   svg+=`<path d="M${L} 8V${Y+48}" stroke="${power?AB_G:'#55687a'}" stroke-width="3"/><path d="M${R} 8V${Y+48}" stroke="#55687a" stroke-width="3"/>`;
+   for(let i=0;i<n;i++){
+     const c=inputs[i],cx=L+CW*i+CW/2,cond=typeof c.v!=='boolean'?null:(c.nc?!c.v:c.v),flow=power&&!hasUnknown;
+     const forced=forceSim.has(c.key);
+     svg+=`<path d="M${x0} ${Y}H${cx-15}" stroke="${flow?AB_G:AB_OFF}" stroke-width="${flow?3.5:2}"/>`;
+     const bar=forced?AB_FORCE:cond===true?AB_INK:cond===false?AB_RED:AB_OFF;
+     const fill=forced?AB_FFILL:cond===true?AB_ON:'transparent';
+     svg+=`<g class="ladder-contact ${selectedForce===c.key?'selected':''}" data-force-key="${esc(c.key)}"><rect class="abl-hit" x="${cx-16}" y="${Y-16}" width="32" height="32" rx="3" fill="${fill}"/>`;
+     svg+=`<path d="M${cx-8} ${Y-14}V${Y+14} M${cx+8} ${Y-14}V${Y+14}" stroke="${bar}" stroke-width="2.6"/>`;
+     if(c.nc)svg+=`<path d="M${cx-6} ${Y+11}L${cx+6} ${Y-11}" stroke="${bar}" stroke-width="2.4"/>`;
+     svg+=`<rect x="${cx-26}" y="${Y-38}" width="52" height="80" fill="transparent"/></g>`;
+     svg+=`<path d="M${cx+15} ${Y}H${cx+CW/2}" stroke="${flow&&cond===true?AB_G:AB_OFF}" stroke-width="${flow&&cond===true?3.5:2}"/>`;
+     svg+=t(cx,Y-25,abTag(c.key),11,AB_INK,700);
+     svg+=t(cx,Y+31,forced?'FORCE '+(c.v?'ON':'OFF'):cond==null?'N/A':cond?'ON':'OFF',10.5,forced?AB_FORCE:cond==null?AB_OFF:cond?'#167a3e':AB_RED,700);
      const detail=contactLive(c.key,diag&&Date.now()-received<7000?diag:null);
-     svg+=lbl(x,128,detail.length>24?detail.slice(0,24):detail,10,forced?'#bd7513':'#356079');
-     x0=x+dx/2;if(cond===null)hasUnknown=true;power=power&&cond===true;
+     svg+=t(cx,Y+45,detail.length>20?detail.slice(0,19)+'…':detail,9.5,'#5d6b7c');
+     if(!why&&cond===false)why='ติดที่: '+abTag(c.key);
+     if(!why&&cond===null&&power)why='ไม่มีข้อมูล: '+abTag(c.key);
+     x0=cx+CW/2;if(cond===null)hasUnknown=true;power=power&&cond===true;
    }
    const energised=power&&!hasUnknown;
-   svg+=`<path d="M${x0} ${Y}H${coilX-24}" stroke="${energised?G:O}" stroke-width="3.5" fill="none"/>`;
+   svg+=`<path d="M${x0} ${Y}H${coilX-20}" stroke="${energised?AB_G:AB_OFF}" stroke-width="${energised?3.5:2}" stroke-dasharray="6 5"/>`;
    const coilKey={"OPEN PERMIT":"coilOpenPermit","REQUEST OPEN":"coilOpenReq","REQUEST CLOSE":"coilCloseReq","SAFE RETRACT":"coilRetract","VERIFY PASS":"coilVerify","RF TX RUNNING":"coilRF"}[coil];
    const coilForced=coilKey&&forceSim.has(coilKey);
    if(coilForced)coilValue=forceSim.get(coilKey);
-   const color=coilForced?'#dd8a19':coilValue==null?O:coilValue?G:O;
-   svg+=`<g class="ladder-contact ${selectedForce===coilKey?'selected':''}" data-force-key="${esc(coilKey||'')}"><path d="M${coilX-16} ${Y-18}Q${coilX-36} ${Y} ${coilX-16} ${Y+18} M${coilX+16} ${Y-18}Q${coilX+36} ${Y} ${coilX+16} ${Y+18}" stroke="${color}" stroke-width="4" fill="none"/><rect x="${coilX-34}" y="${Y-26}" width="68" height="52" fill="transparent"/></g>`;
-   svg+=`<path d="M${coilX+22} ${Y} H885" stroke="${energised&&coilValue===true?G:O}" stroke-width="3.5"/>`;
-   svg+=lbl(coilX,22,coil,11)+lbl(coilX,112,coilForced?'FORCE '+(coilValue?'ON':'OFF'):coilValue===null?'UNKNOWN':coilValue?'ON':'OFF',11,color);
+   const cfill=coilForced?AB_FFILL:coilValue===true?AB_ON:'transparent',cstroke=coilForced?AB_FORCE:coilValue==null?AB_OFF:AB_INK;
+   svg+=`<g class="ladder-contact ${selectedForce===coilKey?'selected':''}" data-force-key="${esc(coilKey||'')}"><rect class="abl-hit" x="${coilX-19}" y="${Y-16}" width="38" height="32" rx="3" fill="${cfill}"/><path d="M${coilX-8} ${Y-14}Q${coilX-18} ${Y} ${coilX-8} ${Y+14} M${coilX+8} ${Y-14}Q${coilX+18} ${Y} ${coilX+8} ${Y+14}" stroke="${cstroke}" stroke-width="2.6" fill="none"/><rect x="${coilX-40}" y="${Y-38}" width="80" height="80" fill="transparent"/></g>`;
+   svg+=`<path d="M${coilX+20} ${Y}H${R}" stroke="${energised&&coilValue===true?AB_G:AB_OFF}" stroke-width="${energised&&coilValue===true?3.5:2}"/>`;
+   svg+=t(coilX,Y-25,coil,11,AB_INK,700)+t(coilX,Y+31,coilForced?'FORCE '+(coilValue?'ON':'OFF'):coilValue===null?'UNKNOWN':coilValue?'ON':'OFF',10.5,coilForced?AB_FORCE:coilValue===true?'#167a3e':AB_OFF,700);
    const mismatch=coilValue===true&&!energised&&!coilForced;
-   return `<div class="ladder-rung"><div class="ladder-rung-title"><span>${esc(name)}</span><span>${esc(note)}${mismatch?' · CHECK ACTUAL LOGIC PATH':''}</span></div><svg viewBox="0 0 ${W} 155" aria-label="${esc(name)}"><title>${esc(name)} · ${esc(note)}</title>${svg}</svg><div class="swg-ladder-comments">${inputs.map(v=>`<span title="${esc(info[v.key]||v.key)}"><b>${esc(v.key)}</b> ${esc(info[v.key]||'Logic state')}${forceSim.has(v.key)?' · <b class="force-indicator">SIM FORCE</b>':''}</span>`).join('')}</div></div>`;
+   const id=String(name).split(' ')[0],title=String(name).split(' · ').slice(1).join(' · ')||String(name);
+   const pill=coilForced?'FORCE '+(coilValue?'ON':'OFF'):coilValue===null?'UNKNOWN':coilValue?'ON':'OFF';
+   const tone=coilForced?'force':coilValue===true?'on':coilValue===false?'off':'na';
+   const svgEl=`<svg viewBox="0 0 ${W} ${Y+52}" style="--mw:${Math.round(W*0.9)}px" aria-label="${esc(name)}"><title>${esc(name)} · ${esc(note)}</title>${svg}</svg>`;
+   const chips=inputs.length?`<div class="swg-ladder-comments abl-cm">${inputs.map(v=>`<span title="${esc(info[v.key]||v.key)}"><b>${esc(abTag(v.key))}</b> ${esc(info[v.key]||'Logic state')}${forceSim.has(v.key)?' · <b class="force-indicator">SIM FORCE</b>':''}</span>`).join('')}</div>`:'';
+   return abWrap(id,title,note+(mismatch?' · CHECK ACTUAL LOGIC PATH':''),pill,tone,coilValue===true?'':why,svgEl,chips);
  }
+ function abAccum(t){
+   if(!t||typeof t.pt!=='number'||typeof t.et!=='number')return {txt:'--',est:false};
+   if(t.done)return {txt:fmtCompactMs(t.pt),est:false};
+   const elapsed=performance.now()-receivedPerf,fresh=enabled&&elapsed>=0&&elapsed<6000&&Date.now()-received<7000;
+   if(t.en&&fresh){return {txt:fmtCompactMs(Math.min(t.pt,t.et+elapsed)),est:elapsed>100}}
+   return {txt:fmtCompactMs(t.et),est:false};
+ }
+ function timerRung(k,label,note,d){
+   const t=d?.timers?.[k]; const tm=timerLive(t),ON=t?.en===true,done=t?.done===true,has=!!t&&typeof t.pt==='number';
+   const W=1000,R=W-12,L=14,Y=44,bx=230,bw=250,by=12,bh=112;
+   const acc=abAccum(t),gate=swgTimerHoldLabel(t);
+   const ln=(x1,x2,y,on)=>`<path d="M${x1} ${y}H${x2}" stroke="${on?AB_G:AB_OFF}" stroke-width="${on?3.5:2}"/>`;
+   let s=`<path d="M${L} 8V${by+bh+8}" stroke="${has?AB_G:'#55687a'}" stroke-width="3"/><path d="M${R} 8V${by+bh+8}" stroke="#55687a" stroke-width="3"/>`;
+   const cx=110;
+   s+=ln(L,cx-15,Y,has)+`<rect x="${cx-16}" y="${Y-16}" width="32" height="32" rx="3" fill="${ON?AB_ON:'transparent'}"/><path d="M${cx-8} ${Y-14}V${Y+14} M${cx+8} ${Y-14}V${Y+14}" stroke="${!has?AB_OFF:ON?AB_INK:AB_RED}" stroke-width="2.6"/>`+ln(cx+15,bx,Y,ON);
+   s+=`<text x="${cx}" y="${Y-25}" font-size="11" text-anchor="middle" font-weight="700" fill="${AB_INK}">EN</text><text x="${cx}" y="${Y+31}" font-size="10.5" text-anchor="middle" font-weight="700" fill="${!has?AB_OFF:ON?'#167a3e':AB_RED}">${!has?'N/A':ON?'ON':'OFF'}</text><text x="${cx}" y="${Y+45}" font-size="9.5" text-anchor="middle" fill="#5d6b7c">Rung condition</text>`;
+   s+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="2" fill="#fff" stroke="${AB_INK}" stroke-width="2"/>`;
+   const row=(a,b,yy,box)=>`<text x="${bx+12}" y="${yy}" font-size="11.5" fill="${AB_INK}">${esc(a)}</text>`+(box?`<rect x="${bx+bw-92}" y="${yy-13}" width="80" height="18" fill="#fff" stroke="${AB_INK}"/><text x="${bx+bw-52}" y="${yy}" font-size="11.5" text-anchor="middle" font-weight="700" fill="${AB_INK}">${esc(b)}</text>`:`<text x="${bx+bw-12}" y="${yy}" font-size="11.5" text-anchor="end" fill="${AB_INK}">${esc(b)}</text>`);
+   s+=`<text x="${bx+bw/2}" y="${by+18}" font-size="12.5" text-anchor="middle" font-weight="700" fill="${AB_INK}">TON</text><text x="${bx+bw/2}" y="${by+32}" font-size="10" text-anchor="middle" fill="#5d6b7c">Timer On Delay · ESP32 PT / ET</text>`;
+   s+=row('Timer',label.split(' · ')[0]+' '+(label.split(' · ')[1]||''),by+52)+row('Preset (PT)',has?fmtCompactMs(t.pt):'N/A',by+72,true)+row('Accum (ET)',has?acc.txt+(acc.est?' ~':''):'N/A',by+92,true);
+   s+=`<text x="${bx+12}" y="${by+108}" font-size="10" fill="${tm.label==='STALE'?AB_RED:'#5d6b7c'}">${esc(tm.label)}</text>`;
+   const ox=R-62;
+   for(const[nm,yy,v]of[['EN',Y,ON],['DN',Y+50,done]]){
+     s+=ln(bx+bw,ox-20,yy,v)+`<rect x="${ox-19}" y="${yy-16}" width="38" height="32" rx="3" fill="${v?AB_ON:'transparent'}"/><path d="M${ox-8} ${yy-14}Q${ox-18} ${yy} ${ox-8} ${yy+14} M${ox+8} ${yy-14}Q${ox+18} ${yy} ${ox+8} ${yy+14}" stroke="${has?AB_INK:AB_OFF}" stroke-width="2.6" fill="none"/>`+ln(ox+20,R,yy,v);
+     s+=`<text x="${ox}" y="${yy-21}" font-size="10.5" text-anchor="middle" font-weight="700" fill="${AB_INK}">${esc(label.split(' · ')[0])}.${nm}</text>`;
+   }
+   if(gate)s+=`<text x="${bx}" y="${by+bh+16}" font-size="10.5" font-weight="700" fill="${AB_FORCE}">TIMER GATE: ${esc(gate)}</text>`;
+   const svgEl=`<svg viewBox="0 0 ${W} ${by+bh+(gate?24:10)}" style="--mw:${Math.round(W*0.9)}px" role="img" aria-label="${esc(label)} timer on Ladder"><title>${esc(label)} · ${esc(note)}</title>${s}</svg>`;
+   const id=label.split(' · ')[0],pill=!has?'NO DATA':tm.label==='STALE'?'STALE':done?'DN':ON?'EN · '+tm.label:'IDLE';
+   return abWrap(id,'TON · '+(label.split(' · ')[1]||label),note+' · '+tm.detail,pill,!has?'na':done?'on':ON?'run':'off',gate?'TIMER GATE: '+gate:'',svgEl,'');
+ }
+
+ $('ladder-rungs').addEventListener('click',e=>{const h=e.target.closest('.abl-h');if(!h||!abMobile())return;const a=h.parentNode,id=a.dataset.abl;if(ablOpen.has(id))ablOpen.delete(id);else ablOpen.add(id);a.classList.toggle('abl-col');h.setAttribute('aria-expanded',String(!a.classList.contains('abl-col')))});
+ $('ladder-rungs').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('abl-h')){e.preventDefault();e.target.click()}});
+ (function(){const h=document.querySelector('#swg-ladder .swg-compact-head');if(h)h.innerHTML='<strong>PLC LADDER · ALL RUNGS</strong><span>Allen-Bradley style · Tag names · เส้นเขียว = มีกระแส Logic ผ่าน · Diagnostic only</span>';})();
+
  function set(id,value){const e=$(id);if(e)e.textContent=value}
  const fmtMs=v=>!v?'0s':v>=60000?(v/60000).toFixed(1)+'m':v>=1000?(v/1000).toFixed(1)+'s':v+'ms';
 
@@ -3648,8 +3775,8 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
   const make=(name,inputs,coil,val,note)=>rung(name,inputs,coil,tested(inputs,val),hasF?note+' · TEST LOGIC ONLY':note);
   const rg=[
     make('R001 · AUTO OPEN PERMISSIVES',[...ins('mode','rtc','schedule','cpr','approved','wind'),{key:'reed_conflict',v:d?b(d.reed_conflict):null,nc:true}],'OPEN PERMIT',null,'Diagnostic projection'),
-    make('R002 · TEMP HIGH → TON OPEN',ins('mode','closed','tvalid','hot','hotDone'),'REQUEST OPEN',d?d.request==='REQUEST_OPEN':null,'Source updateSafety()'),
-    make('R003 · TEMP LOW → TON CLOSE',ins('mode','open','tvalid','cool','coolDone'),'REQUEST CLOSE',d?d.request==='REQUEST_CLOSE':null,'Source updateSafety()'),
+    make('R002 · TEMP HIGH → TON OPEN',ins('mode','closed','tvalid','hot','hotDone'),'REQUEST OPEN',d?d.request==='REQUEST_OPEN':null,'Source updateSafety()'+(swgTimerHoldLabel(d?.timers?.temp_open)?' · T001 BLOCKED: '+d.timers.temp_open.gate:'')),
+    make('R003 · TEMP LOW → TON CLOSE',ins('mode','open','tvalid','cool','coolDone'),'REQUEST CLOSE',d?d.request==='REQUEST_CLOSE':null,'Source updateSafety()'+(swgTimerHoldLabel(d?.timers?.temp_close)?' · T002 BLOCKED: '+d.timers.temp_close.gate:'')),
     make('R004 · WIND CRITICAL SAFETY',ins('critical','open'),'SAFE RETRACT',d?d.request==='SAFE_RETRACT_REQUEST':null,'Critical latch · source priority applies'),
     make('R005 · REED VERIFY / RETRY',ins('retry','reed','settled'),'VERIFY PASS',null,'Reed verification / Normal RF has separate permissives'),
     make('R006 · EMERGENCY BYPASS / RF',ins('emergency'),'RF TX RUNNING',d?b(d.rf_tx_running):null,'RF is independent of AUTO output')
@@ -3704,8 +3831,17 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
     return '<article class="swg-mobile-rung"><div class="swg-mobile-rung-head"><strong>'+esc(name)+'</strong><span class="swg-mobile-coil '+tone+'">'+esc(coil)+' · '+state+'</span></div><div class="swg-mobile-contacts">'+badges+'</div><small>'+esc(note)+'</small></article>';
   }).join('');}
 
-  ladderEl.innerHTML=quickRungs.join('');ladderEl.scrollLeft=ladderX;
-  const advEl=$('ladder-advanced-rungs');if(advEl){const advX=advEl.scrollLeft;advEl.innerHTML=rg.concat(extGuardRungs(d),timers).join('');advEl.scrollLeft=advX;}
+  /* One program list: Quick Q001/Q002 are the same contacts as R002/R003 and are merged into them. */
+  const byId={};const put=m=>{const id=(m.match(/data-abl="([^"]+)"/)||[])[1];if(id&&!byId[id])byId[id]=m};
+  rg.forEach(put);extGuardRungs(d).forEach(put);timers.forEach(put);quickRungs.forEach(put);
+  const SEC=[['อุณหภูมิ · AUTO OPEN / CLOSE',['R001','T001','R002','T002','R003']],['ลม · WIND SAFETY',['R004','T009','T003','R009','R014']],['REED · AUTO RETRY',['T006','R005','T004','T005','R007','R012','R008','R010']],['SAFETY · RF GATE',['Q003','R011','R013','Q004','R016','R015','Q005','R017','R020']],['EMERGENCY',['R006','R018','T007','T008','R019']]];
+  const used=new Set(['Q001','Q002']);let html='';
+  for(const[t,ids]of SEC){const parts=ids.filter(i=>byId[i]).map(i=>{used.add(i);return byId[i]});if(parts.length)html+='<div class="abl-sec">'+esc(t)+'</div>'+parts.join('')}
+  const rest=Object.keys(byId).filter(i=>!used.has(i));if(rest.length)html+='<div class="abl-sec">OTHER</div>'+rest.map(i=>byId[i]).join('');
+  const sx={};ladderEl.querySelectorAll('.abl-rung').forEach(r=>{const q=r.querySelector('.abl-s');if(q)sx[r.dataset.abl]=q.scrollLeft});
+  ladderEl.innerHTML=html;
+  ladderEl.querySelectorAll('.abl-rung').forEach(r=>{const q=r.querySelector('.abl-s');if(q&&sx[r.dataset.abl])q.scrollLeft=sx[r.dataset.abl]});
+  const advEl=$('ladder-advanced-rungs');if(advEl)advEl.innerHTML='';
   const names=[['temp_open','T001 · TEMP OPEN','High temp delay while CLOSED'],
    ['temp_close','T002 · TEMP CLOSE','Low temp delay while OPEN'],
    ['wind_recovery','T003 · WIND RECOVERY','Below WARNING after critical / Warning-close latch'],
@@ -4389,6 +4525,33 @@ if(ov&&!q('swgxStrip')){
 })();
 
 </script>
+<style id="swg-ab-ladder-css">
+#swg-ladder #ladder-rungs{display:block!important;overflow:visible!important;border:0!important;background:none!important;padding:0!important;box-shadow:none!important;max-width:100%!important;min-width:0!important}
+#swg-ladder .swg-mobile-rungs,#swg-ladder #swg-show-full-ladder,#swg-ladder .ladder-inline-hint,#swg-ladder #swg-ladder-advanced{display:none!important}
+#swg-ladder .abl-sec{font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.04em;color:#3b5166;margin:16px 2px 6px}
+#swg-ladder .abl-rung{background:#fff;border:1px solid #dbe3ec;border-radius:12px;margin:0 0 8px;overflow:hidden;min-width:0!important;padding:0!important}
+#swg-ladder .abl-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:8px 12px 2px}
+#swg-ladder .abl-h>b{font:700 11.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:#14202e;color:#fff;border-radius:5px;padding:2px 7px;order:1}
+#swg-ladder .abl-h>strong{font-size:13.5px;color:#14202e;order:2}
+#swg-ladder .abl-note{flex-basis:100%;font-size:11.5px;color:#5d6b7c;order:6}
+#swg-ladder .abl-why{flex-basis:100%;font-size:11.5px;color:#a3530a;font-weight:700;order:7}
+#swg-ladder .abl-pill{margin-left:auto;font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;border-radius:20px;padding:2px 9px;white-space:nowrap;font-style:normal;background:#eef1f4;color:#5d6b7c;order:3}
+#swg-ladder .abl-pill.on{background:#dcf7e6;color:#167a3e}#swg-ladder .abl-pill.run{background:#fff3d6;color:#8a5a00}#swg-ladder .abl-pill.force{background:#ffe2b3;color:#8a4a00}#swg-ladder .abl-pill.na{background:#f3f4f6;color:#8796a5}
+#swg-ladder .abl-s{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 4px 4px}
+#swg-ladder .abl-s svg{display:block;width:100%!important;height:auto!important;max-width:none!important;min-width:0!important}
+@media(max-width:900px){#swg-ladder .abl-s svg{min-width:var(--mw)!important}}
+#swg-ladder .abl-s svg text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+#swg-ladder .abl-cm{padding:0 12px 8px!important;margin:0!important}
+#swg-ladder .abl-rung .ladder-contact{cursor:pointer}
+#swg-ladder .abl-rung .ladder-contact.selected .abl-hit{stroke:#0a6fd6;stroke-width:2;stroke-dasharray:3 2}
+@media(max-width:700px){
+ #swg-ladder .abl-h{cursor:pointer;padding-bottom:8px}
+ #swg-ladder .abl-h::after{content:'▾';order:4;color:#5d6b7c;font-size:13px}
+ #swg-ladder .abl-rung:not(.abl-col) .abl-h::after{content:'▴'}
+ #swg-ladder .abl-col .abl-s,#swg-ladder .abl-col .abl-note,#swg-ladder .abl-cm{display:none!important}
+ #swg-ladder .abl-s::after{content:'← เลื่อนดูทั้ง Rung →';display:block;text-align:center;font-size:11px;color:#8796a5;padding:2px 0 4px;position:sticky;left:0;width:100vw;max-width:calc(100vw - 48px)}
+}
+</style>
 </body></html>
 
 <style id="swg-diag17-wind-ui">
