@@ -734,6 +734,13 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 <div class="cloud-actions"><button type="button" id="read_rf_priority">อ่าน RF Priority จาก ESP32</button><button type="button" id="save_rf_priority" class="primary">บันทึก RF Priority</button></div>
 <p class="mini" id="swgRfPriorityLive">รอค่าจาก ESP32 · Local AP: /rf-priority · Google Sheets อาจจอด MQTT ชั่วคราวหากเริ่ม HTTPS ก่อน RF แล้ว</p>
 </details>
+<details id="swgVirtualBatterySection"><summary>9. Virtual Battery &amp; Software Scaling · NO SENSOR</summary>
+  <p class="help"><strong>SOFTWARE ESTIMATE ONLY</strong> — ไม่ได้อ่านแรงดันจาก ADC และไม่สามารถตรวจจับการชาร์จหรือกระแสจริงได้ ข้อมูลนี้ใช้เพื่อวางแผนเท่านั้น ไม่เกี่ยวกับ Wind Safety, Reed, Interlock หรือคำสั่ง RF</p>
+  <div class="notice info" id="swgVbNote">กรุณากดอ่านค่าจาก ESP32 ก่อนตั้งค่า · ตัวเลข SOC เป็นการประเมิน ไม่ใช่ผลวัดจริง</div>
+  <div id="cfg_virtual_battery" class="cloud-grid"></div>
+  <div class="cloud-actions"><button type="button" id="read_virtual_battery">อ่านค่า Virtual Battery จาก ESP32</button><button type="button" id="save_virtual_battery" class="primary">บันทึก Battery Scaling · รอ ACK</button></div>
+  <p class="mini">ลำดับแนะนำ: ตั้ง Capacity (Wh) → Average Load (W) → Scaling → Starting SOC → Enable. หากไฟฟ้าดับหรือมีการชาร์จโดยไม่มี Sensor ให้ตั้ง SOC เริ่มต้นใหม่เมื่อจำเป็น · <a href="http://192.168.4.1/battery">Local AP /battery</a></p>
+</details>
 <div class="panel"><h2>เครื่องมือสำหรับผู้ดูแล</h2><p class="help">การทดสอบ Sheets และ Reset Fault ไม่เกี่ยวกับการเปลี่ยนโหมด โปรดใช้เมื่อทราบผลกระทบ</p><div class="cloud-actions"><button id="testSheetCloud">ส่งรายการ TEST ไป Sheets</button><button id="resetRetryCloud">รีเซ็ต Auto Retry Lockout</button><button id="rebootCloud" class="danger">Restart ESP32</button></div><p class="mini">การรีสตาร์ตจะตัด Cloud ชั่วคราว และอาจทำให้ Firmware กลับเป็น AUTO ตามการออกแบบ</p></div></section>
 <section data-page="ladder" hidden id="swg-ladder"><p class="notice info"><strong>LOCAL RF IS NETWORK-INDEPENDENT</strong> · Wi-Fi STA, MQTT, Sheets และ Dashboard ไม่ใช่ RF Interlock. Cloud Snapshot ต้องมี MQTT จึงจะแสดงสด; หากออฟไลน์ ให้ใช้ ESP32 Local AP / OLED ตรวจค่าแทน. LOW HEAP, Worker, RTC, Reed, Wind, Schedule ยังคงเป็นเงื่อนไขของ RF; ไม่มี AP ARM Timer.</p>
 <h2 class="page-title">PLC Ladder & Live Diagnostics <span style="font-size:12px;color:#387ea8">v2.9.16 RF08-DIAG18 T009</span></h2>
@@ -1360,6 +1367,13 @@ const CLOUD_FIELDS={
     ['cloud_config_enabled','อนุญาตแก้ Parameters ผ่าน Cloud (Admin Key)','boolean'],
     ['cloud_emergency_enabled','อนุญาต Emergency Bench RFผ่าน Cloud (Admin Key)','boolean'],
   ],
+  virtual_battery:[
+    ['enabled','Enable Virtual Battery · ESTIMATED ONLY','boolean'],
+    ['capacity_wh','Battery usable Capacity (Wh)','number',1,100000,'0.1'],
+    ['load_w','Estimated Average Load (W)','number',0.01,200,'0.01'],
+    ['scaling_factor','Consumption Scaling Factor (×)','number',0.1,5,'0.01'],
+    ['set_soc_pct','Recalibrate Starting SOC (%) · Manual','number',0,100,'0.1'],
+  ],
   control:[
     ['mode','Control mode (AUTO / MANUAL / EMERGENCY)','mode'],
   ],
@@ -1490,6 +1504,13 @@ function cloudApplyState(group,values){
   if(group==='network'){
     el('cfgArmed').textContent=(values.cloud_config_enabled===true?'CLOUD SETTINGS ENABLED':'CLOUD NOT ARMED: ADMIN KEY REQUIRED')+
      ' · '+(values.cloud_emergency_enabled===true?'EMERGENCY BENCH RF PERMISSION ENABLED':'EMERGENCY CLOUD OFF');
+  }
+  if(group==='virtual_battery'){
+    const n=el('swgVbNote');
+    if(n)n.textContent='ESP32: '+(values.enabled?'VIRTUAL ESTIMATION ENABLED':'DISABLED')+
+      ' · SOC: '+(values.estimated_percent==null?'--':Number(values.estimated_percent).toFixed(1)+'%')+
+      ' · Remaining: '+(values.remaining_hours==null?'--':Number(values.remaining_hours).toFixed(1)+' h')+
+      ' · NO SENSOR · NOT RF INTERLOCK';
   }
   if(group==='wifi_manager'){const n=el('swgWifiConnectionText');if(n)n.textContent='Global configuration confirmed by ESP32 · Profile status: read /api/status on Local AP';}
   if(group==='control'){
@@ -5039,7 +5060,13 @@ setInterval(()=>{
   known=packet;lastAt=Date.now();
   $('rh21-open-req').textContent=fmt(metric(packet,'open_requests'));
   $('rh21-close-req').textContent=fmt(metric(packet,'close_requests'));
-  if(packet.battery_monitor_configured===true){
+  if(packet.battery_virtual_enabled===true){
+    const p=Number(packet.battery_virtual_percent),h=Number(packet.battery_virtual_hours);
+    const good=packet.battery_virtual_percent!=null&&Number.isFinite(p)&&p>=0&&p<=100;
+    const goodHours=packet.battery_virtual_hours!=null&&Number.isFinite(h)&&h>=0;
+    $('rh21-batt').textContent=good?p.toFixed(1)+' %':'ESTIMATE N/A';
+    $('rh21-batt-info').textContent='ESTIMATED · NO SENSOR'+(goodHours?' · เหลือ ~'+h.toFixed(1)+' ชั่วโมง':'')+' · ไม่ได้วัดแรงดันจริง';
+  }else if(packet.battery_monitor_configured===true){
    const p=Number(packet.battery_percent),v=Number(packet.battery_voltage_v);
    const validP=packet.battery_percent!=null&&Number.isFinite(p)&&p>=0&&p<=100;
    const validV=packet.battery_voltage_v!=null&&Number.isFinite(v)&&v>=0;
