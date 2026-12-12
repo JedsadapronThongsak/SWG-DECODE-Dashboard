@@ -186,9 +186,53 @@ section[data-page="settings"] .mini{color:#3c6078!important}
  #swg-ladder .ladder-rung{min-width:740px}
 }
 
-</style></head><body>
+</style><style id="swg-rh21-operations-style">
+/* RH21: Scoped styling; do not add .panel class: existing visual-integration scripts move .panel children. */
+#swgRh21Operations{background:linear-gradient(165deg,rgba(24,46,72,.78),rgba(13,28,46,.78));border:1px solid rgba(130,180,220,.16);border-radius:18px;padding:20px;margin:14px 0 18px;box-shadow:0 10px 30px -12px rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.04) inset}
+@media(max-width:770px){#swgRh21Operations{padding:16px}}
+@media(max-width:440px){#swgRh21Operations{border-radius:16px;margin:10px 0 14px}}
+#swgRh21Operations .rh21-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#swgRh21Operations .rh21-heading h2{margin:3px 0 0;font-size:19px;color:#e7f5ff}
+#swgRh21Operations .rh21-eyebrow{font-size:10px;font-weight:800;letter-spacing:.12em;color:#73c7e9}
+#swgRh21Operations .rh21-indicator{font:700 10px ui-monospace,monospace;letter-spacing:.04em;padding:7px 11px;border:1px solid rgba(246,197,111,.35);border-radius:40px;background:rgba(246,197,111,.10);color:#f7cc89}
+#swgRh21Operations .rh21-indicator[data-live="yes"]{color:#50dcad;border-color:rgba(79,224,181,.5);background:rgba(79,224,181,.09)}
+#swgRh21Operations .rh21-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+#swgRh21Operations .rh21-tile{position:relative;min-width:0;display:flex;flex-direction:column;gap:5px;padding:15px;border-radius:15px;border:1px solid rgba(130,180,220,.24);background:linear-gradient(155deg,rgba(18,41,64,.98),rgba(8,21,36,.96))}
+#swgRh21Operations .rh21-tile::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#60c7ec,transparent 80%);opacity:.8}
+#swgRh21Operations .rh21-icon{font-size:24px;color:#5ec8ff;line-height:1.1;min-height:27px}
+#swgRh21Operations .rh21-icon.rh21-battery{color:#f3c777}
+#swgRh21Operations .rh21-tile small{font-size:11px;letter-spacing:.03em;color:#a0c1d7;font-weight:750}
+#swgRh21Operations .rh21-tile strong{font:700 clamp(21px,2.6vw,33px) "IBM Plex Mono",ui-monospace,monospace;color:#f0f9ff;overflow-wrap:anywhere;line-height:1.2;font-variant-numeric:tabular-nums}
+#swgRh21Operations #rh21-batt{font-size:clamp(13px,1.5vw,18px);line-height:1.5;color:#f5c777}
+#swgRh21Operations .rh21-desc{margin-top:auto;color:#9cb9cc;font-size:11px;line-height:1.5}
+#swgRh21Operations .rh21-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;color:#c0dce9;font-size:11px}
+#swgRh21Operations .rh21-muted{color:#8ca9bf}
+#swgRh21Operations .rh21-extra{border-top:1px solid rgba(130,180,220,.14);padding-top:8px;margin-top:10px;font-size:12px}
+#swgRh21Operations .rh21-extra summary{cursor:pointer;color:#a5d7ec;font-weight:700}
+#swgRh21Operations .rh21-extra-values{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;color:#bdd3df}
+#swgRh21Operations .rh21-extra-values b{color:#e8f8ff;font-family:ui-monospace,monospace}
+@media(max-width:790px){#swgRh21Operations .rh21-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){#swgRh21Operations .rh21-grid{gap:7px}#swgRh21Operations .rh21-tile{padding:11px}#swgRh21Operations .rh21-tile strong{font-size:23px}#swgRh21Operations #rh21-batt{font-size:13px}}
+
+/* RH22 calendar history controls — purely presentational; uses existing RH21 cards */
+#swgRh21Operations .rh22-filters{border:1px solid rgba(110,178,219,.22);background:rgba(7,22,36,.36);padding:12px;border-radius:13px;margin-bottom:13px}
+#swgRh21Operations .rh22-pills{display:flex;flex-wrap:wrap;gap:7px}
+#swgRh21Operations .rh22-pill{flex:0 1 auto;min-height:36px;padding:7px 13px;font-size:12px;font-weight:800;border:1px solid #41637a;color:#b5d5e7;background:#143047;border-radius:9px;box-shadow:none}
+#swgRh21Operations .rh22-pill.is-active{background:#176d8f;border-color:#66d1ee;color:white;box-shadow:0 0 0 2px rgba(94,200,255,.15)}
+#swgRh21Operations .rh22-custom{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;padding:12px 0 2px}
+#swgRh21Operations .rh22-custom[hidden],#swgRh21Operations .rh22-custom label[hidden]{display:none!important}
+#swgRh21Operations .rh22-custom label{color:#c2e1ef;font-size:12px;font-weight:750;min-width:145px;flex:1 1 170px}
+#swgRh21Operations .rh22-custom input,#swgRh21Operations .rh22-custom select{margin-top:4px;min-height:40px!important;color:#effaff!important;background:#102c43!important;border:1px solid #4a718b!important;padding:8px!important}
+#swgRh21Operations #rh22-apply-custom{min-height:40px;padding:8px 16px;background:#147a73;color:white;font-size:13px}
+#swgRh21Operations .rh22-period-note{margin-top:9px;line-height:1.5;color:#a8c9db;font-size:11.5px}
+#swgRh21Operations .rh22-period-note[data-state="partial"]{color:#ffcf80}
+#swgRh21Operations .rh22-period-note[data-state="unavailable"]{color:#ff9a9a}
+@media(max-width:600px){#swgRh21Operations .rh22-pill{flex:1 1 calc(50% - 5px);font-size:12px}#swgRh21Operations .rh22-custom label{flex:1 1 100%}#swgRh21Operations #rh22-apply-custom{width:100%}}
+</style>
+</head><body>
 <meta name="theme-color" content="#0b1728"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SWG HMI"><meta name="format-detection" content="telephone=no"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAGC0lEQVR4Xu3dS28cRRDA8RmziEMMIeLgS+LHrglwIsSWkDgQlIs3NhJSQLwjcSAJQoiA+ByWCIE8OSAZCCDeYHt9QeIDwJWLHeJ8A86AhDITrRbvVO/2THdPd8//p5xi7zxqytVdlfUmveeBdgIUmSAskJAcELWSJCU8YFmBnhaFAxKWFbAhhT66FcjLSprSrYBuBZpYVkC3An1UDigqB/tRCBiCQcSyApID+hiCgcoBfew5oGhl6WUhoHJAUTkYgkHAEAx0K9DHngPynoN3goFuBdpYVqBoZellIaByQFE5GIJBwBAMdCvQx54D8p6DIRjoVqCNZQWKVpZeFnIr20TzH28N3/bsI7/lf3nzj4Xhr26/vtS0SKX7Dj4a9z3PXyvIgz36aTGoMEX22D4dc8bEOQSbv9Zzk/GDmbd9uuvmpM6k+w4ecXYy28rlRGHZUKwvI0WTJa2Rt+q/cjlhT/96Qs+SgIdgnaub9h6wEf0s2TlzwsgBHUsnDz3m+JTVGU+L0htSLcGlSGDLivG0cCm/+IBSJJ08dNRlgErrXN0o/doxqeccZu2cWTZ7QBsCSA4HaVEXz1MknZz2t3J0rlivFj7YOetpFUknpwtGxT7oXFn34TLc2Dm74uZEWnxMjkalxSDfUsS7f7JvbGYkiXf3nt47s6hVaqxqX/7Z6vGDcOONpz25Tl+Sg7TYw4cU8WJZITOG+RCTieydYHX+8SEKfsoiU+ejqblytC//5OeD8US98ZmoMTXrvfNQ3I5STeWjtmWlfYmaMa4sVjUkSD3LSvvSj+MGBplaIlZDctRynxFwH7f0vrnHXQZu7uIPLk8Xnz/ffMbZTTmtHGRGdS5j6DQ5EBZ33YrLlI9bFkkXzYujyjF38fu4H5hjbuLpYgjm5k6a5nZULZePOH8dsjHsftqf9WVl7qPvGvOoXLMdW+vJgXCl+ztP2Lv62Q+/tXdw5G6+ddJSKCxWDjLDDXtxtpgcCJ2tIZi9dMawLNrm+1oqB0Qty60yXLEw8rCyrMxe+MZVSHBHFnPDKwvLCkTmk2P2wtfEuxbGIx/wZ4JhmNn/5sB85UA0SA6I0vsffNJgeGY++Ep9tBvvnVJ8Q3t1rfrF2D6F58ffffv56jHMuUgOdTQlWoli+xQBHd9ochw2WjnO/69ylIvpoJEpYvsUwR1/95zBynH4mKkqlCTJzPkv86NVj+nIFLF9ikCPv3vuBVMP1MqG1GxYC1PN9ilCP74RJpMjLxvGwzpcimyfIujj94t3demBh56qfpTc9PtfWAprX3t1zfYpQtdeXbv1zotG7sJk5UBkTFaOf+66O7LoBKr1799GrpzfW4mSmTd3sKxAZPKdYCMHVt765Oj+4Wt77fe/vL1gtVvvvmTkytMDDx83cqCg/fJrwYfwHz/m44fVu8SyAhHJAXnPYfa9QzEhMlQOsKxAH0MwBTOjpHCxrEDekDb+x0PW9MLBssKywoYUJbDnAEMwfQzBqBxgCAZ9DMHoZakc0McQjCGY3K1kHySFQk2PDN0K2HNAH+8EEzEEY1kBywr00a3Qy1I5oI8hmGJHqh/OuLCskB0sK9BHKwsRQzARQzAqB9hzQB/dCt0KlQP6GIIpdqT64YwLywrZwbICfbSyEDEEEzEEo3KAPQf0RdKtbPWuD9/7UnesT3kufG2m6b0sywrkDWnMPx4Vf/Irvjx8E1nxjOBPga3N6yNvLfueAksnXh752ui/IZJlJXuWxpg9WrgiSQ7J1ubnimej/iriH4LlGdBdfmXwYfc2PlM8e8Zfd7q1qYWTijCFRf3Ix7QnjZosqmWl+nOtfoSYpFMLz8Z0P0mS9DY+LXdH3eVXy70wVlFVjly5Z1zuVXFLpxZjqxy53rpG/eiuUDMKpFOLz8Wa/r31tXFurbtyapxva6CYk6OvMEvIiZEakRwoJ/4hGEqLsFuBKSQHRJG8Eww2UDmgqByNf78TJCwrELGsgOSAPoZgoHJAH3sO0K1AH5UDisrBEAwChmCgW4E+9hyQ9xz86h8kVA6QHNBHtwIqB/RF/ZlgqIZlBSwr0EcrC9F/xngest8jdAQAAAAASUVORK5CYII=">
-<title>SWG-DECODE | XPENG G6 · Cloud HMI v2.9.16 RF08-DIAG18 T009</title>
+<title>PREVIEW · SWG-DECODE | XPENG G6 · Cloud HMI v2.9.16 RF08-DIAG18 T009</title>
+<meta name="claude:search" content="Preview of the SWG-DECODE smart rooftop umbrella cloud dashboard with a unified light app theme: status strip, 3D car and umbrella, wind and temperature cards, controls, settings, diagnostics and PLC ladder. Runs on sample ESP32 data; nothing is sent to a device.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* ===== SWG-DECODE HMI · Visual refresh (CSS only — logic/IDs/classes unchanged) ===== */
@@ -579,6 +623,40 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
   <p id="swgG6Note" class="swg-g6-note">ภาพประกอบ 8 มุมของ XPENG G6 พร้อมกันสาดทรงบาง ไม่ใช่โมเดล CAD จริง และการเปลี่ยนมุมภาพไม่ส่งคำสั่งควบคุมไป ESP32</p>
 </section>
 
+<!-- RH21: Display only. Do not change any existing car, control, ladder or telemetry code. -->
+<section class="swg-rh21-panel" id="swgRh21Operations" aria-label="Awning operation counters and battery monitoring">
+ <div class="rh21-heading">
+  <div><span class="rh21-eyebrow">DEVICE OPERATIONS · VERIFIED REED COUNTERS</span><h2><span data-lang="th">แบตเตอรี่และสถิติการเปิด–ปิดหลังคา</span><span data-lang="en">Battery &amp; awning operation counters</span></h2></div>
+  <span class="rh21-indicator" id="rh21-state">WAITING FOR ESP32</span>
+ </div>
+ <div class="rh22-filters" role="group" aria-label="Operation counter date filters">
+  <div class="rh22-pills" id="rh22-pills">
+   <button type="button" class="rh22-pill is-active" data-op-period="all" aria-pressed="true"><span data-lang="th">สะสมทั้งหมด</span><span data-lang="en">All time</span></button>
+   <button type="button" class="rh22-pill" data-op-period="one" aria-pressed="false">1 Day</button>
+   <button type="button" class="rh22-pill" data-op-period="two" aria-pressed="false">2 Days</button>
+   <button type="button" class="rh22-pill" data-op-period="custom" aria-pressed="false"><span data-lang="th">กำหนดเอง</span><span data-lang="en">Custom</span></button>
+  </div>
+  <div class="rh22-custom" id="rh22-custom" hidden>
+   <label><span data-lang="th">รูปแบบช่วงเวลา</span><span data-lang="en">Custom range mode</span>
+    <select id="rh22-custom-mode"><option value="days">ย้อนหลังตามจำนวนวัน</option><option value="dates">เลือกวันที่เริ่ม–สิ้นสุด</option></select>
+   </label>
+   <label id="rh22-days-field"><span data-lang="th">จำนวนวัน (1–32 วัน)</span><span data-lang="en">Calendar days (1–32)</span><input type="number" id="rh22-custom-days" min="1" max="32" step="1" value="7"></label>
+   <label id="rh22-start-field" hidden><span data-lang="th">วันที่เริ่ม</span><span data-lang="en">Start</span><input type="date" id="rh22-date-start"></label>
+   <label id="rh22-end-field" hidden><span data-lang="th">วันที่สิ้นสุด</span><span data-lang="en">End</span><input type="date" id="rh22-date-end"></label>
+   <button type="button" id="rh22-apply-custom">แสดงผล</button>
+  </div>
+  <div class="rh22-period-note" id="rh22-period-note" role="status" aria-live="polite">ยอดสะสมทั้งหมด · ข้อมูลช่วงเวลาต้องใช้ Firmware RH22</div>
+ </div>
+ <div class="rh21-grid">
+  <article class="rh21-tile"><div class="rh21-icon rh21-battery" aria-hidden="true">▰</div><small>BATTERY · <span data-lang="th">แบตเตอรี่</span><span data-lang="en">Battery</span></small><strong id="rh21-batt">NOT CONFIGURED</strong><span class="rh21-desc" id="rh21-batt-info">ยังไม่มีวงจรวัดแรงดันแบตเตอรี่ · ไม่แสดงค่าประมาณ</span></article>
+  <article class="rh21-tile"><div class="rh21-icon" aria-hidden="true">↗</div><small>OPEN CONFIRMED</small><strong id="rh21-open">--</strong><span class="rh21-desc"><span data-lang="th">ครั้ง · Reed ยืนยัน OPEN</span><span data-lang="en">times · OPEN Reed confirmed</span></span></article>
+  <article class="rh21-tile"><div class="rh21-icon" aria-hidden="true">↙</div><small>CLOSE CONFIRMED</small><strong id="rh21-close">--</strong><span class="rh21-desc"><span data-lang="th">ครั้ง · Reed ยืนยัน CLOSED</span><span data-lang="en">times · CLOSED Reed confirmed</span></span></article>
+  <article class="rh21-tile"><div class="rh21-icon" aria-hidden="true">⟳</div><small>COMPLETE CYCLES</small><strong id="rh21-cycle">--</strong><span class="rh21-desc"><span data-lang="th">รอบ · OPEN แล้ว CLOSED</span><span data-lang="en">cycles · OPEN then CLOSED</span></span></article>
+ </div>
+ <div class="rh21-foot"><span id="rh21-details" role="status" aria-live="polite">รอ ESP32 /health และ /operations/daily สำหรับสถิติรายวัน</span><span class="rh21-muted">READ ONLY · <span data-lang="th">ไม่เกี่ยวกับ RF Interlock / Safety</span><span data-lang="en">Does not affect RF interlocks or safety</span></span></div>
+ <details class="rh21-extra"><summary><span data-lang="th">จำนวนคำขอสั่งงาน (ไม่ใช่จำนวนครั้งสำเร็จ)</span><span data-lang="en">Command requests (not confirmed operations)</span></summary><div class="rh21-extra-values"><span>OPEN requests: <b id="rh21-open-req">--</b></span><span>CLOSE requests: <b id="rh21-close-req">--</b></span></div></details>
+</section>
+
 <div class="panel swg-overview-wind"><h2><span class="swg-wind-head-icon" aria-hidden="true">≋</span> Wind Statistics · รายงานช่วงเวลา <span class="swg-wind-head-chart" aria-hidden="true">▥</span></h2><div class="grid" id="swgWindSummary"><div class="card compact"><small>RPM · Live</small><strong>--</strong></div><div class="card compact"><small>MAX · current window</small><strong>--</strong></div><div class="card compact"><small>AVG · current window</small><strong>--</strong></div><div class="card compact"><small>GUST MAX</small><strong>--</strong></div></div><div class="swg-temperature-quick" role="group" aria-label="Live temperature from ESP32"><span aria-hidden="true" class="swg-temp-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V5a3 3 0 0 0-6 0v9.76a5 5 0 1 0 6 0Z"/><path d="M11 11v6"/></svg></span><div class="swg-temperature-name"><span data-lang="th">อุณหภูมิภายนอก</span><span data-lang="en">Ambient temperature</span></div><strong><span id="swgLiveTemperature">--</span> <small>°C</small></strong><span class="swg-temp-source">ESP32</span></div><p class="mini" id="swgWindInfo">MAX / AVG มาจาก ESP32 เท่านั้น ไม่ใช่ค่าจำลอง</p></div>
 <div class="panel"><div class="grid"><div class="card"><small>ความเร็วลม</small><strong><span id="rpm">--</span> <small>RPM</small></strong></div><div class="card"><small>ลมกระโชก</small><strong><span id="gust">--</span> <small>RPM</small></strong></div><div class="card"><small>อุณหภูมิภายนอก</small><strong><span id="temp">--</span> <small>°C</small></strong></div><div class="card"><small>ตำแหน่งร่ม</small><strong id="roof">--</strong></div></div></div>
 <div class="notice" id="preRfBanner" role="status">PRE-RF DIAGNOSTICS: รอค่าจริงจาก ESP32</div><div class="graph-info"><strong>กราฟวิเคราะห์จาก ESP32</strong> — ทุกเส้น Limit อ่านค่าจริงจาก Firmware เท่านั้น; หากยังไม่ตั้งค่า จะแสดง NOT CONFIGURED ไม่วาดค่าจำลอง</div>
@@ -699,6 +777,53 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 <p class="mini">หาก MQTT RX เฉพาะ /status แต่ไม่มี /telemetry ให้ตรวจที่ ESP32: <code>mqtt_tx_last_error</code>, <code>mqtt_tx_payload_bytes</code>, <code>mqtt_tx_buffer_bytes</code>, <code>mqtt_tx_fail_count</code> และ Device ID</p></div>
 <div class="panel"><h2>MQTT Diagnostics</h2><div class="grid"><div class="card compact"><small>การ Subscribe</small><strong id="subState">รอเชื่อมต่อ</strong></div><div class="card compact"><small>ESP32 Status</small><strong id="espState">รอข้อมูล</strong></div><div class="card compact"><small>ข้อความที่ได้รับ</small><strong id="rxCount">0</strong></div><div class="card compact"><small>Topic ล่าสุด</small><strong id="lastRxTopic">--</strong></div></div><p class="mini">ควรได้รับ <code id="expectedTopic">umbrella/umbrella-001/telemetry</code></p><p id="diagMessage" class="mini">กรุณาเชื่อมต่อ</p></div>
 <div class="panel" id="preRfDiagnostics"><h2>Pre-CC1101 Commissioning / ESP32 Diagnostics</h2><p class="mini">ค่าจาก Firmware จริงเท่านั้น; PASS = Monitoring check ผ่าน ไม่ใช่ RF readiness; RF สถานะจริงอ่านจาก ESP32 และอาจส่งได้เมื่อผ่าน Local Safety Gate</p><div id="swgDiagOverall" role="status" class="notice">WAITING FOR LIVE ESP32</div><div id="swgDiagRows" style="display:grid;gap:6px"></div><p class="mini">สถานะ PASS จาก Telemetry ไม่ใช่การทดสอบ Safety Hardware; Reed limit-switch, CC1101 output, motion timeout, emergency fail-safe ต้องทดสอบแยกจริงก่อนเปิดใช้ RF</p></div><div class="panel"><h2>Activity Log</h2><pre id="log">ยังไม่เชื่อมต่อ Cloud</pre></div>
+<div class="panel" id="swgRh20Panel" aria-label="Resource Health diagnostics">
+  <h2>ESP32-S3 · Resource Health <span class="rh20-tag">RH20 · READ ONLY</span></h2>
+  <p class="help">ตรวจ RAM, Task Stack, RF Queue และ Loop Latency จาก Firmware จริง ผ่าน MQTT <code>/health</code> ทุกประมาณ 30 วินาที · ไม่มีผลต่อ Safety Gate หรือ RF. เครื่องที่ยังใช้ DIAG18/DIAG19 เดิมจะยังไม่มี Health Feed จนกว่าจะติดตั้ง Firmware RH20</p>
+  <div id="rh20-live-state" class="notice info" role="status">WAITING FOR ESP32 RESOURCE TELEMETRY · หากยังไม่ได้ Flash RH20 สามารถนำเข้า Baseline JSON เก่าได้</div>
+  <div class="rh20-cards">
+    <div class="rh20-card"><small>Internal RAM Free</small><strong id="rh20-intfree">--</strong><span>Memory สำหรับงานระบบ</span></div>
+    <div class="rh20-card"><small>Internal Largest Block</small><strong id="rh20-intlarge">--</strong><span>ติดตาม Fragmentation</span></div>
+    <div class="rh20-card"><small>PSRAM Free</small><strong id="rh20-psram">--</strong><span>External memory</span></div>
+    <div class="rh20-card"><small>Loop Max Gap</small><strong id="rh20-loop">--</strong><span>Peak since boot</span></div>
+    <div class="rh20-card"><small>RF Queue Max Wait</small><strong id="rh20-rfwait">--</strong><span>Peak since boot</span></div>
+    <div class="rh20-card"><small>RF Low-Memory Rejects</small><strong id="rh20-rfreject">--</strong><span>สะสมตั้งแต่ Boot</span></div>
+  </div>
+  <div class="rh20-split">
+    <div class="rh20-sub">
+      <h3>Task Stack · Minimum Free Bytes</h3>
+      <table class="rh20-table"><thead><tr><th>Task</th><th>เหลือต่ำสุด</th><th>ข้อสังเกต</th></tr></thead><tbody id="rh20-stacks"><tr><td colspan="3">Waiting for live data</td></tr></tbody></table>
+      <p class="mini">Stack ที่เหลือคือ High-Water Mark ต่ำสุดนับตั้งแต่ Task เริ่มทำงาน; ไม่ใช่ CPU Usage. เกณฑ์แสดงเตือนเป็นคำแนะนำเท่านั้น ไม่ได้ใช้บล็อก RF</p>
+    </div>
+    <div class="rh20-sub">
+      <h3>Connectivity / Logging</h3>
+      <div class="rh20-details" id="rh20-details">Wi-Fi / SD / MQTT · รอข้อมูลจริง</div>
+      <p class="mini">Cloud Offline ไม่ได้แปลว่า Local AUTO หยุดทำงาน · Resource Feed ส่งเฉพาะเมื่อ MQTT พร้อมและไม่ได้อยู่ในช่วง RF Priority</p>
+      <h3>แนวโน้ม RAM / Loop (ข้อมูลที่ Browser รับจริง)</h3>
+      <canvas id="rh20-trend" height="160" aria-label="Resource trend from measured MQTT health samples"></canvas>
+      <p class="mini">ช่องว่างข้อมูลไม่ถูกสร้างตัวเลขเติมเอง · Refresh/ปิดเบราว์เซอร์อาจเกิดช่วง NO DATA</p>
+    </div>
+  </div>
+  <div class="rh20-sub">
+    <h3>Old vs New · Baseline Comparison</h3>
+    <p class="mini">เก็บ Baseline จาก Firmware เก่าผ่าน <code>/api/status</code> หรือ <code>/api/s3health</code> (คัดลอก JSON มาใส่ด้านล่าง) แล้วใช้เปรียบเทียบกับ Health Feed RH20 · ตัวเลขต่างเวอร์ชันจะไม่ถูกเดาหรือเติมเอง</p>
+    <div class="rh20-toolbar">
+      <button id="rh20-savebase" type="button">บันทึกค่าล่าสุดเป็น Baseline</button>
+      <button id="rh20-snapshot" type="button">บันทึก Snapshot</button>
+      <button id="rh20-export" type="button">Export CSV</button>
+      <button id="rh20-clearbase" class="ghost" type="button">ล้าง Baseline</button>
+    </div>
+    <details class="rh20-import"><summary>นำเข้า Baseline จาก ESP32 Firmware รุ่นเก่า (JSON)</summary>
+      <label for="rh20-basetext" class="mini">วางข้อความ JSON ที่ได้จาก Local AP; รับเฉพาะค่าตรวจทรัพยากร ไม่ใช้ Credentials</label>
+      <textarea id="rh20-basetext" rows="4" spellcheck="false" placeholder='{"free_heap_bytes":128960,"loop_max_gap_ms":...}'></textarea>
+      <div class="rh20-toolbar"><button id="rh20-import" type="button">นำเข้า Baseline JSON</button></div>
+    </details>
+    <p id="rh20-base-info" class="mini">Baseline: ยังไม่มี</p>
+    <div class="rh20-table-scroll"><table class="rh20-table"><thead><tr><th>Metric</th><th>Baseline เก่า</th><th>RH20 ล่าสุด</th><th>ความต่าง (ใหม่−เก่า)</th></tr></thead><tbody id="rh20-compare"><tr><td colspan="4">Waiting for resource data</td></tr></tbody></table></div>
+    <div class="rh20-toolbar"><label class="mini">Tag การทดสอบ <select id="rh20-scenario"><option value="NORMAL">NORMAL · Wi-Fi/SD ปกติ</option><option value="WIFI_RECONNECT">Wi-Fi Reconnect/Scan</option><option value="WIFI_OFFLINE">Wi-Fi/Internet Offline</option><option value="SD_FAULT">SD unavailable / logging fault</option><option value="RF_BENCH">RF isolated bench test</option></select></label></div>
+    <p id="rh20-action" class="mini" role="status">ข้อมูลและ Baseline เก็บใน Browser นี้เท่านั้น · ปุ่มทดสอบไม่ได้สั่งให้ ESP32 ตัด Wi-Fi/SD หรือส่ง RF</p>
+  </div>
+</div>
 </section>
 
 <section data-page="help" hidden id="swg-help-page" aria-label="Help and user guide">
@@ -739,7 +864,7 @@ function connected(v){el('brokerStatus').textContent=v?'BROKER CONNECTED':'BROKE
 function draw(id,data){const canvas=el(id);const r=canvas.getBoundingClientRect(),w=Math.max(10,r.width),h=Math.max(10,r.height),dpr=Math.min(devicePixelRatio||1,3);canvas.width=w*dpr;canvas.height=h*dpr;const c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.strokeStyle='#36536b';c.lineWidth=1;for(let i=1;i<4;i++){c.beginPath();c.moveTo(0,i*h/4);c.lineTo(w,i*h/4);c.stroke()}if(data.length<2){c.font='12px system-ui';c.fillStyle='#a0bfd4';c.fillText('Waiting for live telemetry...',12,h/2);return;}const a=Math.min(...data),b=Math.max(...data),spread=Math.max(1,b-a);c.strokeStyle='#67d5d7';c.lineWidth=2;c.beginPath();data.forEach((v,i)=>{const x=5+i*(w-10)/89,y=h-8-(v-a)/spread*(h-16);i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();c.font='11px monospace';c.fillStyle='#c3e3f5';c.fillText('max '+b.toFixed(1),8,15)}
 function ingest(t){telemetry=t;lastRx=Date.now();el('rxCount').textContent=String(rxMessages);el('rpm').textContent=fmt(t.rpm);el('gust').textContent=fmt(t.wind_gust_rpm);el('temp').textContent=fmt(t.temperature_corrected_c??t.temperature_c);el('roof').textContent=t.position||'--';el('mode').textContent=t.control_mode||'--';el('safety').textContent=t.safety_reason||'--';el('schedule').textContent=t.schedule_active?'ACTIVE':'INACTIVE';el('lastData').textContent=new Date().toLocaleTimeString('th-TH');const rpm=t.rpm==null?NaN:Number(t.rpm),temp=(t.temperature_corrected_c??t.temperature_c)==null?NaN:Number(t.temperature_corrected_c??t.temperature_c);if(Number.isFinite(rpm)){historyWind.push(rpm);if(historyWind.length>90)historyWind.shift();draw('windGraph',historyWind)}if(Number.isFinite(temp)){historyTemp.push(temp);if(historyTemp.length>90)historyTemp.shift();draw('tempGraph',historyTemp)}updateButtons()}
 function normalizeHost(x){return x.trim().replace(/^wss?:\/\//i,'').replace(/:8884.*$/,'').replace(/\/$/,'')}
-el('connect').onclick=()=>{const host=normalizeHost(el('host').value),dev=el('device').value.trim(),user=el('user').value.trim(),pass=el('pass').value;el('connectError').textContent='';if(!host||!dev||!user||!pass){el('connectError').textContent='กรอก Host / Device ID / Username / Password ให้ครบ';return}if(!window.mqtt){el('connectError').textContent='ไม่สามารถโหลด MQTT.js ได้ เปิด HTML ผ่าน HTTPS ใน Safari/Chrome';return}base='umbrella/'+dev;el('topic').textContent=base;el('expectedTopic').textContent=base+'/telemetry';rxMessages=0;subscriptionOK=false;telemetry=null;status=null;lastRx=0;el('rxCount').textContent='0';el('subState').textContent='SUBSCRIBING';el('espState').textContent='WAITING STATUS';el('diagMessage').textContent='Connecting and subscribing to '+base+'/# ...';try{localStorage.setItem('swg-hivemq-v710',JSON.stringify({host,device:dev,user}))}catch(_){};client?.end(true);client=mqtt.connect('wss://'+host+':8884/mqtt',{username:user,password:pass,clientId:'swg-v710-mobile-'+Math.random().toString(16).slice(2,10),clean:true,connectTimeout:20000,reconnectPeriod:5000,keepalive:30});swgCloudAttach(client);client.on('connect',()=>{connected(true);modal(false);client.subscribe(base+'/#',{qos:0},(err,granted)=>{const denied=Array.isArray(granted)&&granted.some(g=>g.qos===128);subscriptionOK=!err&&!denied;el('subState').textContent=subscriptionOK?'SUBSCRIBED':'SUBSCRIBE FAILED';if(!subscriptionOK){el('diagMessage').textContent='Access denied or SUBSCRIBE failed. Check HiveMQ credentials and topic ACL.';log('SUBSCRIBE FAIL '+(err?.message||'ACL denied'));}else{el('diagMessage').textContent='Subscribed. Waiting for ESP32 to publish '+base+'/telemetry';log('SUB OK '+base+'/#');if(typeof window.__swgLadderOnBrokerSubscribe==='function')window.__swgLadderOnBrokerSubscribe();}});log('MQTT WSS connected')});client.on('message',(topic,payload)=>{rxMessages++;el('rxCount').textContent=String(rxMessages);el('lastRxTopic').textContent=topic;let obj;try{obj=JSON.parse(payload.toString())}catch(_){log('Invalid JSON on '+topic+' bytes='+payload.length);return}if(topic===base+'/telemetry'){ingest(obj);el('diagMessage').textContent='Live telemetry received ('+payload.length+' bytes)';if(Date.now()-lastTelemetryLog>30000){lastTelemetryLog=Date.now();log('TELEMETRY RX '+payload.length+' B '+topic);}}else if(topic===base+'/status'){status=obj;el('espState').textContent=obj.online===true?'ONLINE':'OFFLINE';el('deviceState').textContent=obj.online===true?'ONLINE':'OFFLINE';updateButtons();log('ESP32 STATUS: '+(obj.online?'ONLINE':'OFFLINE'));}else if(topic===base+'/ack'){el('ack').textContent=(obj.action||'')+' '+(obj.result||'');el('notice').textContent='ESP32 ACK: '+(obj.result||'');log('ACK '+obj.id+': '+obj.action+' '+obj.result)}else if(topic===base+'/diag/response'){/* handled by PLC Ladder monitor */}else log('RX '+topic)});client.on('error',e=>{el('connectError').textContent=e.message;log('ERROR '+e.message)});client.on('offline',()=>{connected(false);el('subState').textContent='OFFLINE';log('MQTT offline')});client.on('close',()=>{connected(false);el('subState').textContent='DISCONNECTED'})};
+el('connect').onclick=()=>{const host=normalizeHost(el('host').value),dev=el('device').value.trim(),user=el('user').value.trim(),pass=el('pass').value;el('connectError').textContent='';if(!host||!dev||!user||!pass){el('connectError').textContent='กรอก Host / Device ID / Username / Password ให้ครบ';return}if(!window.mqtt){el('connectError').textContent='ไม่สามารถโหลด MQTT.js ได้ เปิด HTML ผ่าน HTTPS ใน Safari/Chrome';return}base='umbrella/'+dev;el('topic').textContent=base;el('expectedTopic').textContent=base+'/telemetry';rxMessages=0;subscriptionOK=false;telemetry=null;status=null;lastRx=0;el('rxCount').textContent='0';el('subState').textContent='SUBSCRIBING';el('espState').textContent='WAITING STATUS';el('diagMessage').textContent='Connecting and subscribing to '+base+'/# ...';try{localStorage.setItem('swg-hivemq-v710',JSON.stringify({host,device:dev,user}))}catch(_){};client?.end(true);client=mqtt.connect('wss://'+host+':8884/mqtt',{username:user,password:pass,clientId:'swg-v710-mobile-'+Math.random().toString(16).slice(2,10),clean:true,connectTimeout:20000,reconnectPeriod:5000,keepalive:30});swgCloudAttach(client);client.on('connect',()=>{connected(true);modal(false);client.subscribe(base+'/#',{qos:0},(err,granted)=>{const denied=Array.isArray(granted)&&granted.some(g=>g.qos===128);subscriptionOK=!err&&!denied;el('subState').textContent=subscriptionOK?'SUBSCRIBED':'SUBSCRIBE FAILED';if(!subscriptionOK){el('diagMessage').textContent='Access denied or SUBSCRIBE failed. Check HiveMQ credentials and topic ACL.';log('SUBSCRIBE FAIL '+(err?.message||'ACL denied'));}else{el('diagMessage').textContent='Subscribed. Waiting for ESP32 to publish '+base+'/telemetry';log('SUB OK '+base+'/#');if(typeof window.__swgLadderOnBrokerSubscribe==='function')window.__swgLadderOnBrokerSubscribe();}});log('MQTT WSS connected')});client.on('message',(topic,payload)=>{rxMessages++;el('rxCount').textContent=String(rxMessages);el('lastRxTopic').textContent=topic;let obj;try{obj=JSON.parse(payload.toString())}catch(_){log('Invalid JSON on '+topic+' bytes='+payload.length);return}if(topic===base+'/telemetry'){ingest(obj);el('diagMessage').textContent='Live telemetry received ('+payload.length+' bytes)';if(Date.now()-lastTelemetryLog>30000){lastTelemetryLog=Date.now();log('TELEMETRY RX '+payload.length+' B '+topic);}}else if(topic===base+'/status'){status=obj;el('espState').textContent=obj.online===true?'ONLINE':'OFFLINE';el('deviceState').textContent=obj.online===true?'ONLINE':'OFFLINE';updateButtons();log('ESP32 STATUS: '+(obj.online?'ONLINE':'OFFLINE'));}else if(topic===base+'/ack'){el('ack').textContent=(obj.action||'')+' '+(obj.result||'');el('notice').textContent='ESP32 ACK: '+(obj.result||'');log('ACK '+obj.id+': '+obj.action+' '+obj.result)}else if(topic===base+'/diag/response'){/* handled by PLC Ladder monitor */}else if(topic===base+'/health'){/* handled by RH20 Resource Health panel */}else log('RX '+topic)});client.on('error',e=>{el('connectError').textContent=e.message;log('ERROR '+e.message)});client.on('offline',()=>{connected(false);el('subState').textContent='OFFLINE';log('MQTT offline')});client.on('close',()=>{connected(false);el('subState').textContent='DISCONNECTED'})};
 el('disconnect').onclick=()=>{client?.end(true);client=null;connected(false);log('Disconnected')};
 function command(action){if(!client?.connected)return;if(action==='OPEN' && (!status?.openAllowed || !confirm('OPEN จะผ่าน Safety และยังไม่สั่ง RF จริง ยืนยันหรือไม่?')))return;if(action==='CLOSE'&&!confirm('ส่งคำสั่ง CLOSE แบบจำลอง?'))return;const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const cmd={device:el('device').value.trim(),id,action,ts:Math.floor(Date.now()/1000)};client.publish(base+'/cmd',JSON.stringify(cmd),{qos:1,retain:false},err=>{if(err)log('SEND ERROR '+err.message);else log('TX '+action+' id='+id)});el('notice').textContent='รอ ACK จาก ESP32: '+action}
 for(let a of ['OPEN','CLOSE','STOP'])el(a.toLowerCase()+'Btn').onclick=()=>command(a);
@@ -3302,6 +3427,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
    emergency:'Emergency Bypass / current operating mode',rf:'CC1101 / actual TX burst flag',
    retry:'AutoRetry / target verification',settled:'Reed target stable for configured time'};
  let enabled=false,diag=null,received=0,lastSnap=0,lastRequest=0,pending=null,sequence=0,attached=null,monitorTick=null,fail='WAITING FOR SNAPSHOT';
+ window.__swgLadderInject=(d)=>{diag=d;received=Date.now();receivedPerf=performance.now();lastSnap=received;fail='PREVIEW SAMPLE';draw()};
  const invalidate=(s)=>{diag=null;received=0;fail=s;draw();};
 
 
@@ -4585,6 +4711,455 @@ if(ov&&!q('swgxStrip')){
 #swg-ladder .abl-jump button.blk{background:#fdebd3!important;color:#a3530a!important}
 @media(max-width:700px){#swg-ladder .abl-jump button{font-size:11px!important;padding:3px 8px!important}}
 </style>
+
+<style id="rh20-userbase-style">
+/* RH20: strictly scoped to the user's existing Cloud HMI; visual only. */
+#swgRh20Panel .rh20-tag{font:700 10px ui-monospace,monospace;color:#8ce9d8;background:rgba(79,224,181,.10);border:1px solid rgba(79,224,181,.32);border-radius:20px;padding:5px 9px}
+#swgRh20Panel .rh20-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+#swgRh20Panel .rh20-card{min-width:0;padding:12px;border:1px solid rgba(130,190,235,.26);border-radius:12px;background:rgba(8,23,40,.68)}
+#swgRh20Panel .rh20-card small{display:block;color:#abcbe1;font-size:12px}
+#swgRh20Panel .rh20-card strong{display:block;font:750 clamp(20px,2.3vw,29px) ui-monospace,monospace;color:#8ddbf4;word-break:break-word;margin:7px 0}
+#swgRh20Panel .rh20-card span{font-size:11px;color:#88a8bf}
+#swgRh20Panel .rh20-split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#swgRh20Panel .rh20-sub{background:rgba(5,17,31,.42);border:1px solid rgba(130,180,220,.2);border-radius:13px;padding:14px;min-width:0;margin:10px 0}
+#swgRh20Panel .rh20-sub h3{margin:3px 0 10px;color:#cbeaff}
+#swgRh20Panel .rh20-table{width:100%;border-collapse:collapse;font-size:12px;color:#cfe5f1}
+#swgRh20Panel .rh20-table th{text-align:left;font-size:11px;color:#8fb7ce;border-bottom:1px solid rgba(140,180,215,.30);padding:8px 6px;white-space:nowrap}
+#swgRh20Panel .rh20-table td{padding:9px 6px;border-bottom:1px solid rgba(140,180,215,.12);font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+#swgRh20Panel .rh20-table td:first-child{font-family:inherit}
+#swgRh20Panel .rh20-table-scroll{overflow-x:auto}
+#swgRh20Panel .rh20-table-scroll .rh20-table{min-width:570px}
+#swgRh20Panel .rh20-details{display:grid;gap:7px;font-size:12px}
+#swgRh20Panel .rh20-details>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(130,180,220,.2);padding:4px 0}
+#swgRh20Panel .rh20-details span{overflow-wrap:anywhere;text-align:right}
+#swgRh20Panel .rh20-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#swgRh20Panel .rh20-toolbar button{min-height:40px;font-size:12px;padding:8px 12px}
+#swgRh20Panel #rh20-scenario{width:auto;min-width:190px;margin-left:6px;padding:7px}
+#swgRh20Panel #rh20-trend{display:block;width:100%;height:160px;background:rgba(4,14,26,.85);border:1px solid rgba(130,180,220,.2);border-radius:11px}
+#swgRh20Panel .rh20-import{margin:12px 0;border:1px solid rgba(130,180,220,.2);border-radius:10px;padding:10px}
+#swgRh20Panel .rh20-import summary{cursor:pointer;font-size:13px;font-weight:700;color:#aee4ff}
+#swgRh20Panel #rh20-basetext{display:block;width:100%;margin-top:8px;background:#081826;border:1px solid #54718d;color:#e4f5ff;border-radius:9px;padding:10px;font:12px ui-monospace,monospace;resize:vertical}
+#swgRh20Panel .rh20-healthy{color:#5de0b2!important}#swgRh20Panel .rh20-watch{color:#ffcb7c!important}#swgRh20Panel .rh20-low{color:#ff8991!important}
+#swgRh20Panel .rh20-not-live{opacity:.85}
+@media(max-width:800px){#swgRh20Panel .rh20-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#swgRh20Panel .rh20-split{grid-template-columns:1fr}}
+@media(max-width:420px){#swgRh20Panel .rh20-card{padding:10px}#swgRh20Panel .rh20-card strong{font-size:20px}#swgRh20Panel .rh20-toolbar button{flex:1 1 130px}}
+</style>
+
+<script id="rh20-userbase-script">
+/* SWG Resource Health RH20. Read-only, no GPIO, MQTT commands or permissions.
+   The original page owns the MQTT connection and subscriptions. */
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), prefix='swg-rh20:', limit=350;
+const keys=['internal_free','internal_largest','heap_free','heap_largest','psram_free',
+  'stack_net','stack_sheets','stack_rf','stack_sd','stack_web','stack_loop',
+  'loop_max_gap_ms','rf_queue_max_wait_ms','rf_low_mem_rejects','sd_async_dropped'];
+let current=null,latestAt=0,baseline=null,history=[],snapshots=[],boundClient=null,deviceKey='';
+const n=x=>x===null||x===undefined||x===''?null:Number.isFinite(Number(x))?Number(x):null;
+const v=(o,...names)=>{for(const k of names){if(o&&Object.prototype.hasOwnProperty.call(o,k)&&o[k]!==null&&o[k]!=='')return o[k]}return null};
+const gb=x=>x===null?'--':(x>=1048576?(x/1048576).toFixed(2)+' MB':(x/1024).toFixed(1)+' KB');
+const fm=(x,unit='')=>x===null?'--':Number(x).toLocaleString('en-US',{maximumFractionDigits:1})+unit;
+const text=(id,s)=>{const a=$(id);if(a)a.textContent=s};
+const show=status=>{const a=$('rh20-live-state');if(!a)return;a.textContent=status;a.className='notice '+(latestAt&&Date.now()-latestAt<=90000?'safe':'info')};
+const device=()=>{try{return (document.getElementById('device')?.value||'umbrella-001').trim()||'umbrella-001'}catch(_){return'umbrella-001'}};
+const storage=(suffix)=>prefix+device()+':'+suffix;
+function persist(){try{localStorage.setItem(storage('data'),JSON.stringify({baseline,history,snapshots}))}catch(_){}}
+function reload(){
+ deviceKey=device();current=null;latestAt=0;baseline=null;history=[];snapshots=[];
+ try{const x=JSON.parse(localStorage.getItem(storage('data'))||'null');if(x&&typeof x==='object'){
+ baseline=x.baseline||null;history=Array.isArray(x.history)?x.history.slice(-limit):[];
+ snapshots=Array.isArray(x.snapshots)?x.snapshots.slice(-100):[];
+ }}catch(_){}
+ draw();show('WAITING FOR LIVE /health · ไม่แสดงค่าแทน ESP32');
+}
+function normalize(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('JSON ต้องเป็น Object');
+ const out={
+  firmware:String(v(raw,'firmware','firmware_version','fw')||'UNKNOWN'),
+  uptime_seconds:n(v(raw,'uptime_seconds','uptime_s')),
+  internal_free:n(v(raw,'internal_free')),
+  internal_largest:n(v(raw,'internal_largest')),
+  heap_free:n(v(raw,'heap_free','free_heap_bytes','heap8_free','free_heap')),
+  heap_largest:n(v(raw,'heap_largest','largest_free_block_bytes','heap8_largest','largest_8bit_block')),
+  heap_min:n(v(raw,'heap_min','esp_min_free_heap_bytes','min_free_heap_bytes')),
+  psram_free:n(v(raw,'psram_free')),
+  stack_net:n(v(raw,'stack_net','stack_free_net')),
+  stack_sheets:n(v(raw,'stack_sheets','stack_free_sheets')),
+  stack_rf:n(v(raw,'stack_rf','stack_free_worker','stack_worker')),
+  stack_sd:n(v(raw,'stack_sd')),
+  stack_web:n(v(raw,'stack_web','stack_free_web')),
+  stack_loop:n(v(raw,'stack_loop','stack_free_loop')),
+  loop_last_gap_ms:n(v(raw,'loop_last_gap_ms')),
+  loop_max_gap_ms:n(v(raw,'loop_max_gap_ms')),
+  loop_long_gap_count:n(v(raw,'loop_long_gap_count')),
+  rf_queue_last_wait_ms:n(v(raw,'rf_queue_last_wait_ms')),
+  rf_queue_max_wait_ms:n(v(raw,'rf_queue_max_wait_ms')),
+  rf_low_mem_rejects:n(v(raw,'rf_low_mem_rejects')),
+  sd_async_pending:n(v(raw,'sd_async_pending','sd_async_queue')),
+  sd_async_dropped:n(v(raw,'sd_async_dropped')),
+  sd_async_write_errors:n(v(raw,'sd_async_write_errors')),
+  wifi_profile:n(v(raw,'wifi_profile','wifi_profile_active')),
+  wifi_scan_running:v(raw,'wifi_scan_running'),
+  wifi_scan_errors:n(v(raw,'wifi_scan_errors')),
+  wifi_rssi:n(v(raw,'wifi_rssi')),
+  wifi_connected:v(raw,'wifi_connected','wifi_sta_connected'),
+  sd_ready:v(raw,'sd_ready','sd_logging','sd'),
+  net_dropped_telemetry:n(v(raw,'net_dropped_telemetry')),
+  measured_at:Date.now()
+ };
+ if(!keys.some(k=>out[k]!==null))throw Error('JSON ไม่มีข้อมูล Resource ที่รองรับ');
+ return out;
+}
+function rows(){
+ const fields=[['internal_free','Internal Free RAM','bytes'],['internal_largest','Largest Internal Block','bytes'],
+ ['heap_free','8-bit Heap Free','bytes'],['heap_largest','8-bit Heap Largest','bytes'],
+ ['psram_free','PSRAM Free','bytes'],['stack_rf','RF Worker Free Stack','bytes'],
+ ['stack_sd','SD Worker Free Stack','bytes'],['stack_loop','Main Loop Free Stack','bytes'],
+ ['loop_max_gap_ms','Max Loop Gap','ms'],['rf_queue_max_wait_ms','Max RF Queue Wait','ms'],
+ ['rf_low_mem_rejects','RF Low-Memory Rejects','count'],['sd_async_dropped','SD Async Dropped','count']];
+ const tb=$('rh20-compare');if(!tb)return;tb.replaceChildren();
+ for(const [key,name,unit] of fields){
+  const a=baseline?.[key]??null,b=current?.[key]??null;
+  const row=document.createElement('tr');
+  const values=[name,format(a,unit),format(b,unit),a===null||b===null?'N/A':signed(b-a,unit)];
+  for(const str of values){const td=document.createElement('td');td.textContent=str;row.append(td)}tb.append(row);
+ }
+}
+const format=(x,unit)=>x===null?'--':unit==='bytes'?gb(x):fm(x,unit==='ms'?' ms':'');
+const signed=(x,unit)=>(x>0?'+':'')+(unit==='bytes'?fm(x,' B'):fm(x,unit==='ms'?' ms':''));
+function stacks(){
+ const tb=$('rh20-stacks');if(!tb)return;tb.replaceChildren();
+ for(const [key,label] of [['stack_net','SWG_Net'],['stack_sheets','SWG_Sheets'],['stack_rf','SWG_RF'],
+ ['stack_sd','SWG_SD'],['stack_web','SWG_Web'],['stack_loop','Main Loop']]){
+  const z=current?.[key]??null,cl=z===null?'':z<1024?'rh20-low':z<2048?'rh20-watch':'rh20-healthy';
+  const tr=document.createElement('tr');
+  for(const s of [label,z===null?'--':fm(z,' B'),z===null?'NOT AVAILABLE':z<1024?'LOW (review)':z<2048?'WATCH':'OK (observed)']){
+   const td=document.createElement('td');td.textContent=s;td.className=cl;tr.append(td);
+  }tb.append(tr);
+ }
+}
+function details(){const d=$('rh20-details');if(!d)return;d.replaceChildren();
+ for(const [label,s] of [
+ ['Wi-Fi connected',current?.wifi_connected==null?'--':String(current.wifi_connected)],
+ ['Active Wi-Fi profile',current?.wifi_profile==null?'--':current?.wifi_profile===0?'Pocket (0)':'Home '+current.wifi_profile],
+ ['Wi-Fi Scan running',current?.wifi_scan_running==null?'--':String(current.wifi_scan_running)],
+ ['Wi-Fi Scan errors',fm(current?.wifi_scan_errors??null)],
+ ['Wi-Fi RSSI',current?.wifi_rssi==null?'--':fm(current.wifi_rssi,' dBm')],
+ ['SD Ready',current?.sd_ready==null?'--':String(current.sd_ready)],
+ ['SD pending logs',fm(current?.sd_async_pending??null)],
+ ['SD write errors',fm(current?.sd_async_write_errors??null)],
+ ['Loop stalls >250 ms',fm(current?.loop_long_gap_count??null)],
+ ['ESP Heap minimum',gb(current?.heap_min??null)],
+ ['Cloud telemetry dropped',fm(current?.net_dropped_telemetry??null)]]){
+   const box=document.createElement('div'),b=document.createElement('b'),span=document.createElement('span');
+   b.textContent=label;span.textContent=s;box.append(b,span);d.append(box);
+ }
+}
+function trend(){
+ const cv=$('rh20-trend');if(!cv)return;const r=cv.getBoundingClientRect();if(r.width<10)return;
+ const W=r.width,H=160,dpr=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=H*dpr;
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+ const vals=history.filter(x=>Number.isFinite(x.internal_free)).slice(-100);
+ c.fillStyle='#89a8bd';c.font='11px system-ui';
+ if(vals.length<2){c.fillText('Waiting for at least two real resource samples...',12,82);return}
+ let min=Math.min(...vals.map(x=>x.internal_free)),max=Math.max(...vals.map(x=>x.internal_free));
+ if(max-min<1024){min-=512;max+=512}const start=48,end=W-12;
+ c.strokeStyle='rgba(130,180,220,.18)';for(let i=0;i<4;i++){const y=17+i*37;c.beginPath();c.moveTo(start,y);c.lineTo(end,y);c.stroke()}
+ c.fillText('INTERNAL',5,12);c.fillText((max/1024).toFixed(0)+'K',7,31);c.fillText((min/1024).toFixed(0)+'K',7,136);
+ c.strokeStyle='#5ec8ff';c.lineWidth=2;c.beginPath();let prev=null;
+ const t0=vals[0].at,t1=vals[vals.length-1].at||t0+1;
+ for(const x of vals){const xx=start+(x.at-t0)/Math.max(1,t1-t0)*(end-start),yy=134-(x.internal_free-min)/(max-min)*105;
+  if(prev&&x.at-prev.at>90000){c.stroke();c.beginPath();c.moveTo(xx,yy)}else if(prev){c.lineTo(xx,yy)}else c.moveTo(xx,yy);prev=x;
+ }c.stroke();c.fillStyle='#96b5ca';c.fillText(vals.length+' samples · no interpolation across >90s gaps',8,154);
+}
+function draw(){
+ const valid=current!==null;for(const [id,key,unit] of [
+ ['rh20-intfree','internal_free','bytes'],['rh20-intlarge','internal_largest','bytes'],
+ ['rh20-psram','psram_free','bytes'],['rh20-loop','loop_max_gap_ms','ms'],
+ ['rh20-rfwait','rf_queue_max_wait_ms','ms'],['rh20-rfreject','rf_low_mem_rejects','count']])
+  text(id,valid?format(current[key],unit):'--');
+ text('rh20-base-info',baseline?'Baseline: '+baseline.firmware+' · '+new Date(baseline.measured_at).toLocaleString('th-TH'):'Baseline: ยังไม่มี');
+ stacks();rows();details();trend();
+}
+function accept(obj){
+ const x=normalize(obj);current=x;latestAt=Date.now();
+ history.push({at:latestAt,internal_free:x.internal_free,loop_max_gap_ms:x.loop_max_gap_ms,
+   rf_queue_max_wait_ms:x.rf_queue_max_wait_ms,wifi_profile:x.wifi_profile,sd_ready:x.sd_ready,
+   firmware:x.firmware,scenario:$('rh20-scenario')?.value||'NORMAL'});
+ if(history.length>limit)history=history.slice(-limit);
+ persist();draw();show('LIVE RESOURCE HEALTH · '+x.firmware+' · '+new Date(latestAt).toLocaleTimeString('th-TH')+' · Uptime '+fm(x.uptime_seconds,' s'));
+}
+function connectMonitor(){
+ try{
+  if(device()!==deviceKey)reload();
+  if(typeof client==='undefined'||!client||client===boundClient)return;
+  boundClient=client;
+  client.on('message',(topic,payload)=>{
+   if(!base||topic!==base+'/health')return;
+   try{accept(JSON.parse(payload.toString()))}catch(e){show('RESOURCE JSON INVALID · '+String(e.message))}
+  });
+ }catch(_){/* A disconnected browser is normal and must not change control logic. */}
+}
+function action(s){text('rh20-action',s)}
+$('rh20-savebase').onclick=()=>{if(!current)return action('ยังไม่มีค่าจริงจาก /health — ให้นำเข้า JSON จาก Firmware เก่าก่อน');baseline={...current};persist();draw();action('บันทึก Baseline จากค่าจริงแล้ว')};
+$('rh20-import').onclick=()=>{try{baseline=normalize(JSON.parse($('rh20-basetext').value));persist();draw();action('นำเข้า Baseline จาก ESP32 JSON สำเร็จ · '+baseline.firmware)}catch(e){action('นำเข้าไม่สำเร็จ: '+e.message)}};
+$('rh20-clearbase').onclick=()=>{baseline=null;persist();draw();action('ล้าง Baseline เฉพาะ Browser นี้แล้ว')};
+$('rh20-snapshot').onclick=()=>{if(!current||Date.now()-latestAt>90000)return action('NO LIVE RESOURCE DATA · ไม่สามารถบันทึก Snapshot ได้');
+ snapshots.push({at:new Date().toISOString(),scenario:$('rh20-scenario').value,...current});
+ if(snapshots.length>100)snapshots=snapshots.slice(-100);persist();action('บันทึก Snapshot '+snapshots.length+' · '+$('rh20-scenario').value)};
+$('rh20-export').onclick=()=>{
+ const data=snapshots.length?snapshots:history;
+ if(!data.length)return action('ยังไม่มีข้อมูลจริงสำหรับ Export CSV');
+ const fields=['at','scenario','firmware',...keys,'wifi_profile','sd_ready'];
+ const esc=x=>'"'+String(x===undefined||x===null?'':x).replaceAll('"','""')+'"';
+ const csv=[fields.join(','),...data.map(x=>fields.map(k=>esc(x[k])).join(','))].join('\r\n');
+ const blob=new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='SWG_Resource_Health_'+device()+'_'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ action('Export CSV · '+data.length+' rows ('+(snapshots.length?'tagged snapshots':'received samples')+')');
+};
+window.addEventListener('resize',trend);
+reload();connectMonitor();
+setInterval(()=>{
+ connectMonitor();
+ if(latestAt){
+  const age=Date.now()-latestAt;
+  if(age>90000)show('STALE RESOURCE DATA · Last received '+Math.floor(age/1000)+' s ago · Cloud offline does not block local RF');
+ }
+},2000);
+})();
+</script>
+<script id="swg-rh21-operations-script">
+/* RH22: UI only, consumes /health and /operations/daily from original MQTT client.
+   Historical numbers are NEVER estimated from cumulative NVS counters. */
+(()=>{
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const integer=v=>Number.isSafeInteger(v)&&v>=0;
+ const fmt=v=>integer(v)?v.toLocaleString('en-US'):'--';
+ const metric=(obj,key)=>{
+  if(!obj||!Object.prototype.hasOwnProperty.call(obj,key))return null;
+  const v=obj[key];if(v===null||v===undefined||v==='')return null;
+  const x=Number(v);return integer(x)?x:null;
+ };
+ let boundClient=null,lastAt=0,known=null,daily=null,dailyAt=0,topicDevice='',period='all',appliedCustom=null;
+ const activeDevice=()=>String($('device')?.value||'umbrella-001').trim();
+ // Calendar day IDs use UTC date arithmetic strictly for YYYYMMDD calculations.
+ // They represent DS3231 local calendar dates, not JS browser UTC timestamps.
+ const dayObj=id=>{
+  if(!integer(id)||id<20240101||id>20991231)return null;
+  const s=String(id), y=Number(s.slice(0,4)),m=Number(s.slice(4,6)),d=Number(s.slice(6,8));
+  const dt=new Date(Date.UTC(y,m-1,d));
+  return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d?dt:null;
+ };
+ const dayId=dt=>dt.getUTCFullYear()*10000+(dt.getUTCMonth()+1)*100+dt.getUTCDate();
+ const offset=(id,delta)=>{const dt=dayObj(id);if(!dt)return null;dt.setUTCDate(dt.getUTCDate()+delta);return dayId(dt)};
+ const strDay=id=>{const s=String(id);return dayObj(id)?s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8):''};
+ const fromDateInput=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)?Number(s.replaceAll('-','')):null;
+ const dateDiff=(a,b)=>{const x=dayObj(a),y=dayObj(b);return x&&y?Math.round((y-x)/86400000):null};
+ const browserToday=()=>{
+  const now=new Date(), parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+  const get=k=>parts.find(x=>x.type===k)?.value||'';
+  return Number(get('year')+get('month')+get('day'));
+ };
+ function note(text,state='ok'){$('rh22-period-note').textContent=text;$('rh22-period-note').dataset.state=state;}
+ function showAllTime(){
+  $('rh21-open').textContent=fmt(metric(known,'open_success'));
+  $('rh21-close').textContent=fmt(metric(known,'close_success'));
+  $('rh21-cycle').textContent=fmt(metric(known,'complete_cycles'));
+  note('ยอดสะสมตลอดการทำงานจาก ESP32 NVS · ไม่ได้จำกัดตามวัน');
+ }
+ function range(){
+  const today=(daily&&dayObj(Number(daily.today)))?Number(daily.today):browserToday();
+  if(!dayObj(today))return {error:'ยังไม่ทราบวันที่ปัจจุบัน (RTC / Browser)'};
+  if(period==='one')return {start:today,end:today,title:'1 Day · วันนี้ (00:00 ถึงปัจจุบัน)'};
+  if(period==='two')return {start:offset(today,-1),end:today,title:'2 Days · วันนี้ + เมื่อวาน'};
+  if(period==='custom'){
+   const cfg=appliedCustom;
+   if(!cfg)return {error:'เลือกจำนวนวันหรือวันที่ แล้วกด แสดงผล'};
+   if(cfg.mode==='days'){
+    return {start:offset(today,1-cfg.days),end:today,title:`ย้อนหลัง ${cfg.days} วันปฏิทิน (รวมวันนี้)`};
+   }
+   return {start:cfg.start,end:cfg.end,title:`${strDay(cfg.start)} ถึง ${strDay(cfg.end)}`};
+  }
+  return {error:'INVALID PERIOD'};
+ }
+ function render(){
+  if(period==='all')return showAllTime();
+  if(!daily||!Array.isArray(daily.days)||!integer(daily.since_day)||daily.since_day===0){
+   for(const id of ['rh21-open','rh21-close','rh21-cycle'])$(id).textContent='--';
+   note('ยังไม่มีประวัติรายวันจาก ESP32 RH22 · ยอดสะสม RH21 ไม่สามารถแยกย้อนหลังตามวันได้','unavailable');
+   return;
+  }
+  const r=range();
+  if(r.error){for(const id of ['rh21-open','rh21-close','rh21-cycle'])$(id).textContent='--';note(r.error,'unavailable');return;}
+  const days=Number(daily.history_days)||32;
+  const today=(dayObj(Number(daily.today)))?Number(daily.today):browserToday();
+  const earliest=offset(today,1-days);
+  if(!earliest){note('รอ RTC ของ ESP32 เพื่อคำนวณช่วงวันที่','unavailable');return;}
+  if(r.start>r.end || !dayObj(r.start)||!dayObj(r.end) || r.end>today){
+   for(const id of ['rh21-open','rh21-close','rh21-cycle'])$(id).textContent='--';
+   note('วันที่ไม่ถูกต้อง หรือเลือกวันที่ในอนาคต','unavailable');return;
+  }
+  if(r.start>today||r.end<earliest || r.end<daily.since_day){
+   for(const id of ['rh21-open','rh21-close','rh21-cycle'])$(id).textContent='--';
+   note(`${r.title} · NO HISTORY: ก่อนเริ่มเก็บ ${strDay(daily.since_day)} หรือเกิน ${days} วันที่เก็บไว้`,'unavailable');return;
+  }
+  const observed=[0,0,0],seen=new Set();
+  for(const row of daily.days){
+   if(!Array.isArray(row)||row.length!==4)continue;
+   const day=Number(row[0]);
+   if(!dayObj(day)||day<r.start||day>r.end||seen.has(day))continue;
+   if(!row.slice(1).every(integer))continue;
+   seen.add(day);
+   observed[0]+=row[1];observed[1]+=row[2];observed[2]+=row[3];
+  }
+  ['rh21-open','rh21-close','rh21-cycle'].forEach((id,i)=>$(id).textContent=fmt(observed[i]));
+  let text=r.title+' · '+strDay(r.start)+' – '+strDay(r.end)+' · บันทึกโดย ESP32/NVS';
+  const warnings=[];
+  if(r.start<daily.since_day || r.start<earliest)warnings.push('มีบางวันก่อนเริ่มบันทึก / เกินช่วงเก็บ 32 วัน');
+  if(r.start<=daily.since_day && r.end>=daily.since_day)warnings.push('วันเริ่มบันทึกอาจไม่ครบ 24 ชั่วโมง');
+  if(Array.isArray(daily.no_clock)&&daily.no_clock.some(x=>integer(x)&&x>0))warnings.push('มีการเปิด–ปิดขณะ RTC ไม่พร้อม (ไม่จัดเข้าวัน)');
+  if(daily.clock_valid===false)warnings.push('RTC INVALID: ตรวจสอบวันที่ของ ESP32');
+  if(warnings.length)text+=' · ⚠ '+warnings.join(' · ');
+  note(text,warnings.length?'partial':'ok');
+ }
+ const reset=()=>{
+  known=null;daily=null;lastAt=0;dailyAt=0;
+  for(const id of ['rh21-open','rh21-close','rh21-cycle','rh21-open-req','rh21-close-req'])$(id).textContent='--';
+  $('rh21-batt').textContent='NOT CONFIGURED';
+  $('rh21-batt-info').textContent='ยังไม่มีวงจรวัดแรงดันแบตเตอรี่ · ไม่แสดงค่าประมาณ';
+  $('rh21-details').textContent='รอ ESP32 /health · RH22 ต้องส่ง /operations/daily เพื่อเลือกวัน';
+  $('rh21-state').textContent='WAITING FOR ESP32';$('rh21-state').dataset.live='no';
+  render();
+ };
+ function updateHealth(packet){
+  if(!packet||typeof packet!=='object')return;
+  const a=metric(packet,'open_success'),b=metric(packet,'close_success'),c=metric(packet,'complete_cycles');
+  if(a===null&&b===null&&c===null)return;
+  known=packet;lastAt=Date.now();
+  $('rh21-open-req').textContent=fmt(metric(packet,'open_requests'));
+  $('rh21-close-req').textContent=fmt(metric(packet,'close_requests'));
+  if(packet.battery_monitor_configured===true){
+   const p=Number(packet.battery_percent),v=Number(packet.battery_voltage_v);
+   const validP=packet.battery_percent!=null&&Number.isFinite(p)&&p>=0&&p<=100;
+   const validV=packet.battery_voltage_v!=null&&Number.isFinite(v)&&v>=0;
+   $('rh21-batt').textContent=validP?p.toFixed(0)+' %':validV?v.toFixed(2)+' V':'NO DATA';
+   $('rh21-batt-info').textContent=validP&&validV?v.toFixed(2)+' V · ESP32 battery monitor':'รอค่าที่วัดจริงจาก Battery Monitor';
+  }else{
+   $('rh21-batt').textContent='NOT CONFIGURED';
+   $('rh21-batt-info').textContent='ยังไม่มีวงจรวัดแรงดันแบตเตอรี่ · ไม่แสดงค่าประมาณ';
+  }
+  $('rh21-state').textContent='LIVE · ESP32 VERIFIED';$('rh21-state').dataset.live='yes';
+  $('rh21-details').textContent='ข้อมูลล่าสุด '+new Date(lastAt).toLocaleTimeString('th-TH')+' · OPEN/CLOSE เมื่อ Reed ยืนยัน · ระดับวันนับจาก RH22';
+  render();
+ }
+ function updateDaily(packet){
+  if(!packet||packet.schema!==1||!Array.isArray(packet.days)||!Number.isFinite(Number(packet.since_day)))return;
+  if(packet.days.some(row=>!Array.isArray(row)||row.length!==4||!dayObj(Number(row[0]))||!row.slice(1).every(integer)))return;
+  daily=packet;dailyAt=Date.now();render();
+ }
+ // Keep ALL existing Cloud subscription and authentication logic intact.
+ function watch(){
+  const dev=activeDevice();
+  if(dev!==topicDevice){topicDevice=dev;reset();}
+  if(typeof client==='undefined'||!client||client===boundClient)return;
+  boundClient=client;
+  client.on('message',(topic,payload)=>{
+   if(topic!=='umbrella/'+activeDevice()+'/health'&&topic!=='umbrella/'+activeDevice()+'/operations/daily')return;
+   try{const obj=JSON.parse(payload.toString());
+    if(topic.endsWith('/operations/daily'))updateDaily(obj);else updateHealth(obj);
+   }catch(_){/* optional diagnostic feed; no control implications */}
+  });
+ }
+ function syncPeriodUI(){
+  document.querySelectorAll('#rh22-pills [data-op-period]').forEach(btn=>{
+   const on=btn.dataset.opPeriod===period;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',on?'true':'false');
+  });
+  $('rh22-custom').hidden=period!=='custom';render();
+ }
+ document.querySelectorAll('#rh22-pills [data-op-period]').forEach(btn=>btn.addEventListener('click',()=>{
+  period=btn.dataset.opPeriod;
+  if(period==='custom'&&!appliedCustom)appliedCustom={mode:'days',days:7};
+  syncPeriodUI();
+ }));
+ $('rh22-custom-mode').addEventListener('change',()=>{
+  const dates=$('rh22-custom-mode').value==='dates';
+  $('rh22-days-field').hidden=dates;$('rh22-start-field').hidden=!dates;$('rh22-end-field').hidden=!dates;
+ });
+ const todayId=browserToday();
+ $('rh22-date-start').value=strDay(offset(todayId,-6));
+ $('rh22-date-end').value=strDay(todayId);
+ $('rh22-apply-custom').addEventListener('click',()=>{
+  if($('rh22-custom-mode').value==='dates'){
+   const start=fromDateInput($('rh22-date-start').value),end=fromDateInput($('rh22-date-end').value);
+   if(!dayObj(start)||!dayObj(end)||dateDiff(start,end)<0||dateDiff(start,end)>=32){
+    note('กรุณาเลือกช่วงวันที่ถูกต้อง ไม่เกิน 32 วัน','unavailable');return;
+   }
+   appliedCustom={mode:'dates',start,end};
+  }else{
+   const days=Number($('rh22-custom-days').value);
+   if(!Number.isInteger(days)||days<1||days>32){note('เลือกจำนวนวันตั้งแต่ 1 ถึง 32','unavailable');return;}
+   appliedCustom={mode:'days',days};
+  }
+  render();
+ });
+ reset();watch();syncPeriodUI();
+ setInterval(()=>{
+  watch();
+  if(lastAt&&((typeof client==='undefined'||!client?.connected)||Date.now()-lastAt>90000)){
+   $('rh21-state').dataset.live='no';$('rh21-state').textContent='STALE · LAST KNOWN';
+   $('rh21-details').textContent='ข้อมูลครั้งล่าสุด '+new Date(lastAt).toLocaleTimeString('th-TH')+' · ใช้ยอดล่าสุด ไม่ใช่สถานะปัจจุบัน';
+  }
+  if(period!=='all'&&dailyAt&&Date.now()-dailyAt>120000){
+   const current=$('rh22-period-note').textContent;
+   if(!current.includes('STALE'))note(current+' · STALE DATA','partial');
+  }
+ },2000);
+})();
+</script>
+<script id="swg-pro4">
+window.__SWG_PRO4_CSS="/* ===== SWG-DECODE Pro UI 4.0 \u00b7 one light app theme (presentation only) =====\n   ink #13233a \u00b7 secondary #3e5269 \u00b7 muted #5b6b80 \u00b7 line #dfe6ee \u00b7 surface #fff \u00b7 soft #f6f8fb \u00b7 blue #0a6fd6 */\nhtml.swg-studio3 body{background:#f3f6fa!important;color:#13233a!important}\nhtml.swg-studio3 body,html.swg-studio3 button,html.swg-studio3 input,html.swg-studio3 select,html.swg-studio3 textarea{font-family:\"IBM Plex Sans Thai\",\"Inter\",system-ui,-apple-system,sans-serif}\n/* header: one compact line */\n.swg-studio3 header .brand small:nth-of-type(n+2){display:none!important}\n.swg-studio3 header .brand small{font-size:11.5px!important;color:#5b6b80!important;letter-spacing:.01em!important;font-weight:600!important}\n.swg-studio3 .swgx-explain-btn{font:700 15px \"IBM Plex Sans Thai\",system-ui,sans-serif!important;font-style:normal!important}\n/* G6 title: accent bar only beside the small kicker, never over the title */\n.swg-studio3 .swg-g6-kicker::before{height:auto!important;top:2px!important;bottom:2px!important;width:3px!important}\n.swg-studio3 .swg-g6-top h2{padding-left:0!important}\n/* decorative corner marks from older layers */\n.swg-studio3 main .panel::after,.swg-studio3 main .card.compact::before,.swg-studio3 main .card.hud-card::before{display:none!important}\n/* type: readable minimums */\n.swg-studio3 #swgHudFanNote{font-size:11.5px!important;color:#5b6b80!important}\n.swg-studio3 .swg-g6-badges>span{font-size:11px!important}\n.swg-studio3 .swgx-strip>div>span{color:#5b6b80!important}\n/* inputs */\nhtml.swg-studio3 main input:not([type=radio]):not([type=checkbox]):not([type=range]),html.swg-studio3 main select,html.swg-studio3 main textarea{background:#fff!important;background-image:none!important;color:#13233a!important;border:1px solid #c9d4e0!important;border-radius:10px!important;box-shadow:none!important}\nhtml.swg-studio3 main input::placeholder,html.swg-studio3 main textarea::placeholder{color:#7a889b!important}\n/* buttons: primary / secondary / disabled */\nhtml.swg-studio3 main button.primary:not(:disabled){background:#0a6fd6!important;background-image:none!important;color:#fff!important;border:0!important;box-shadow:0 1px 2px rgba(10,111,214,.25)!important}\nhtml.swg-studio3 main .cloud-actions button:not(.primary):not(:disabled),html.swg-studio3 main .steps button:not(.primary):not(:disabled),html.swg-studio3 main .rh20-toolbar button:not(:disabled),html.swg-studio3 main #enableCloudManual:not(:disabled){background:#fff!important;background-image:none!important;color:#13233a!important;border:1px solid #c9d4e0!important;box-shadow:none!important}\nhtml.swg-studio3 main #armEmergency:not(:disabled){background:#fff!important;background-image:none!important;color:#b3262f!important;border:1.5px solid #e8a5ab!important;box-shadow:none!important}\nhtml.swg-studio3 main button:disabled{background:#e9edf2!important;background-image:none!important;color:#55657a!important;border:1px solid #d5dde6!important;box-shadow:none!important;opacity:1!important;filter:none!important;cursor:not-allowed}\n/* control: mode cards light */\nhtml.swg-studio3 .mode-choice{background:#f7f9fc!important;background-image:none!important;border:1.5px solid #dfe6ee!important;color:#13233a!important;box-shadow:none!important}\nhtml.swg-studio3 .mode-choice *{color:#13233a!important}\nhtml.swg-studio3 .mode-choice small{color:#3e5269!important}\nhtml.swg-studio3 .mode-choice:has(input:checked){border-color:#0a6fd6!important;background:#eaf3fe!important}\nhtml.swg-studio3 .mode-choice.emergency{border-color:#f0c4c8!important}\nhtml.swg-studio3 .mode-choice.emergency:has(input:checked){border-color:#c62f3a!important;background:#fdecee!important}\n/* overview graphs */\nhtml.swg-studio3 .graph-legend span{color:#3e5269!important}\nhtml.swg-studio3 details.graph-edit{background:#f6f8fb!important;border:1px solid #dfe6ee!important;color:#13233a!important}\nhtml.swg-studio3 details.graph-edit label,html.swg-studio3 details.graph-edit summary{color:#3e5269!important}\nhtml.swg-studio3 .graph-reed-status{background:#f6f8fb!important;color:#3e5269!important;border:1px solid #dfe6ee!important}\n/* overview: battery & counters card (RH21/RH22) in the same light family, after wind */\nhtml.swg-studio3 #swgRh21Operations{background:#fff!important;background-image:none!important;border:1px solid #e1e7ef!important;border-radius:18px!important;box-shadow:none!important;color:#13233a!important}\nhtml.swg-studio3 #swgRh21Operations h2,html.swg-studio3 #swgRh21Operations h2 *{color:#13233a!important}\nhtml.swg-studio3 #swgRh21Operations .rh21-heading p,html.swg-studio3 #swgRh21Operations .rh21-heading small{color:#0a6fd6!important}\nhtml.swg-studio3 #swgRh21Operations .rh21-tile{background:#f6f8fb!important;background-image:none!important;border:1px solid #e1e7ef!important;box-shadow:none!important;color:#13233a!important}\nhtml.swg-studio3 #swgRh21Operations .rh21-tile *{color:#3e5269!important}\nhtml.swg-studio3 #swgRh21Operations .rh21-tile strong{color:#13233a!important}\nhtml.swg-studio3 #swgRh21Operations .rh21-tile .rh21-icon{color:#0a6fd6!important}\nhtml.swg-studio3 #swgRh21Operations .rh21-tile .rh21-icon.rh21-battery{color:#c98500!important}\nhtml.swg-studio3 #swgRh21Operations .rh22-filters{background:#f6f8fb!important;border:1px solid #e1e7ef!important}\nhtml.swg-studio3 #swgRh21Operations .rh22-pill{background:#fff!important;background-image:none!important;color:#13233a!important;border:1px solid #c9d4e0!important;box-shadow:none!important}\nhtml.swg-studio3 #swgRh21Operations .rh22-pill[aria-pressed=true],html.swg-studio3 #swgRh21Operations .rh22-pill.active,html.swg-studio3 #swgRh21Operations .rh22-pill.is-active{background:#0a6fd6!important;color:#fff!important;border-color:#0a6fd6!important}\nhtml.swg-studio3 #swgRh21Operations .rh22-period-note,html.swg-studio3 #swgRh21Operations .rh21-foot,html.swg-studio3 #swgRh21Operations .rh21-foot *,html.swg-studio3 #swgRh21Operations summary,html.swg-studio3 #swgRh21Operations .rh21-extra-values *{color:#3e5269!important}\nhtml.swg-studio3 #swgRh21Operations .rh21-indicator{background:#fff3d6!important;color:#7a4f00!important;border-color:#f0d08a!important}\n.swg-studio3 main>section:not([hidden]):has(#swgG6Scene)>#swgRh21Operations{order:3;margin:0!important}\n.swg-studio3 .swg-display-options{order:4!important}.swg-studio3 #swgOverviewDetails{order:5!important}.swg-studio3 .swg-overview-system-notes{order:6!important}\n@media(min-width:900px){.swg-studio3 main>section:not([hidden]):has(#swgG6Scene)>#swgRh21Operations{grid-column:1/-1!important;grid-row:8!important}}\n/* diagnostics: resource health + readiness rows light */\nhtml.swg-studio3 #swgRh20Panel{background:#fff!important;background-image:none!important;border:1px solid #e1e7ef!important;box-shadow:none!important;color:#13233a!important}\nhtml.swg-studio3 #swgRh20Panel .rh20-card,html.swg-studio3 #swgRh20Panel .rh20-sub{background:#f6f8fb!important;background-image:none!important;border:1px solid #e1e7ef!important;box-shadow:none!important;color:#13233a!important}\nhtml.swg-studio3 #swgRh20Panel small,html.swg-studio3 #swgRh20Panel p,html.swg-studio3 #swgRh20Panel th,html.swg-studio3 #swgRh20Panel label,html.swg-studio3 #swgRh20Panel summary{color:#3e5269!important}\nhtml.swg-studio3 #swgRh20Panel strong,html.swg-studio3 #swgRh20Panel b,html.swg-studio3 #swgRh20Panel h2,html.swg-studio3 #swgRh20Panel h3,html.swg-studio3 #swgRh20Panel td{color:#13233a!important}\nhtml.swg-studio3 #swgRh20Panel .rh20-tag{background:#e6f6ef!important;color:#0b6b48!important}\nhtml.swg-studio3 .hud-ready,html.swg-studio3 #swgDiagRows,html.swg-studio3 #swgDiagRows>div{background:#fff!important;background-image:none!important;border-color:#e1e7ef!important;box-shadow:none!important}\nhtml.swg-studio3 #swgDiagRows>div:nth-child(even){background:#f6f8fb!important}\nhtml.swg-studio3 .hud-ready *,html.swg-studio3 #swgDiagRows span{color:#13233a!important}\n/* settings */\nhtml.swg-studio3 #cloud-settings p.help,html.swg-studio3 #cloud-settings p.help code{color:#3e5269!important}\nhtml.swg-studio3 #cloud-settings label{color:#13233a!important}\nhtml.swg-studio3 #cloud-settings>details{background:#fff!important;border:1px solid #e1e7ef!important;border-radius:18px!important;padding:0 14px!important;margin:10px 0 0!important}\nhtml.swg-studio3 #cloud-settings>details>summary{min-height:50px;display:flex!important;align-items:center;gap:8px;font-weight:700!important;color:#13233a!important;font-size:15px!important;cursor:pointer}\n/* ladder: readable N/A */\n#swg-ladder .abl-pill.na,#swg-ladder .abl-gc i.na{background:#eef1f4!important;color:#4f5d6c!important}\n/* footer: one line, tap to expand */\nhtml.swg-studio3 main>footer{font-size:11.5px!important;color:#5b6b80!important;display:-webkit-box!important;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;text-align:center}\nhtml.swg-studio3 main>footer.swgx-open{display:block!important;-webkit-line-clamp:unset}\n/* remaining low-contrast labels */\nhtml.swg-studio3 #swgDiagRows>div{border-bottom-color:#e6ebf1!important}\nhtml.swg-studio3 #swgDiagRows b[style*=\"104, 223, 183\"]{color:#0b7a53!important}\nhtml.swg-studio3 #swgDiagRows b[style*=\"255, 204, 114\"]{color:#8a5a00!important}\nhtml.swg-studio3 #swgDiagRows b[style*=\"255, 137, 145\"]{color:#b3262f!important}\nhtml.swg-studio3 #swgDiagRows b[style*=\"155, 189, 224\"]{color:#2c5a8a!important}\nhtml.swg-studio3 #swgRh21Operations .rh21-eyebrow{color:#0a6fd6!important}\nhtml.swg-studio3 .swg-g6-preview-title,html.swg-studio3 #swgHudLimit{color:#5b6b80!important}\nhtml.swg-studio3 main button.danger:not(:disabled){background:#fff!important;background-image:none!important;color:#b3262f!important;border:1.5px solid #e8a5ab!important;box-shadow:none!important}\n";
+/* SWG-DECODE Pro UI 4.0 · small presentation helpers (no logic, no commands) */
+(function(){
+'use strict';
+if(window.__swgPro4)return;window.__swgPro4=true;
+const ready=fn=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fn,{once:true}):fn();
+ready(function(){
+  const st=document.createElement('style');st.id='swg-pro4-css';st.textContent=window.__SWG_PRO4_CSS||'';document.head.appendChild(st);
+  /* footer: one line, tap to read all */
+  const f=document.querySelector('main>footer');if(f){f.title='แตะเพื่ออ่านทั้งหมด / tap to expand';f.addEventListener('click',()=>f.classList.toggle('swgx-open'))}
+  /* the ⓘ explanations switch also covers newer static notes (no id, no live child; never on the Control page) */
+  function tagMore(){
+    for(const sec of document.querySelectorAll('main>section')){
+      if(sec.id==='swg-help-page'||sec.querySelector('#emergencyTip,#emergencyInstructions,#normalInstructions'))continue;
+      for(const e of sec.querySelectorAll('p,.rh20-note,.rh22-period-note')){
+        if(e.id||e.querySelector('[id]')||e.closest('details:not(.swg-details-panel)')||e.closest('label,button,summary'))continue;
+        const t=(e.textContent||'').trim();if(t.length<50)continue;
+        if(e.classList.contains('mini')||/⚠|RF|Safety|SAFETY|Emergency|EMERGENCY|รีสตาร์ต|Restart|ลบ|ความปลอดภัย/.test(t))continue;
+        if(e.closest('#swgRh21Operations')&&!e.classList.contains('rh22-period-note'))continue;
+        e.classList.add('swgx-explain');
+      }
+    }
+  }
+  tagMore();setTimeout(tagMore,2500);
+  /* "waiting" badge on the G6 card repeats the status strip: hide only while it says waiting */
+  const live=document.getElementById('swgG6Live');
+  if(live){const upd=()=>{const t=(live.textContent||'').toUpperCase();live.style.display=/รอ|WAIT/.test(t)?'none':''};new MutationObserver(upd).observe(live,{childList:true,characterData:true,subtree:true});upd()}
+});
+})();
+
+</script>
+<div id="pvBanner" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#13233a;color:#fff;font:600 12.5px system-ui,sans-serif;padding:8px 14px;border-radius:20px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center">PREVIEW · ข้อมูลตัวอย่าง</div>
+<script>
+{const t0=Date.now();let n=0;
+ function tel(){n++;const w=110+Math.round(30*Math.sin(n/3));return{rpm:w,wind_gust_rpm:w+55,temperature_c:33.4,temperature_corrected_c:33.4,position:'CLOSED',control_mode:'AUTO',safety_reason:'OK',schedule_active:true,reed_closed:true,reed_open:false,wind_warning_rpm:250,wind_critical_rpm:400,rf_tx_running:false}}
+ function diag(){const el=Date.now()-t0;return{schema:1,seq:n,ms:el,ladder_build:'PREVIEW',mode:'AUTO',rtc:true,schedule:true,cpr:true,wind_approved:true,wind_latched:false,reed_open:false,reed_closed:true,reed_conflict:false,reed_vibration:false,wind_rpm:120,gust_rpm:170,wind_warning:250,wind_critical:400,temp_c:33.4,temp_open:32,temp_close:29,temperature_valid:true,request:'NONE',retry_phase:'IDLE',rf_tx_running:false,reason:'NORMAL',safety:'OK',
+  timers:{temp_open:{pt:30000,et:el%30000,en:true,done:false,gate:'COUNTING_OR_DONE'},temp_close:{pt:30000,et:0,en:false,done:false,gate:'REED_NOT_OPEN'},wind_recovery:{pt:60000,et:0,en:false,done:false},retry_verify:{pt:20000,et:0,en:false,done:false},retry_gap:{pt:10000,et:0,en:false,done:false},reed_settle:{pt:2000,et:2000,en:true,done:true},hold_ap:{pt:3000,et:0,en:false,done:false},hold_cloud:{pt:3000,et:0,en:false,done:false},wind_warning:{pt:15000,et:0,en:false,done:false}},
+  guards:{auto:true,manual:false,emergency:false,retryEn:true,retryLock:false,reedOK:true,vibFree:true,arm:true,modeN:true,safetyAge:true,windAge:true,rtc:true,originCl:true,originOp:false,windCfg:true,windData:true,windSafe:true,windLatch:false,schedule:true,retryAct:false,retrySrc:true,worker:true,txIdle:true,heap:true,ccCached:true,txRunning:false,gate_open:'RF_GATE_OK_NORMAL',gate_close:null,safety_age_ms:300,wind_age_ms:200,heap_free:120000,heap_large:60000}}}
+ function tick(){try{if(typeof ingest==='function')ingest(tel())}catch(_){}try{window.__swgLadderInject&&window.__swgLadderInject(diag())}catch(_){}}
+ function go(){try{document.getElementById('cancel')?.click()}catch(_){}tick();setInterval(tick,2000)}
+ if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',()=>setTimeout(go,300));}
+</script>
 </body></html>
 
 <style id="swg-diag17-wind-ui">
