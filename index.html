@@ -3552,7 +3552,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
  const ablOpen=new Set();
  const abMobile=()=>window.matchMedia&&matchMedia('(max-width:700px)').matches;
  function abWrap(id,name,note,pill,tone,why,svg,extra){
-   const open=!abMobile()||ablOpen.has(id);
+   const open=true;
    return `<article class="abl-rung${open?'':' abl-col'}" data-abl="${esc(id)}"><div class="abl-h" role="button" tabindex="0" aria-expanded="${open}"><b>${esc(id)}</b><strong>${esc(name)}</strong><em class="abl-pill ${tone}">${esc(pill)}</em><span class="abl-note">${esc(note)}</span>${why?`<span class="abl-why">${esc(why)}</span>`:''}</div><div class="abl-s">${svg}</div>${extra||''}</article>`;
  }
  function rung(name,inputs,coil,coilValue,note){
@@ -3592,7 +3592,7 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
    const id=String(name).split(' ')[0],title=String(name).split(' · ').slice(1).join(' · ')||String(name);
    const pill=coilForced?'FORCE '+(coilValue?'ON':'OFF'):coilValue===null?'UNKNOWN':coilValue?'ON':'OFF';
    const tone=coilForced?'force':coilValue===true?'on':coilValue===false?'off':'na';
-   const svgEl=`<svg viewBox="0 0 ${W} ${Y+52}" style="--mw:${Math.round(W*0.9)}px" aria-label="${esc(name)}"><title>${esc(name)} · ${esc(note)}</title>${svg}</svg>`;
+   const svgEl=`<svg viewBox="0 0 ${W} ${Y+52}" style="--w:${W}px" aria-label="${esc(name)}"><title>${esc(name)} · ${esc(note)}</title>${svg}</svg>`;
    const chips=inputs.length?`<div class="swg-ladder-comments abl-cm">${inputs.map(v=>`<span title="${esc(info[v.key]||v.key)}"><b>${esc(abTag(v.key))}</b> ${esc(info[v.key]||'Logic state')}${forceSim.has(v.key)?' · <b class="force-indicator">SIM FORCE</b>':''}</span>`).join('')}</div>`:'';
    return abWrap(id,title,note+(mismatch?' · CHECK ACTUAL LOGIC PATH':''),pill,tone,coilValue===true?'':why,svgEl,chips);
  }
@@ -3623,14 +3623,39 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
      s+=`<text x="${ox}" y="${yy-21}" font-size="10.5" text-anchor="middle" font-weight="700" fill="${AB_INK}">${esc(label.split(' · ')[0])}.${nm}</text>`;
    }
    if(gate)s+=`<text x="${bx}" y="${by+bh+16}" font-size="10.5" font-weight="700" fill="${AB_FORCE}">TIMER GATE: ${esc(gate)}</text>`;
-   const svgEl=`<svg viewBox="0 0 ${W} ${by+bh+(gate?24:10)}" style="--mw:${Math.round(W*0.9)}px" role="img" aria-label="${esc(label)} timer on Ladder"><title>${esc(label)} · ${esc(note)}</title>${s}</svg>`;
+   const svgEl=`<svg viewBox="0 0 ${W} ${by+bh+(gate?24:10)}" style="--w:${W}px" role="img" aria-label="${esc(label)} timer on Ladder"><title>${esc(label)} · ${esc(note)}</title>${s}</svg>`;
    const id=label.split(' · ')[0],pill=!has?'NO DATA':tm.label==='STALE'?'STALE':done?'DN':ON?'EN · '+tm.label:'IDLE';
    return abWrap(id,'TON · '+(label.split(' · ')[1]||label),note+' · '+tm.detail,pill,!has?'na':done?'on':ON?'run':'off',gate?'TIMER GATE: '+gate:'',svgEl,'');
  }
 
- $('ladder-rungs').addEventListener('click',e=>{const h=e.target.closest('.abl-h');if(!h||!abMobile())return;const a=h.parentNode,id=a.dataset.abl;if(ablOpen.has(id))ablOpen.delete(id);else ablOpen.add(id);a.classList.toggle('abl-col');h.setAttribute('aria-expanded',String(!a.classList.contains('abl-col')))});
- $('ladder-rungs').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('abl-h')){e.preventDefault();e.target.click()}});
  (function(){const h=document.querySelector('#swg-ladder .swg-compact-head');if(h)h.innerHTML='<strong>PLC LADDER · ALL RUNGS</strong><span>Allen-Bradley style · Tag names · เส้นเขียว = มีกระแส Logic ผ่าน · Diagnostic only</span>';})();
+ /* one continuous sheet + zoom */
+ const AB_Z=[0.5,0.6,0.75,0.9,1,1.25,1.5,2];
+ let abZoom=(()=>{try{const v=localStorage.getItem('swg-ladder-zoom');if(v)return v==='fit'?'fit':+v}catch(_){}return abMobile()?0.9:'fit'})();
+ const abSecSum=[];
+ function abApplyZoom(){const el=$('ladder-rungs');if(!el)return;el.classList.toggle('abl-fit',abZoom==='fit');el.style.setProperty('--z',abZoom==='fit'?1:abZoom);
+   const l=document.getElementById('abl-zl');if(l)l.textContent=abZoom==='fit'?'Fit':Math.round(abZoom*100)+'%';try{localStorage.setItem('swg-ladder-zoom',String(abZoom))}catch(_){}}
+ (function(){const el=$('ladder-rungs');if(!el||document.getElementById('abl-tools'))return;
+   const t=document.createElement('div');t.id='abl-tools';t.className='abl-tools';
+   t.innerHTML='<div class="abl-zoom" role="group" aria-label="Zoom ladder"><button type="button" data-z="-" aria-label="Zoom out">−</button><button type="button" data-z="fit" id="abl-zl">Fit</button><button type="button" data-z="+" aria-label="Zoom in">+</button></div><div class="abl-jump" id="abl-sum"></div>';
+   el.before(t);
+   t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+     if(b.dataset.z){const cur=abZoom==='fit'?(el.clientWidth/1000):abZoom;
+       if(b.dataset.z==='fit')abZoom=abZoom==='fit'?1:'fit';
+       else{const up=b.dataset.z==='+';let nz=up?AB_Z.find(z=>z>cur+0.001):[...AB_Z].reverse().find(z=>z<cur-0.001);abZoom=nz||(up?AB_Z[AB_Z.length-1]:AB_Z[0])}
+       abApplyZoom();return}
+     if(b.dataset.sec){const target=document.getElementById('abl-sec-'+b.dataset.sec);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}});
+   abApplyZoom();})();
+ function abGroup(key,title,parts){
+   let on=0,blk=0,na=0,first='';
+   for(const m of parts){const tone=(m.match(/abl-pill ([a-z]+)/)||[])[1],id=(m.match(/data-abl="([^"]+)"/)||[])[1],why=(m.match(/<span class="abl-why">([^<]*)<\/span>/)||[])[1];
+     if(tone==='on'||tone==='run'||tone==='force')on++;else if(why)blk++;else if(tone==='na')na++;
+     if(why&&!(tone==='on'||tone==='run')&&!first)first=id+' · '+why.replace('ติดที่: ','').replace('TIMER GATE: ','').replace('ไม่มีข้อมูล: ','N/A ')}
+   const idx=abSecSum.length;abSecSum.push({title,on,blk,na,n:parts.length,first});
+   return `<div class="abl-sec" id="abl-sec-${idx}"><strong>${esc(title)}</strong><span class="abl-gc"><i class="on">ON ${on}</i>${blk?`<i class="blk">ติด ${blk}</i>`:''}${na?`<i class="na">N/A ${na}</i>`:''}<i class="all">${parts.length}</i></span>${first?`<span class="abl-gf">ติดที่ ${esc(first)}</span>`:''}</div>${parts.join('')}`;
+ }
+ function abRenderSum(){const box=document.getElementById('abl-sum');if(!box)return;
+   box.innerHTML=abSecSum.map((s,i)=>`<button type="button" data-sec="${i}" class="${s.blk?'blk':'ok'}" title="${esc(s.first||'')}"><b>${esc(s.title.split(' · ')[0])}</b> ${s.on}/${s.n}${s.blk?' · ติด '+s.blk:''}</button>`).join('');abSecSum.length=0;}
 
  function set(id,value){const e=$(id);if(e)e.textContent=value}
  const fmtMs=v=>!v?'0s':v>=60000?(v/60000).toFixed(1)+'m':v>=1000?(v/1000).toFixed(1)+'s':v+'ms';
@@ -3836,11 +3861,9 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
   rg.forEach(put);extGuardRungs(d).forEach(put);timers.forEach(put);quickRungs.forEach(put);
   const SEC=[['อุณหภูมิ · AUTO OPEN / CLOSE',['R001','T001','R002','T002','R003']],['ลม · WIND SAFETY',['R004','T009','T003','R009','R014']],['REED · AUTO RETRY',['T006','R005','T004','T005','R007','R012','R008','R010']],['SAFETY · RF GATE',['Q003','R011','R013','Q004','R016','R015','Q005','R017','R020']],['EMERGENCY',['R006','R018','T007','T008','R019']]];
   const used=new Set(['Q001','Q002']);let html='';
-  for(const[t,ids]of SEC){const parts=ids.filter(i=>byId[i]).map(i=>{used.add(i);return byId[i]});if(parts.length)html+='<div class="abl-sec">'+esc(t)+'</div>'+parts.join('')}
-  const rest=Object.keys(byId).filter(i=>!used.has(i));if(rest.length)html+='<div class="abl-sec">OTHER</div>'+rest.map(i=>byId[i]).join('');
-  const sx={};ladderEl.querySelectorAll('.abl-rung').forEach(r=>{const q=r.querySelector('.abl-s');if(q)sx[r.dataset.abl]=q.scrollLeft});
-  ladderEl.innerHTML=html;
-  ladderEl.querySelectorAll('.abl-rung').forEach(r=>{const q=r.querySelector('.abl-s');if(q&&sx[r.dataset.abl])q.scrollLeft=sx[r.dataset.abl]});
+  for(const[t,ids]of SEC){const parts=ids.filter(i=>byId[i]).map(i=>{used.add(i);return byId[i]});if(parts.length)html+=abGroup(t,t,parts)}
+  const rest=Object.keys(byId).filter(i=>!used.has(i));if(rest.length)html+=abGroup('OTHER','OTHER',rest.map(i=>byId[i]));
+  const sxl=ladderEl.scrollLeft;ladderEl.innerHTML=html;ladderEl.scrollLeft=sxl;abRenderSum();
   const advEl=$('ladder-advanced-rungs');if(advEl)advEl.innerHTML='';
   const names=[['temp_open','T001 · TEMP OPEN','High temp delay while CLOSED'],
    ['temp_close','T002 · TEMP CLOSE','Low temp delay while OPEN'],
@@ -4526,31 +4549,41 @@ if(ov&&!q('swgxStrip')){
 
 </script>
 <style id="swg-ab-ladder-css">
-#swg-ladder #ladder-rungs{display:block!important;overflow:visible!important;border:0!important;background:none!important;padding:0!important;box-shadow:none!important;max-width:100%!important;min-width:0!important}
+#swg-ladder #ladder-rungs{display:block!important;overflow-x:auto!important;overflow-y:visible!important;border:1px solid #cfdae6!important;border-radius:0 0 14px 14px!important;background:#fff!important;padding:0!important;box-shadow:none!important;max-width:100%!important;min-width:0!important;-webkit-overflow-scrolling:touch}
 #swg-ladder .swg-mobile-rungs,#swg-ladder #swg-show-full-ladder,#swg-ladder .ladder-inline-hint,#swg-ladder #swg-ladder-advanced{display:none!important}
-#swg-ladder .abl-sec{font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.04em;color:#3b5166;margin:16px 2px 6px}
-#swg-ladder .abl-rung{background:#fff;border:1px solid #dbe3ec;border-radius:12px;margin:0 0 8px;overflow:hidden;min-width:0!important;padding:0!important}
-#swg-ladder .abl-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:8px 12px 2px}
+#swg-ladder .abl-sec{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;background:#eef3f8;border-bottom:1px solid #dbe3ec;padding:8px 12px;position:sticky;left:0;width:max-content;min-width:100%;scroll-margin-top:70px}
+#swg-ladder .abl-sec>strong{font:800 12.5px system-ui,sans-serif;letter-spacing:.03em;color:#14202e}
+#swg-ladder .abl-rung{background:#fff;border:0;border-bottom:1px solid #e6ebf1;border-radius:0;margin:0;min-width:0!important;padding:0!important;width:max-content;min-width:100%!important}
+#swg-ladder .abl-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:8px 12px 2px;position:sticky;left:0;max-width:min(100%,calc(100vw - 40px));box-sizing:border-box}
 #swg-ladder .abl-h>b{font:700 11.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:#14202e;color:#fff;border-radius:5px;padding:2px 7px;order:1}
 #swg-ladder .abl-h>strong{font-size:13.5px;color:#14202e;order:2}
 #swg-ladder .abl-note{flex-basis:100%;font-size:11.5px;color:#5d6b7c;order:6}
 #swg-ladder .abl-why{flex-basis:100%;font-size:11.5px;color:#a3530a;font-weight:700;order:7}
 #swg-ladder .abl-pill{margin-left:auto;font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;border-radius:20px;padding:2px 9px;white-space:nowrap;font-style:normal;background:#eef1f4;color:#5d6b7c;order:3}
 #swg-ladder .abl-pill.on{background:#dcf7e6;color:#167a3e}#swg-ladder .abl-pill.run{background:#fff3d6;color:#8a5a00}#swg-ladder .abl-pill.force{background:#ffe2b3;color:#8a4a00}#swg-ladder .abl-pill.na{background:#f3f4f6;color:#8796a5}
-#swg-ladder .abl-s{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 4px 4px}
-#swg-ladder .abl-s svg{display:block;width:100%!important;height:auto!important;max-width:none!important;min-width:0!important}
-@media(max-width:900px){#swg-ladder .abl-s svg{min-width:var(--mw)!important}}
+#swg-ladder .abl-s{overflow:visible;padding:0 4px 4px}
+#swg-ladder .abl-s svg{display:block;width:calc(var(--w) * var(--z,1))!important;height:auto!important;max-width:none!important;min-width:0!important}
+#swg-ladder #ladder-rungs.abl-fit .abl-s svg{width:100%!important}
+#swg-ladder #ladder-rungs.abl-fit .abl-rung,#swg-ladder #ladder-rungs.abl-fit .abl-sec{width:auto}
 #swg-ladder .abl-s svg text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 #swg-ladder .abl-cm{padding:0 12px 8px!important;margin:0!important}
 #swg-ladder .abl-rung .ladder-contact{cursor:pointer}
 #swg-ladder .abl-rung .ladder-contact.selected .abl-hit{stroke:#0a6fd6;stroke-width:2;stroke-dasharray:3 2}
 @media(max-width:700px){
- #swg-ladder .abl-h{cursor:pointer;padding-bottom:8px}
- #swg-ladder .abl-h::after{content:'▾';order:4;color:#5d6b7c;font-size:13px}
- #swg-ladder .abl-rung:not(.abl-col) .abl-h::after{content:'▴'}
- #swg-ladder .abl-col .abl-s,#swg-ladder .abl-col .abl-note,#swg-ladder .abl-cm{display:none!important}
- #swg-ladder .abl-s::after{content:'← เลื่อนดูทั้ง Rung →';display:block;text-align:center;font-size:11px;color:#8796a5;padding:2px 0 4px;position:sticky;left:0;width:100vw;max-width:calc(100vw - 48px)}
+ #swg-ladder .abl-cm{display:none!important}
 }
+#swg-ladder .abl-gc{display:flex;gap:5px;flex-wrap:wrap}
+#swg-ladder .abl-gc i{font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;font-style:normal;border-radius:20px;padding:2px 8px;background:#e3e9f0;color:#5d6b7c}
+#swg-ladder .abl-gc i.on{background:#dcf7e6;color:#167a3e}#swg-ladder .abl-gc i.blk{background:#fdebd3;color:#a3530a}#swg-ladder .abl-gc i.na{background:#f3f4f6;color:#8796a5}
+#swg-ladder .abl-gf{font-size:12px;color:#a3530a;font-weight:700}
+#swg-ladder .abl-tools{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#14202e;border-radius:14px 14px 0 0;padding:8px 10px;margin-top:6px}
+#swg-ladder .abl-zoom{display:inline-flex;background:#243243;border-radius:10px;padding:3px;gap:2px}
+#swg-ladder .abl-zoom button{border:0!important;background:transparent!important;color:#e8eef6!important;min-width:44px!important;min-height:36px!important;padding:0 10px!important;border-radius:8px!important;font:800 16px system-ui,sans-serif!important;box-shadow:none!important;width:auto!important}
+#swg-ladder .abl-zoom button#abl-zl{font-size:12.5px!important;min-width:56px!important;background:#fff!important;color:#14202e!important}
+#swg-ladder .abl-jump{display:flex;gap:5px;flex-wrap:wrap}
+#swg-ladder .abl-jump button{border:0!important;border-radius:20px!important;padding:4px 10px!important;min-height:30px!important;font:700 11.5px system-ui,sans-serif!important;background:#dcf7e6!important;color:#167a3e!important;box-shadow:none!important;width:auto!important}
+#swg-ladder .abl-jump button.blk{background:#fdebd3!important;color:#a3530a!important}
+@media(max-width:700px){#swg-ladder .abl-jump button{font-size:11px!important;padding:3px 8px!important}}
 </style>
 </body></html>
 
