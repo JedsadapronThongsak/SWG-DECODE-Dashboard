@@ -229,6 +229,43 @@ section[data-page="settings"] .mini{color:#3c6078!important}
 #swgRh21Operations .rh22-period-note[data-state="unavailable"]{color:#ff9a9a}
 @media(max-width:600px){#swgRh21Operations .rh22-pill{flex:1 1 calc(50% - 5px);font-size:12px}#swgRh21Operations .rh22-custom label{flex:1 1 100%}#swgRh21Operations #rh22-apply-custom{width:100%}}
 </style>
+
+<style id="swg-rh24-wifi-simple-advanced-css">
+/* RH24 Wi-Fi readability patch -- scoped ONLY to Cloud Settings / Multi-WiFi */
+#swgWifiSection .swg-wifi-legend{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+#swgWifiSection .swg-wifi-tag{display:inline-block;padding:5px 9px;font-size:11.5px;font-weight:750;border-radius:999px;line-height:1.4}
+#swgWifiSection .swg-wifi-tag.required{color:#155c91;background:#e5f2ff;border:1px solid #b9d9f4}
+#swgWifiSection .swg-wifi-tag.optional{color:#47617d;background:#f0f4f8;border:1px solid #dbe4ec}
+#swgWifiSection .swg-wifi-tag.advanced{color:#7a5719;background:#fff6e7;border:1px solid #f0d8b6}
+#swgWifiSection .swg-wifi-live{border:1px solid #c9d9e7;background:#f3f8fc;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;margin:8px 0 16px;color:#173d58}
+#swgWifiSection .swg-wifi-live-title{font-size:11.5px;color:#506c83;font-weight:750;letter-spacing:.03em}
+#swgWifiSection .swg-wifi-live strong{font-size:15px;overflow-wrap:anywhere;color:#17496e}
+#swgWifiSection .swg-wifi-live small{font-size:12px;line-height:1.55;color:#557086}
+#swgWifiSection .swg-wifi-subhead{font-size:16px;font-weight:800;color:#173e5c;margin:17px 0 4px}
+#swgWifiSection .swg-wifi-note{margin:3px 0 8px;color:#4e6b82;line-height:1.6;font-size:12.5px}
+#swgWifiSection .swg-wifi-select-label{font-weight:750;color:#204b68;margin:7px 0}
+#swgWifiSection .swg-wifi-separator{margin:17px 0;border:0;border-top:1px solid #dce7ee}
+#swgWifiSection .swg-wifi-tier{box-sizing:border-box;grid-column:1/-1!important;border:1px solid #dbe7f0;border-radius:14px;padding:11px;background:#fff;min-width:0;max-width:100%}
+#swgWifiSection .swg-wifi-tier.swg-wifi-tier-required{background:#f8fbff;border-color:#c9dff2}
+#swgWifiSection .swg-wifi-tier>summary{padding:9px 27px 9px 2px!important;font-size:14px!important;font-weight:800;color:#254c67!important;list-style:none;min-height:34px}
+#swgWifiSection .swg-wifi-tier>summary::after{right:4px}
+#swgWifiSection .swg-wifi-tier-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800;color:#204d72;margin-bottom:8px;font-size:14px}
+#swgWifiSection .swg-wifi-tier-head span:last-child{font-size:11px;font-weight:650;color:#53738e}
+#swgWifiSection .swg-wifi-tier-sub{font-size:12px;line-height:1.55;color:#4c687d;margin:0 0 9px}
+#swgWifiSection .swg-wifi-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-width:0}
+#swgWifiSection .swg-wifi-fields>.cloud-config-field{min-width:0}
+#swgWifiSection .swg-wifi-field-hint{color:#526f84;font-size:11px;line-height:1.5;font-weight:500}
+#swgWifiSection .swg-wifi-field-level{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-left:7px;color:#256b9b}
+#swgWifiSection .swg-wifi-tier-optional .swg-wifi-field-level{color:#56738b}
+#swgWifiSection .swg-wifi-tier-advanced .swg-wifi-field-level{color:#926423}
+#swgWifiSection .swg-wifi-error{border:1px solid #e9b5b5;background:#fff2f2;border-radius:10px;padding:11px 12px;font-size:12.5px;color:#9a2937!important;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+#swgWifiSection .swg-wifi-password{border:1px solid #d5e5ef;background:#f4f9fd;border-radius:10px;padding:9px 11px;font-size:12px;color:#3c5e76;line-height:1.5}
+#swgWifiSection .swg-wifi-invalid{border-color:#c83445!important;box-shadow:0 0 0 2px #f8c5ca!important}
+#swgWifiSection .swg-wifi-profile-empty{color:#8d5a16}
+#swgWifiSection .swg-wifi-profile-okay{color:#17674d}
+#swgWifiSection code{font-size:.94em;overflow-wrap:anywhere}
+@media(max-width:700px){#swgWifiSection .swg-wifi-fields{grid-template-columns:minmax(0,1fr)}#swgWifiSection .swg-wifi-tier{padding:10px}#swgWifiSection .swg-wifi-legend{gap:5px}}
+</style>
 </head><body>
 <meta name="theme-color" content="#0b1728"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SWG HMI"><meta name="format-detection" content="telephone=no"><link rel="apple-touch-icon" href="data:image/png;base64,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">
 <title>SWG-DECODE RH24 Voltage Only | XPENG G6 · Cloud HMI v2.9.16 RF08-DIAG18 T009 · LIVE VERIFIED DISPLAY</title>
@@ -715,17 +752,25 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 <details><summary>5. Google Sheets / Batch Upload</summary><p class="help">เลือกประเภทข้อมูลและช่วงเวลาที่ส่งขึ้น Google Sheets; Token เดิมจะไม่ถูกแสดงกลับมาที่ Browser</p><div id="cfg_sheets" class="cloud-grid"></div><div class="cloud-actions"><button id="read_sheets">อ่านค่า</button><button id="discard_sheets" class="ghost">ยกเลิกแก้ไข</button><button id="save_sheets" class="primary">บันทึก Google Sheets</button></div></details>
 <details><summary>6. Network / AP / HiveMQ (ขั้นสูง)</summary><p class="help">⚠ การเปลี่ยน SSID, Host, Port, Device ID, Username หรือรหัสผ่านจะมีผลหลัง Restart; หากตั้งผิดอาจต้องกลับไปกู้ผ่าน AP. การแก้สิทธิ์สำคัญต้องใช้ Admin Key</p><div id="cfg_network" class="cloud-grid"></div><div class="cloud-actions"><button id="read_network">อ่านค่า</button><button id="discard_network" class="ghost">ยกเลิกแก้ไข</button><button id="save_network" class="primary">บันทึก Network (ขั้นสูง)</button></div></details>
 </div>
-<details><summary>7. Multi-WiFi Manager · Pocket + Home 1–10</summary>
-<p class="help">อ่าน/บันทึก Parameter จาก ESP32 ผ่าน MQTT Config ACL / Admin Key โดยตรง · ข้อมูลจริงอยู่ใน NVS เดียวกับ Local AP <code>/wifi-profiles</code> · SSID ต้องเป็น 2.4 GHz · Password เดิมไม่ถูกส่งกลับมา</p>
-<div class="cloud-actions"><button type="button" id="swgWifiReadGlobal" class="primary">อ่านค่าระบบ Wi-Fi</button></div>
+<details id="swgWifiSection"><summary>7. Multi-WiFi · Simple Setup / Advanced (Pocket + Home 1–10)</summary>
+<p class="help"><strong>UI Build: RH24-WIFI-SIMPLE-20261217</strong> · ตั้งค่าเฉพาะรายการที่จำเป็นก่อน: <strong>Required</strong> สำหรับเชื่อมต่อ · <strong>Optional</strong> ปรับเมื่อจำเป็น · <strong>Advanced</strong> คงค่าจาก Firmware ถ้าไม่ต้องการเปลี่ยน · แสดงสถานะจาก ESP32 จริง ไม่สร้างผล Connected สมมติ</p>
+<div class="swg-wifi-legend" aria-label="Parameter levels"><span class="swg-wifi-tag required">Required · ต้องตั้ง</span><span class="swg-wifi-tag optional">Optional · ไม่จำเป็น</span><span class="swg-wifi-tag advanced">Advanced · ค่าขั้นสูง</span></div>
+<div class="swg-wifi-live" role="status" aria-live="polite"><div class="swg-wifi-live-title">สถานะ Wi-Fi จาก ESP32</div><strong id="swgWifiLiveStatus">รอข้อมูลจริงจาก /health</strong><small id="swgWifiLiveDetail">สถานะจะอัปเดตเมื่อเชื่อมต่อ MQTT และได้รับ Health จากอุปกรณ์</small></div>
+<p class="swg-wifi-error" id="swgWifiValidation" role="alert" aria-live="assertive" hidden></p>
+<div class="cloud-actions"><button type="button" id="swgWifiReadGlobal" class="primary">① อ่านค่า Global + Profile ที่เลือก</button></div>
+<h3 class="swg-wifi-subhead">Global · ระบบสลับ Wi-Fi</h3>
+<p class="swg-wifi-note">เปิด Multi-WiFi และ Auto Roaming หากต้องการสลับ Pocket/Home อัตโนมัติ · ไม่ต้องปรับ Advanced เพื่อเริ่มใช้งาน</p>
 <div id="cfg_wifi_manager" class="cloud-grid"></div>
-<div class="cloud-actions"><button type="button" id="read_wifi_manager">อ่านค่าทั้งหมวด</button><button type="button" id="save_wifi_manager" class="primary">บันทึก Global Settings</button></div>
-<p class="mini" id="swgWifiConnectionText">สถานะ Profile: รอข้อมูลจาก ESP32</p>
-<label for="swgWifiProfileSelect">เลือก Profile ที่จะแก้ไขแยกอิสระ</label>
+<div class="cloud-actions"><button type="button" id="read_wifi_manager">อ่านค่า Global</button><button type="button" id="save_wifi_manager" class="primary">บันทึก Global · รอ ACK</button></div>
+<p class="mini" id="swgWifiConnectionText">สถานะการอ่าน Global: ยังไม่อ่านค่าจาก ESP32</p>
+<hr class="swg-wifi-separator">
+<h3 class="swg-wifi-subhead">Profile · เครือข่ายที่ต้องการเชื่อม</h3>
+<label class="swg-wifi-select-label" for="swgWifiProfileSelect">เลือก Pocket Wi-Fi หรือ Home Wi-Fi</label>
 <select id="swgWifiProfileSelect"><option value="0">Pocket Wi-Fi</option><option value="1">Home Wi-Fi 1</option><option value="2">Home Wi-Fi 2</option><option value="3">Home Wi-Fi 3</option><option value="4">Home Wi-Fi 4</option><option value="5">Home Wi-Fi 5</option><option value="6">Home Wi-Fi 6</option><option value="7">Home Wi-Fi 7</option><option value="8">Home Wi-Fi 8</option><option value="9">Home Wi-Fi 9</option><option value="10">Home Wi-Fi 10</option></select>
 <div id="swgWifiProfilePanels">
 <div id="swgWifiPanel0" ><div id="cfg_wifi_p0" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p0">อ่าน Profile 0</button><button type="button" id="save_wifi_p0" class="primary">บันทึก Profile 0</button></div></div><div id="swgWifiPanel1" hidden><div id="cfg_wifi_p1" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p1">อ่าน Profile 1</button><button type="button" id="save_wifi_p1" class="primary">บันทึก Profile 1</button></div></div><div id="swgWifiPanel2" hidden><div id="cfg_wifi_p2" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p2">อ่าน Profile 2</button><button type="button" id="save_wifi_p2" class="primary">บันทึก Profile 2</button></div></div><div id="swgWifiPanel3" hidden><div id="cfg_wifi_p3" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p3">อ่าน Profile 3</button><button type="button" id="save_wifi_p3" class="primary">บันทึก Profile 3</button></div></div><div id="swgWifiPanel4" hidden><div id="cfg_wifi_p4" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p4">อ่าน Profile 4</button><button type="button" id="save_wifi_p4" class="primary">บันทึก Profile 4</button></div></div><div id="swgWifiPanel5" hidden><div id="cfg_wifi_p5" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p5">อ่าน Profile 5</button><button type="button" id="save_wifi_p5" class="primary">บันทึก Profile 5</button></div></div><div id="swgWifiPanel6" hidden><div id="cfg_wifi_p6" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p6">อ่าน Profile 6</button><button type="button" id="save_wifi_p6" class="primary">บันทึก Profile 6</button></div></div><div id="swgWifiPanel7" hidden><div id="cfg_wifi_p7" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p7">อ่าน Profile 7</button><button type="button" id="save_wifi_p7" class="primary">บันทึก Profile 7</button></div></div><div id="swgWifiPanel8" hidden><div id="cfg_wifi_p8" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p8">อ่าน Profile 8</button><button type="button" id="save_wifi_p8" class="primary">บันทึก Profile 8</button></div></div><div id="swgWifiPanel9" hidden><div id="cfg_wifi_p9" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p9">อ่าน Profile 9</button><button type="button" id="save_wifi_p9" class="primary">บันทึก Profile 9</button></div></div><div id="swgWifiPanel10" hidden><div id="cfg_wifi_p10" class="cloud-grid"></div><div class="cloud-actions"><button type="button" id="read_wifi_p10">อ่าน Profile 10</button><button type="button" id="save_wifi_p10" class="primary">บันทึก Profile 10</button></div></div></div>
-<p class="mini">Password: เว้นว่างเพื่อคงรหัสเดิม, CLEAR เพื่อล้างรหัส · Cloud บันทึกทีละ Parameter และรอ ACK · หากเปลี่ยน Profile ที่กำลังเชื่อมต่อ อาจเกิดการตัด Cloud ชั่วคราว; Local AP ใช้กู้คืนได้</p>
+<p class="swg-wifi-password" id="swgWifiPasswordState" role="status" aria-live="polite">Password: ต้องอ่าน Profile จาก ESP32 ก่อนทราบว่ามีรหัสที่บันทึกไว้หรือไม่</p>
+<p class="mini">Password: เว้นว่าง = คงรหัสเดิมที่ ESP32 มีอยู่; <code>CLEAR</code> = ลบรหัส (สำหรับ Open Wi-Fi เท่านั้น) · การกด Save เป็นการ <strong>บันทึกการตั้งค่า</strong> ไม่ใช่การยืนยันว่าเชื่อมต่อได้แล้ว · Cloud บันทึกทีละ Parameter และรอ ACK · หาก Network หลุดให้เข้าผ่าน Local AP <code>192.168.4.1/wifi-profiles</code></p>
 </details>
 
 <details><summary>8. RF Priority Mode · RF ก่อน งานข้อมูลทีหลัง</summary>
@@ -1429,6 +1474,120 @@ function cloudFieldCurrent(field,node){
   if(field[2]==='time'){const p=node.value.split(':');return p.length===2?(Number(p[0])*60+Number(p[1])):'';}
   return node.value;
 }
+// RH24 UI-only: preserve the same firmware keys and /cfg/get, /cfg/set protocol.
+const SWG_WIFI_HINTS={
+ ssid:'ชื่อ Wi-Fi 2.4 GHz (สูงสุด 32 bytes) · ต้องตรงตัวพิมพ์เล็ก/ใหญ่',
+ password:'WPA2: กรอก 8–63 bytes เมื่อยังไม่มีรหัสหรือเปลี่ยน SSID · เว้นว่างใช้รหัสเดิม · CLEAR ลบรหัสสำหรับ Open network',
+ enable:'เปิดให้ Profile นี้เป็นตัวเลือกของ Wi-Fi Manager',
+ auto_connect:'เปิดหากต้องการเชื่อมกับ Profile นี้อัตโนมัติ',
+ label:'ชื่อเรียกบน Dashboard เท่านั้น (สูงสุด 32 bytes)',
+ priority:'1 สูงสุด / 11 ต่ำสุด · มีผลตาม Connection Policy',
+ min_rssi:'ถ้าสัญญาณต่ำกว่าเกณฑ์ จะไม่นำ Profile มาเลือก',
+ bssid:'ปล่อยว่างเพื่อไม่ล็อก Access Point · MAC เช่น AA:BB:CC:DD:EE:FF',
+ auto_roaming:'หากเปิด ระบบจะพิจารณาสลับ Profile อัตโนมัติตาม Policy',
+ connectivity_check:'ตรวจการใช้งาน DNS/Internet เพิ่มเติม · ไม่จำเป็นต่อการเชื่อม Wi-Fi',
+ prefer_home:'ใช้ร่วมกับ HOME_FIRST · คงค่าเดิมได้',
+ policy:'HOME_FIRST / BEST_SIGNAL / CUSTOM_PRIORITY',
+ scan_connected:'ระยะเวลาสแกนเมื่อเชื่อมแล้ว (30–900 วินาที)',
+ scan_disconnected:'ระยะเวลาสแกนเมื่อหลุด (10–300 วินาที)',
+ connect_timeout:'Timeout ระหว่างเชื่อมต่อ (5–45 วินาที)',
+ max_attempts:'จำนวนครั้งที่ลองเชื่อม (1–5)',
+ retry_backoff:'ระยะพักระหว่างการลองใหม่ (5–300 วินาที)',
+ rssi_hysteresis:'ระยะต่าง RSSI ก่อนย้ายเครือข่าย (3–20 dB)',
+ candidate_stable:'เครือข่ายใหม่ต้องนิ่งก่อนเลือก (5–120 วินาที)',
+ min_hold:'ระยะขั้นต่ำก่อนย้ายเครือข่าย (30–1800 วินาที)',
+ failback_timeout:'รอ Internet ก่อน Failback (30–300 วินาที)'
+};
+function swgWifiIsProfile(group){return /^wifi_p(?:[0-9]|10)$/.test(group)}
+function swgWifiTierFor(group,key){
+ if(swgWifiIsProfile(group))return ['ssid','password','enable','auto_connect'].includes(key)?'required':key==='label'?'optional':'advanced';
+ return ['enable','auto_roaming'].includes(key)?'required':key==='connectivity_check'?'optional':'advanced';
+}
+function swgWifiOrganizeForm(group,parent){
+ const profile=swgWifiIsProfile(group);
+ const map={};for(const row of parent.querySelectorAll(':scope > .cloud-config-field'))map[row.querySelector('[data-config-key]')?.dataset.configKey]=row;
+ const groups={};
+ const titles={required:'Required · ใช้งานประจำ',optional:'Optional · เพิ่มเติมเมื่อจำเป็น',advanced:'Advanced · คงค่า Firmware เดิมได้'};
+ for(const tier of ['required','optional','advanced']){
+   const wrap=document.createElement(tier==='required'?'div':'details');
+   wrap.className='swg-wifi-tier swg-wifi-tier-'+tier;
+   if(tier==='required'){
+     const head=document.createElement('div');head.className='swg-wifi-tier-head';
+     const a=document.createElement('span');a.textContent=titles[tier];const b=document.createElement('span');b.textContent='ตั้งค่าเท่าที่จำเป็น';head.append(a,b);wrap.append(head);
+   }else{const sm=document.createElement('summary');sm.textContent=titles[tier]+' · กดเพื่อแสดง';wrap.append(sm);}
+   if(tier==='advanced'){
+     const tip=document.createElement('p');tip.className='swg-wifi-tier-sub';tip.textContent='ค่าเดิมจาก ESP32 จะถูกเก็บไว้จนกว่าจะตั้งใจเปลี่ยนและกด Save';wrap.append(tip);
+   }
+   const content=document.createElement('div');content.className='swg-wifi-fields';wrap.append(content);
+   groups[tier]=content;parent.append(wrap);
+ }
+ for(const def of CLOUD_FIELDS[group]){
+   const key=def[0],row=map[key];if(!row)continue;
+   const tier=swgWifiTierFor(group,key);
+   const title=row.querySelector('span');
+   if(title){const chip=document.createElement('em');chip.className='swg-wifi-field-level';chip.textContent=tier==='required'?'Required':tier==='optional'?'Optional':'Advanced';title.append(chip);}
+   const hint=document.createElement('small');hint.className='swg-wifi-field-hint';hint.textContent=SWG_WIFI_HINTS[key]||'ไม่จำเป็นต้องเปลี่ยนค่าเดิม';row.append(hint);
+   const inp=cloudInputs[group][key];
+   if(inp && key==='ssid' && profile){inp.maxLength=32;inp.placeholder='เช่น TP-Link_38CE';}
+   if(inp && key==='password' && profile){inp.maxLength=63;inp.placeholder='เว้นว่าง = คงรหัสที่บันทึกไว้';}
+   if(inp && key==='label' && profile)inp.maxLength=32;
+   if(inp && key==='bssid' && profile)inp.placeholder='Optional · AA:BB:CC:DD:EE:FF';
+   groups[tier].append(row);
+ }
+}
+function swgWifiError(msg,input){
+ const e=el('swgWifiValidation');if(e){e.hidden=false;e.textContent=msg;}
+ if(input){input.classList.add('swg-wifi-invalid');input.setAttribute('aria-invalid','true');const details=input.closest('details');if(details)details.open=true;try{input.focus({preventScroll:false})}catch(_){}}
+ cloudLogStatus('Wi-Fi validation: '+msg);return false;
+}
+function swgWifiClearError(group){
+ const e=el('swgWifiValidation');if(e){e.hidden=true;e.textContent='';}
+ const root=el('cfg_'+group);if(root)root.querySelectorAll('.swg-wifi-invalid').forEach(node=>{node.classList.remove('swg-wifi-invalid');node.removeAttribute('aria-invalid')});
+}
+function swgWifiBytes(value){return new TextEncoder().encode(String(value)).length;}
+function swgWifiValidateGroup(group,previous){
+ if(group!=='wifi_manager' && !swgWifiIsProfile(group))return true;
+ swgWifiClearError(group);
+ const f=cloudInputs[group];if(!f)return swgWifiError('ไม่พบฟอร์ม Wi-Fi · โหลดหน้าใหม่');
+ const profile=swgWifiIsProfile(group);
+ if(profile){
+   const ssid=f.ssid.value.trim(),pass=f.password.value;
+   const enabled=f.enable.checked;
+   if(enabled && !ssid)return swgWifiError('Required: กรอก SSID ก่อนเปิดใช้ Profile',f.ssid);
+   if(ssid && (swgWifiBytes(ssid)>32 || /[\x00-\x1F\x7F]/.test(ssid)))return swgWifiError('SSID ต้องมีความยาวไม่เกิน 32 bytes และห้ามมี Control Character',f.ssid);
+   if(ssid==='CLEAR')return swgWifiError('SSID เป็นคำสั่งพิเศษ CLEAR ของ Firmware · กรุณาใช้ชื่ออื่น',f.ssid);
+   if(swgWifiBytes(f.label.value)>32 || /[\x00-\x1F\x7F]/.test(f.label.value))return swgWifiError('Profile Label ต้องไม่เกิน 32 bytes และไม่มี Control Character',f.label);
+   const previousSsid=String(previous?.ssid||'');
+   const changedSsid=ssid!==previousSsid;
+   const hasSaved=previous?.password_configured===true;
+   if(pass && pass!=='CLEAR' && (swgWifiBytes(pass)<8||swgWifiBytes(pass)>63||/[\x00-\x1F\x7F]/.test(pass)))return swgWifiError('WPA2 Password ต้องยาว 8–63 bytes และไม่มี Control Character',f.password);
+   if(pass==='CLEAR' && !confirm('CLEAR จะลบรหัส Wi-Fi ที่บันทึกไว้ · ใช้ได้เฉพาะเครือข่าย Open เท่านั้น · ยืนยันลบรหัส?'))return false;
+   if(enabled && pass==='' && !hasSaved)return swgWifiError('Required: Profile นี้ยังไม่มีรหัส Wi-Fi บันทึกไว้ · ใส่รหัส WPA2 หรือพิมพ์ CLEAR เมื่อเป็นเครือข่าย Open',f.password);
+   if(enabled && changedSsid && pass==='')return swgWifiError('SSID เปลี่ยนแล้ว: กรุณากรอกรหัสของเครือข่ายใหม่อีกครั้ง (หรือ CLEAR สำหรับ Open Wi-Fi)',f.password);
+   const bssid=f.bssid.value.trim();
+   if(bssid && bssid!=='CLEAR'&&!/^(?:[a-fA-F0-9]{2}:){5}[a-fA-F0-9]{2}$/.test(bssid))return swgWifiError('BSSID ต้องอยู่ในรูป AA:BB:CC:DD:EE:FF หรือเว้นว่าง หรือ CLEAR',f.bssid);
+ }
+ for(const def of CLOUD_FIELDS[group]){
+   if(def[2]!=='number')continue;
+   const node=f[def[0]],val=node?.value?.trim()??'';
+   if(val===''||!Number.isInteger(Number(val))||Number(val)<def[3]||Number(val)>def[4])
+     return swgWifiError('ค่าต้องเป็นจำนวนเต็ม '+def[3]+'–'+def[4]+': '+def[1],node);
+ }
+ return true;
+}
+function swgWifiDisplayProfileStatus(group,values){
+ if(!swgWifiIsProfile(group))return;
+ if(Number(el('swgWifiProfileSelect')?.value)!==Number(group.slice(6)))return;
+ const n=el('swgWifiPasswordState');if(!n)return;
+ n.textContent='Credential Status จาก ESP32: '+(values.password_configured===true?'มีรหัสผ่านบันทึกไว้ (ไม่แสดงค่ารหัส)':'ยังไม่มีรหัสผ่านบันทึกไว้ · ต้องกรอกเมื่อใช้ WPA2');
+ n.className='swg-wifi-password '+(values.password_configured===true?'swg-wifi-profile-okay':'swg-wifi-profile-empty');
+}
+function swgWifiStatusFromHealth(h){
+ const text=el('swgWifiLiveStatus'),info=el('swgWifiLiveDetail');if(!text||!info||h?.wifi_connected===undefined)return;
+ const ix=Number(h.wifi_profile);const label=Number.isInteger(ix)&&ix>=0&&ix<=10?(ix===0?'Pocket Wi-Fi':'Home Wi-Fi '+ix):'Profile ยังไม่ระบุ';
+ text.textContent=h.wifi_connected===true?'CONNECTED · '+label:'NOT CONNECTED';
+ info.textContent='Health จาก ESP32 เวลา '+new Date().toLocaleTimeString('th-TH')+' · Wi-Fi Scan: '+(h.wifi_scan_running===true?'RUNNING':'IDLE')+' · RSSI: '+(Number.isFinite(Number(h.wifi_rssi))?h.wifi_rssi+' dBm':'--');
+}
 function cloudRenderForm(group){
   const parent=el('cfg_'+group);parent.replaceChildren();cloudInputs[group]={};
   for(const def of CLOUD_FIELDS[group]){
@@ -1460,6 +1619,7 @@ function cloudRenderForm(group){
     }
     input.dataset.configKey=key;line.append(input);parent.append(line);cloudInputs[group][key]=input;
   }
+  if(group==='wifi_manager'||swgWifiIsProfile(group))swgWifiOrganizeForm(group,parent);
 }
 for(const g of Object.keys(CLOUD_FIELDS))cloudRenderForm(g);
 function cloudApplyState(group,values){
@@ -1492,7 +1652,8 @@ function cloudApplyState(group,values){
     el('cfgArmed').textContent=(values.cloud_config_enabled===true?'CLOUD SETTINGS ENABLED':'CLOUD NOT ARMED: ADMIN KEY REQUIRED')+
      ' · '+(values.cloud_emergency_enabled===true?'EMERGENCY BENCH RF PERMISSION ENABLED':'EMERGENCY CLOUD OFF');
   }
-  if(group==='wifi_manager'){const n=el('swgWifiConnectionText');if(n)n.textContent='Global configuration confirmed by ESP32 · Profile status: read /api/status on Local AP';}
+  if(group==='wifi_manager'){const n=el('swgWifiConnectionText');if(n)n.textContent='อ่านการตั้งค่า Global จาก ESP32 แล้ว · ผลการเชื่อมต่อจริงให้ดูสถานะ /health ด้านบน';}
+  if(swgWifiIsProfile(group))swgWifiDisplayProfileStatus(group,cloudState[group]);
   if(group==='control'){
     if(values.mode)el('mode').textContent=values.mode;
     if(values.safety_reason)el('safety').textContent=values.safety_reason;
@@ -1507,6 +1668,8 @@ async function cloudRead(group='all'){
 async function cloudSave(group){
   const start=cloudState[group];if(!start){cloudLogStatus('READ '+group+' first');return}
   if(!cloudConnected()){cloudLogStatus('Connect to HiveMQ first');return}
+  // Validate the WHOLE Wi-Fi form before sending ANY of its per-key MQTT writes.
+  if((group==='wifi_manager'||swgWifiIsProfile(group))&&!swgWifiValidateGroup(group,start))return;
   const button=el('save_'+group);button.disabled=true;cloudSaving[group]=true;
   let saved=0,staged=0;
   try{
@@ -1551,7 +1714,7 @@ async function cloudSave(group){
       if(type==='secret')node.value='';
       start[key]=value;
     }
-    cloudLogStatus('ESP32 confirmed '+saved+' settings; '+staged+' staged until reboot.');
+    cloudLogStatus('ESP32 confirmed '+saved+' settings; '+staged+' staged until reboot.'+(group==='wifi_manager'||swgWifiIsProfile(group)?' Wi-Fi profile SAVED, NOT a connection test.':''));
     await cloudRead(group);
   }catch(e){cloudLogStatus('SAVE STOPPED: '+e.message)}finally{cloudSaving[group]=false;button.disabled=false;if(cloudState[group])cloudApplyState(group,cloudState[group])}
 }
@@ -1563,9 +1726,12 @@ for(const group of Object.keys(CLOUD_FIELDS)){
 // Wi-Fi manager: one active editable Profile at a time; all groups have equal MQTT read/write.
 const swgWifiSel=el('swgWifiProfileSelect');
 if(swgWifiSel){
- swgWifiSel.addEventListener('change',()=>{
-   for(let i=0;i<11;i++)el('swgWifiPanel'+i).hidden=i!==Number(swgWifiSel.value);
-   const group='wifi_p'+swgWifiSel.value;
+  swgWifiSel.addEventListener('change',()=>{
+    for(let i=0;i<11;i++)el('swgWifiPanel'+i).hidden=i!==Number(swgWifiSel.value);
+    const group='wifi_p'+swgWifiSel.value;
+    swgWifiClearError(group);
+    if(cloudState[group])swgWifiDisplayProfileStatus(group,cloudState[group]);
+    else {const ps=el('swgWifiPasswordState');if(ps){ps.textContent='Password: รออ่านค่าของ Profile นี้จาก ESP32';ps.className='swg-wifi-password';}}
    if(cloudConnected())cloudRead(group).catch(e=>cloudLogStatus(e.message));
  });
  el('swgWifiReadGlobal').addEventListener('click',async()=>{
@@ -1616,6 +1782,9 @@ function swgCloudAttach(session){
   });
   session.on('message',(topic,payload)=>{
     if(!base)return;
+    if(topic===base+'/health'){
+      try{swgWifiStatusFromHealth(JSON.parse(payload.toString()))}catch(_){ /* optional read-only health */ }
+    }
     if(topic===base+'/cfg/ack'||topic===base+'/ack'){
       let data;try{data=JSON.parse(payload.toString())}catch(_){return}
       if(topic===base+'/cfg/ack'){
