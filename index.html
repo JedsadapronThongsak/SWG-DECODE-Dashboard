@@ -2419,8 +2419,17 @@ setTab('overview');updateOperatorActions();refreshModePicker();
    ];
    const box=q('swgWindSummary');if(!box)return;
    box.replaceChildren(...rows.map(([label,val])=>{const c=document.createElement('div');c.className='card compact';const a=document.createElement('small');a.textContent=label;const b=document.createElement('strong');b.textContent=val;c.append(a,b);return c}));
-   q('swgWindInfo').textContent='Peak: '+(t.wind_peak_time||'—')+' · Last completed: '+(t.wind_last_peak_time||'—')+
-    ' · ทุกค่าอ่านจริงจาก MQTT; หาก — แสดงว่า ESP32 ยังไม่ส่งฟิลด์นั้น';
+   // SWG WIND DIAG 20261218 — read-only; never fabricate wind statistics.
+   const needed=['wind_max_rpm','wind_avg_rpm','wind_gust_max_rpm'];
+   const alternate=['wind_stats_current_max_rpm','wind_stats_current_avg_rpm','wind_stats_current_gust_max_rpm'];
+   const missing=needed.filter((k,i)=>t[k]===undefined && t[alternate[i]]===undefined);
+   const nulls=needed.filter((k,i)=>t[k]===null || t[alternate[i]]===null);
+   const info=q('swgWindInfo');
+   if(info)info.textContent=missing.length?
+      'MQTT FIELD MISSING: '+missing.join(', ')+' · ตรวจ Firmware MQTT Payload / ขนาดข้อความ; RPM Live ยังใช้งานได้':
+      nulls.length?'WIND STATS WAITING FOR VALID SAMPLE: '+nulls.join(', '):
+      'Wind statistics จาก ESP32 · Window '+(t.wind_window_sec??t.wind_stats_window_sec??'—')+
+      ' s · Peak: '+(t.wind_peak_time||'—');
  };
  // Wrapped at END after v1.3 sets its graph handler and Cloud configuration.
  if(typeof ingest==='function'){
