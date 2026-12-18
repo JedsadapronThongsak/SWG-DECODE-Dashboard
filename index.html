@@ -4103,8 +4103,10 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
   const hasF=forceSim.size>0;
   const tested=(arr,real)=>hasF?previewCoil(arr):real;
   const make=(name,inputs,coil,val,note)=>rung(name,inputs,coil,tested(inputs,val),hasF?note+' · TEST LOGIC ONLY':note);
+  // R001: derive a read-only contact-chain result; never assert an actual RF/open authorization.
+  const r001Contacts=[...ins('mode','rtc','schedule','cpr','approved','wind'),{key:'reed_conflict',v:d?b(d.reed_conflict):null,nc:true}];
   const rg=[
-    make('R001 · AUTO OPEN PERMISSIVES',[...ins('mode','rtc','schedule','cpr','approved','wind'),{key:'reed_conflict',v:d?b(d.reed_conflict):null,nc:true}],'OPEN PERMIT',null,'Diagnostic projection'),
+    make('R001 · AUTO OPEN PERMISSIVES',r001Contacts,'CONTACTS PASS',previewCoil(r001Contacts),'Visual contact-chain check ONLY · not actual open/RF permission'),
     make('R002 · TEMP HIGH → TON OPEN',ins('mode','closed','tvalid','hot','hotDone'),'REQUEST OPEN',d?d.request==='REQUEST_OPEN':null,'Source updateSafety()'+(swgTimerHoldLabel(d?.timers?.temp_open)?' · T001 BLOCKED: '+d.timers.temp_open.gate:'')),
     make('R003 · TEMP LOW → TON CLOSE',ins('mode','open','tvalid','cool','coolDone'),'REQUEST CLOSE',d?d.request==='REQUEST_CLOSE':null,'Source updateSafety()'+(swgTimerHoldLabel(d?.timers?.temp_close)?' · T002 BLOCKED: '+d.timers.temp_close.gate:'')),
     make('R004 · WIND CRITICAL SAFETY',ins('critical','open'),'SAFE RETRACT',d?d.request==='SAFE_RETRACT_REQUEST':null,'Critical latch · source priority applies'),
