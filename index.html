@@ -3354,7 +3354,9 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
    const pct=(value!==null&&value>=0&&scale!==null)?Math.max(0,Math.min(100,value/scale*100)):null;
    const arc=el(kind==='rpm'?'swgHudRpmArc':'swgHudGustArc');
    const key=kind==='rpm'?'Rpm':'Gust';
-   if(arc)arc.setAttribute('stroke-dasharray',pct===null?'0 100':pct.toFixed(2)+' 100');
+   // Inline SVG style overrides .swg-v27-fill { stroke-dasharray:0 100 } in stylesheet.
+   // Presentation attributes alone are overridden by that CSS rule and leave the gauge frozen.
+   if(arc)arc.style.strokeDasharray=pct===null?'0 100':pct.toFixed(2)+' 100';
    put('swgHud'+key+'Pct',pct===null?'--':pct.toFixed(1)+'%');
    const svg=arc?.closest('svg');
    for(const [cls,threshold] of [['warn',warning],['critical',critical]]){
