@@ -4587,7 +4587,7 @@ function buildCanopy(f){
 /* ---- GL ---- */
 const VS=`attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;attribute vec3 aM;uniform mat4 uVP;varying vec3 vP,vN,vC,vM;
 void main(){vP=aP;vN=aN;vC=aC;vM=aM;gl_Position=uVP*vec4(aP,1.);}`;
-const FS=`precision highp float;varying vec3 vP,vN,vC,vM;uniform vec3 uEye;uniform float uStyle;uniform float uOpen;uniform vec4 uSh;
+const FS=`precision highp float;varying vec3 vP,vN,vC,vM;uniform vec3 uEye;uniform float uStyle;uniform float uOpen;uniform vec4 uSh;uniform float uAlarm;uniform float uCanPass;uniform float uAlarmTone;
 vec3 envS(vec3 r){float t=r.y;vec3 sky=mix(vec3(.86,.90,.96),vec3(1.),smoothstep(.1,.9,t));vec3 hz=vec3(.80,.84,.90);vec3 gnd=vec3(.40,.43,.48);
   vec3 c=t>0.?mix(hz,sky,smoothstep(0.,.35,t)):mix(hz,gnd,smoothstep(0.,-.25,t));
   float box=smoothstep(.55,.75,t)*smoothstep(.6,.2,abs(r.x));return c+box*.25;}
@@ -4617,6 +4617,8 @@ void main(){
    vec3 rim=vec3(.20,.72,1.)*pow(1.-nv,2.6)*1.15;col=base+rim+envN(R)*vM.y*.35+sp*vec3(.6,.85,1.)*.6;
    if(vM.z>.2)col+=vC*vM.z*.8;
  }
+ float isU=uCanPass>.5?1.:((vP.y>1.6&&abs(vM.x-.7)<.02&&abs(vM.y-.35)<.02)?1.:0.);
+ if(isU*uAlarm>0.){vec3 ac=uAlarmTone>1.5?vec3(.98,.13,.16):(uAlarmTone>.5?vec3(.04,.93,.28):vec3(1.,.09,.11));col=mix(col,ac*(.50+.38*dif+.22*hemi)+sp*.35,uAlarm*.88);}
  col=col/(1.+col*.12);gl_FragColor=vec4(pow(col,vec3(.97)),1.);}`;
 
 function create(canvas,opt){
@@ -4627,7 +4629,7 @@ function create(canvas,opt){
   const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
   const A=n=>gl.getAttribLocation(pr,n),U=n=>gl.getUniformLocation(pr,n);
-  const att={aP:A('aP'),aN:A('aN'),aC:A('aC'),aM:A('aM')},un={uVP:U('uVP'),uEye:U('uEye'),uStyle:U('uStyle'),uOpen:U('uOpen'),uSh:U('uSh')};
+  const att={aP:A('aP'),aN:A('aN'),aC:A('aC'),aM:A('aM')},un={uVP:U('uVP'),uEye:U('uEye'),uStyle:U('uStyle'),uOpen:U('uOpen'),uSh:U('uSh'),uAlarm:U('uAlarm'),uCanPass:U('uCanPass'),uAlarmTone:U('uAlarmTone')};
   function upload(M,old){const b=old||{v:{},i:gl.createBuffer()};
     for(const[k,arr]of[['aP',M.p],['aN',M.n],['aC',M.c],['aM',M.m]]){b.v[k]=b.v[k]||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b.v[k]);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.DYNAMIC_DRAW)}
     const big=M.p.length/3>65535;gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,big?new Uint32Array(M.idx):new Uint16Array(M.idx),gl.DYNAMIC_DRAW);b.type=big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT;b.count=M.idx.length;return b}
@@ -4640,6 +4642,8 @@ function create(canvas,opt){
   const persp=(fy,a,n,f)=>{const t=1/Math.tan(fy/2);return[t/a,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]};
   const mm=(a,b)=>{const o=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o};
   function look(e,t){const f=norm(sub(t,e)),r=norm(cross(f,[0,1,0])),u=cross(r,f);return[r[0],u[0],-f[0],0,r[1],u[1],-f[1],0,r[2],u[2],-f[2],0,-dot(r,e),-dot(u,e),dot(f,e),1]}
+  const alarm={on:false,tone:2,t0:0,timer:0,still:!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
+  const alarmLevel=()=>!alarm.on?0:alarm.still?1:.5+.5*Math.cos((performance.now()-alarm.t0)/1200*2*Math.PI);
   function render(){
     const dpr=Math.min(2,window.devicePixelRatio||1),w=canvas.clientWidth,h=canvas.clientHeight;if(w<10||h<10)return;
     const pw=Math.round(w*dpr),ph=Math.round(h*dpr);if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
@@ -4649,14 +4653,14 @@ function create(canvas,opt){
     const Rh=2.62,Rv=1.38+1.40*se;const D=Math.max(Rh/Math.tan(fx/2),Rv/Math.tan(fy/2))*1.16/st.zoom;
     const phi=Math.PI/4+st.angle,tgt=[0,1.0-.2*se,0],eye=[D*Math.cos(st.elev)*Math.cos(phi),tgt[1]+D*se,D*Math.cos(st.elev)*Math.sin(phi)];
     const VP=mm(persp(fy,asp,.3,60),look(eye,tgt));
-    gl.uniformMatrix4fv(un.uVP,false,new Float32Array(VP));gl.uniform3fv(un.uEye,eye);gl.uniform1f(un.uStyle,st.style);gl.uniform1f(un.uOpen,ease(f));gl.uniform4fv(un.uSh,shadowU);
+    gl.uniformMatrix4fv(un.uVP,false,new Float32Array(VP));gl.uniform3fv(un.uEye,eye);gl.uniform1f(un.uStyle,st.style);gl.uniform1f(un.uOpen,ease(f));gl.uniform4fv(un.uSh,shadowU);gl.uniform1f(un.uAlarm,alarmLevel());gl.uniform1f(un.uAlarmTone,alarm.tone);gl.uniform1f(un.uCanPass,0);
     gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
     /* floor first, no depth write */
     gl.disable(gl.DEPTH_TEST);for(const k in att){gl.bindBuffer(gl.ARRAY_BUFFER,bStatic.v[k]);gl.enableVertexAttribArray(att[k]);gl.vertexAttribPointer(att[k],3,gl.FLOAT,false,0,0)}
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bStatic.i);gl.drawElements(gl.TRIANGLES,6,bStatic.type,gStart*bytes);
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
     gl.drawElements(gl.TRIANGLES,gStart,bStatic.type,0);
-    drawBuf(bCan);
+    gl.uniform1f(un.uCanPass,1);drawBuf(bCan);gl.uniform1f(un.uCanPass,0);
     if(st.onAngle)st.onAngle(Math.round((((st.angle%(2*Math.PI))+2*Math.PI)%(2*Math.PI))*180/Math.PI)%360,Math.round(st.elev*180/Math.PI));
   }
   function tick(now){st.raf=0;const dt=st.last?Math.min(.05,(now-st.last)/1000):1/60;st.last=now;let act=false;
@@ -4687,6 +4691,7 @@ function create(canvas,opt){
     spin(on){st.spin=on===undefined?!st.spin:!!on;st.tween=null;st.last=0;kick();return st.spin},
     setAngle(a){st.angle=a;kick()},setElevation(d){st.elev=clamp(d,0,78)*Math.PI/180;kick()},
     get(){return{angle:st.angle,elev:st.elev,open:st.open}},render:kick,
+    setAlarm(v){const active=(v===true||v==='red'||v==='green'||v==='amber');const tone=v==='green'?1:v==='amber'?0:2;if(active===alarm.on&&(!active||tone===alarm.tone))return;alarm.on=active;alarm.tone=tone;alarm.t0=performance.now();clearInterval(alarm.timer);alarm.timer=0;if(active&&!alarm.still)alarm.timer=setInterval(kick,50);kick()},
     config:{car:CAR,housing:HOUS,canopy:CAN}
   };
   return api;
@@ -4796,6 +4801,7 @@ if(holder&&oldCanvas){
   const api=window.SwgG6Viewer||(window.SwgG6Viewer={});const origGet=typeof api.get==='function'?api.get.bind(api):null;
   api.render=()=>cur().render();api.setAngle=a=>{if(Number.isFinite(a)){r3d&&r3d.setAngle(a);rph.setAngle(a)}};
   api.setElevation=d=>{r3d&&r3d.setElevation(d)};api.setViewMode=setMode;
+  api.setAlarm=v=>{r3d&&r3d.setAlarm&&r3d.setAlarm(v)};
   api.get=()=>Object.assign({},origGet?origGet():{},{state:holder.dataset.state,viewMode:mode,renderer:mode==='photo'?'photo-8-xfade':'webgl-3.0'});
   const note=q('swgG6Note');if(note)note.textContent='ภาพ 3D สัดส่วนจริง XPENG G6 + ร่ม 4.2×2.2 m (ไม่ใช่ CAD) · การหมุนมุมมองไม่ส่งคำสั่งไป ESP32';
   const sub=document.querySelector('.swg-g6-sub');if(sub)sub.textContent='· 360°';
@@ -5332,6 +5338,141 @@ ready(function(){
 html.swg-studio3 #brokerStatus:not(.ok){background:#fff1da!important;color:#805014!important;border-color:#e4ba72!important}
 html.swg-studio3 #brokerStatus:not(.ok)::before{background:#d78b14!important;box-shadow:0 0 0 3px rgba(215,139,20,.18)!important}
 </style>
+<style id="swg-reed-live-color-css">
+/* Display only: a compact canopy/awning pulse; no additional layout/card. */
+@keyframes swgCanopyPulse { 0%,100%{opacity:.15} 50%{opacity:.72} }
+#swgG6Scene[data-reed-pulse="green"][data-viewmode="photo"]::after,
+#swgG6Scene[data-reed-pulse="red"][data-viewmode="photo"]::after,
+#swgG6Scene[data-reed-pulse="amber"][data-viewmode="photo"]::after {
+ content:"";position:absolute;pointer-events:none;z-index:3;
+ left:22%;right:22%;top:15%;height:32%;border-radius:50% 50% 25% 25%;
+ background:radial-gradient(ellipse at center,rgba(25,208,95,.48),rgba(25,208,95,0) 72%);
+ animation:swgCanopyPulse 1.2s ease-in-out infinite;
+}
+#swgG6Scene[data-reed-pulse="red"][data-viewmode="photo"]::after {background:radial-gradient(ellipse at center,rgba(238,52,66,.55),rgba(238,52,66,0) 72%)}
+#swgG6Scene[data-reed-pulse="amber"][data-viewmode="photo"]::after {background:radial-gradient(ellipse at center,rgba(241,169,31,.55),rgba(241,169,31,0) 72%)}
+@media(prefers-reduced-motion:reduce){#swgG6Scene[data-reed-pulse]::after{animation:none!important;opacity:.58!important}}
+</style>
+<script id="swg-reed-alarm">
+/* SWG-DECODE 2026-12-19 · READ-ONLY reed-status canopy colors.
+ * RED: confirmed conflicting reeds, MCU SENSOR_FAULT or Retry LOCKOUT.
+ * GREEN: MCU says MOVING / inferred motion OR MCU active verify phase.
+ * AMBER: both reed contacts OFF but no verified motion (not necessarily a fault).
+ * OFF: target endpoint confirmed, stale/missing telemetry, preview-only.
+ * No browser-origin timeouts, MQTT publishes, RF or safety changes.
+ */
+(function(){
+'use strict';
+if(window.__swgReedAlarm)return;window.__swgReedAlarm=true;
+function boot(){
+ const holder=document.getElementById('swgG6Scene');if(!holder)return;
+ let lastAt=0,lastPacket=null,lastTone=null;
+ const FRESH_MS=20000; // UI freshness threshold, NOT Auto Retry verification time.
+ const finiteBool=v=>typeof v==='boolean';
+ function decide(t){
+   if(!t||!finiteBool(t.reed_open_stable)||!finiteBool(t.reed_closed_stable))return '';
+   const op=t.reed_open_stable,cl=t.reed_closed_stable;
+   const raw=String(t.reed_operational_state||'').toUpperCase();
+   const phase=String(t.auto_retry_phase||t.retry_phase||'').toUpperCase().replace(/[_-]/g,' ');
+   const result=String(t.auto_retry_last_result||'').toUpperCase();
+   const fault=op&&cl||t.reed_conflict_confirmed===true||raw==='SENSOR_FAULT'||raw==='REED_CONFLICT'||/FAULT LOCKOUT|LOCKOUT/.test(phase)||t.reed_motion_timeout===true;
+   if(fault)return 'red';
+   // Verified endpoint ALWAYS terminates green pulse, irrespective of operation mode.
+   if(op!==cl)return '';
+   // Both OFF: only show green while the ESP32 itself reports MOVING or verifying.
+   const moving=raw==='MOVING'||t.reed_motion_inferred===true||/VERIFYING|RETRY INTENT|WAIT REED/.test(phase);
+   if(moving)return 'green';
+   // Both OFF with no evidence of current movement -> unknown position, not automatic timeout.
+   if(result.includes('MAX_ATTEMPTS')&&/FAULT|LOCKOUT/.test(phase))return 'red';
+   return 'amber';
+ }
+ function check(){
+   const v=window.SwgG6Viewer;
+   const fresh=lastAt>0&&Date.now()-lastAt<=FRESH_MS&&!!client?.connected;
+   // Only mirror live ESP32 state, not operator-selected picture previews.
+   const preview=document.getElementById('swgG6PreviewFlag');
+   const live=!preview||/LIVE REED|ข้อมูลจริง/.test(preview.textContent||'');
+   const tone=fresh&&live?decide(lastPacket):'';
+   if(tone!==lastTone){lastTone=tone;holder.dataset.reedPulse=tone||'off';if(v&&typeof v.setAlarm==='function')v.setAlarm(tone||false)}
+ }
+ if(typeof ingest==='function'){
+   const before=ingest;
+   ingest=function(t){before(t);lastPacket=t;lastAt=Date.now();check()};
+ }
+ new MutationObserver(check).observe(holder,{attributes:true,attributeFilter:['data-state','data-viewmode']});
+ const preview=document.getElementById('swgG6PreviewFlag');
+ if(preview)new MutationObserver(check).observe(preview,{childList:true,characterData:true,subtree:true});
+ setInterval(check,1000);check();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
+</script>
+<script id="swg-declutter">
+/* SWG-DECODE · Compact pages (PRESENTATION ONLY, 2026-12-19)
+   Only regroups existing elements into fold-outs and tags static help text for the ⓘ switch.
+   No element, id, handler, rule, MQTT topic or safety check is removed or changed. */
+(function(){
+'use strict';
+if(window.__swgDeclutter)return;window.__swgDeclutter=true;
+const css=`
+.swgx-fold{margin:10px 0!important}
+.swgx-fold>summary{gap:8px}
+.swgx-fold>summary small{font-weight:600;color:#5b6b80;font-size:11.5px;margin-left:auto;margin-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
+.swgx-fold>.panel,.swgx-fold>section{margin:4px 0 12px!important;box-shadow:none!important}
+.swg-g6-stage .swgx-fold{margin:8px 0!important}
+.swg-g6-stage .swgx-fold>.swg-v27-top-hud{margin:2px 0 8px!important}
+#swgG6Live{display:none!important}
+@media(max-width:620px){header .brand>small{display:none!important}}
+.swg-control-risk.swgx-clamp{cursor:pointer;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;position:relative;padding-right:30px!important}
+.swg-control-risk.swgx-clamp::after{content:'⌄';position:absolute;right:10px;top:50%;transform:translateY(-55%);font-size:17px;opacity:.7}
+.swg-control-risk.swgx-clamp.swgx-open{white-space:normal}
+.swg-control-risk.swgx-clamp.swgx-open::after{transform:translateY(-55%) rotate(180deg)}
+`;
+const store={get(k){try{return localStorage.getItem('swgFold:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('swgFold:'+k,v)}catch(e){}}};
+function fold(els,key,title,sub){
+  els=els.filter(Boolean);if(!els.length||els[0].closest('.swgx-fold'))return null;
+  const d=document.createElement('details');d.className='swg-details-panel swgx-fold';d.dataset.fold=key;
+  const s=document.createElement('summary');s.textContent=title;
+  if(sub){const sm=document.createElement('small');sm.textContent=sub;s.appendChild(sm)}
+  const cs=getComputedStyle(els[0]);if(cs.order&&cs.order!=='0')d.style.order=cs.order;if(cs.gridColumn&&cs.gridColumn!=='auto')d.style.gridColumn=cs.gridColumn;
+  d.appendChild(s);els[0].parentNode.insertBefore(d,els[0]);els.forEach(e=>d.appendChild(e));
+  if(store.get(key)==='1')d.open=true;
+  d.addEventListener('toggle',()=>{store.set(key,d.open?'1':'0');if(d.open)requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))});
+  return d;
+}
+const explain=e=>{if(e&&!e.id&&!e.querySelector('[id]'))e.classList.add('swgx-explain')};
+function boot(){
+  const st=document.createElement('style');st.id='swg-declutter-css';st.textContent=css;document.head.appendChild(st);
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const secs=$$('main>section');
+  /* Overview: wind/temperature gauges repeat the status strip + Wind Statistics -> fold; device counters -> fold */
+  fold([$('#swgTopHud'),$('#swgHudLimit')],'ov-gauges','เกจลม · Gust · อุณหภูมิ','รายละเอียด');
+  fold([$('#swgRh21Operations')],'ov-ops','แรงดัน ESP32 · สถิติเปิด–ปิด','Device operations');
+  /* Control: long RF warning -> one line (tap to read); static descriptions follow ⓘ; Cloud permissions folded */
+  const risk=$('.swg-control-risk');
+  if(risk){risk.classList.add('swgx-clamp');risk.title='แตะเพื่ออ่านทั้งหมด / tap to expand';risk.setAttribute('role','button');risk.tabIndex=0;
+    const t=()=>risk.classList.toggle('swgx-open');risk.addEventListener('click',t);risk.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})}
+  const ctl=risk?risk.closest('section'):secs[1];
+  if(ctl){
+    explain(ctl.querySelector(':scope>.page-intro'));
+    ctl.querySelectorAll('.mode-choice small').forEach(e=>e.classList.add('swgx-explain'));
+    const p3=$('#cloudAdminKey')&&$('#cloudAdminKey').closest('.panel');
+    if(p3){const h=p3.querySelector('h2');const intro=h&&h.nextElementSibling;if(intro&&intro.tagName==='P')explain(intro);
+      const sm=p3.querySelector('#cloudAdminKey~small');if(sm)sm.classList.add('swgx-explain');
+      fold([p3],'ctl-access','3. สิทธิ์การใช้งาน Cloud','Admin Key · Emergency')}
+  }
+  /* Diagnostics: keep connection card open; engineering panels folded */
+  const tele=$('#swgTelemExtraPanel');
+  if(tele){tele.querySelectorAll(':scope>p.mini:not([id])').forEach(explain);
+    const mqtt=[...tele.parentNode.children].find(e=>e.classList.contains('panel')&&/MQTT Diagnostics/.test((e.querySelector('h2')||{}).textContent||''));
+    fold([tele],'dg-telem','Telemetry Troubleshooting','NO DATA');
+    if(mqtt)fold([mqtt],'dg-mqtt','MQTT Diagnostics','Subscribe · Topic');}
+  const rh=$('#swgRh20Panel');
+  if(rh){const b=rh.querySelector('.rh20-sub>h3+p.mini');if(b)explain(b);fold([rh],'dg-rh20','ESP32-S3 Resource Health','RAM · Stack · Baseline')}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
+</script>
 </body></html>
 
 <style id="swg-diag17-wind-ui">
