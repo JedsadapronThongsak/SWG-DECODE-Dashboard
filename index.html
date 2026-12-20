@@ -5502,6 +5502,51 @@ function boot(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 </script>
+
+<!-- SCS RH23: read-only, monitor-only wind burst diagnostic. No cloud command / RF -->
+<style id="scs-rg-style">
+#scsRepeatedGustBar{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;margin:6px 0 8px;padding:7px 11px;border-radius:11px;border:1px solid #91b8d5;background:rgba(227,241,253,.67);font:600 12px/1.4 system-ui,sans-serif;color:#1c3756}
+#scsRepeatedGustBar .rg-title{font-weight:800;color:#123d67}#scsRepeatedGustBar .rg-data{font-variant-numeric:tabular-nums}
+#scsRepeatedGustBar[data-status="match"]{border-color:#e7a35b;background:rgba(255,238,215,.82)}
+#scsRepeatedGustBar[data-status="missing"]{opacity:.75}#scsRepeatedGustBar a{color:inherit;text-decoration:underline}
+@media(max-width:720px){#scsRepeatedGustBar{font-size:11px;gap:4px 7px;padding:6px 8px}}
+</style>
+<script id="scs-rg-monitor-view">
+(()=>{
+ 'use strict';
+ const hud=document.getElementById('swgTopHud');if(!hud)return;
+ const bar=document.createElement('div');bar.id='scsRepeatedGustBar';bar.dataset.status='missing';
+ bar.setAttribute('role','status');bar.setAttribute('aria-live','off');
+ bar.innerHTML='<span class="rg-title">🌬️ Repeated Gust · MONITOR ONLY</span><span class="rg-data" id="scsRgData">Waiting for RH23 ESP32 telemetry</span><a href="http://192.168.4.1/safety#repeated-gust-monitor" target="_blank" rel="noopener noreferrer">AP Settings</a>';
+ hud.insertAdjacentElement('afterend',bar);
+ const display=document.getElementById('scsRgData');let data=null,last=0;
+ const num=x=>typeof x==='number'&&Number.isFinite(x)?x:null;
+ function render(){
+   const fresh=last>0&&Date.now()-last<20000&&!!client?.connected&&subscriptionOK===true;
+   let txt='',state='missing';
+   if(!fresh||data?.rg_enabled===undefined||data?.rg_bursts===undefined){txt='NO DATA · RH23 firmware or MQTT fields required';}
+   else if(data.rg_enabled!==true){txt='Monitor OFF (T009/Critical still active)';state='off';}
+   else if(data.rg_input_valid!==true){txt='NO SENSOR DATA · check Encoder / CPR';}
+   else{
+     const n=num(data.rg_bursts),seconds=num(data.rg_above_s),window=num(data.rg_window_s);
+     const bn=num(data.rg_burst_limit),an=num(data.rg_accum_limit_s);
+     txt=(data.rg_match===true?'MATCH · ':'Monitoring · ')+
+         'Bursts '+(n??'--')+'/'+(bn??'--')+
+         ' · Above '+(seconds??'--')+'/'+(an??'--')+'s'+
+         ' · Window '+(window??'--')+'s'+
+         (data.rg_match===true?' · '+String(data.rg_reason||'REPEATED_GUST'):'');
+     state=data.rg_match===true?'match':'monitor';
+   }
+   display.textContent=txt;bar.dataset.status=state;
+ }
+ if(typeof ingest==='function'){
+   const old=ingest;
+   ingest=function(sample){old(sample);data=sample;last=Date.now();render();};
+ }
+ setInterval(render,2000);window.addEventListener('swg-broker-connection-state',render);
+ render();
+})();
+</script>
 </body></html>
 
 <style id="swg-diag17-wind-ui">
