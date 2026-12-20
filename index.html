@@ -5768,13 +5768,13 @@ if(saved){
  };
  function draw(){
    if(!last){$('scsUsageState').textContent='WAITING FOR RH24';return;}
-   const map=new Map(last.days.map(r=>[r[0],r]));
+   // When authoritative ESP32 RH24 usage is present, hide the older browser-only partial counter.\n   const older=document.getElementById('scsOpenHoursPanel');if(older)older.style.display='none';\n   const map=new Map(last.days.map(r=>[r[0],r]));
    const online=typeof client!=='undefined'&&!!client?.connected&&status?.online!==false;
    const live=online&&!retained&&received>0&&(Date.now()-received)<45000;
    $('scsUsageState').textContent=live?'LIVE · ESP32':'LAST SAVED · '+(online?'WAITING UPDATE':'OFFLINE');
    const d=last.today,validClock=last.rtc_valid===true&&isDay(d);
    $('scsUsageToday').textContent=validClock?fmt(asSecs(last.today_open_sec)):'--';
-   $('scsUsageCurrent').textContent=validClock&&last.reed_verified_open===true?fmt(last.current_open_sec):'0h 00m';
+   $('scsUsageCurrent').textContent=!validClock?'--':last.reed_verified_open===true?fmt(last.current_open_sec):'0h 00m';
    const y=validClock?map.get(shift(d,-1)):null;
    $('scsUsageYesterday').textContent=y?fmt(y[1]):'--';
    const sum=last.days.reduce((a,r)=>a+r[1],0);
