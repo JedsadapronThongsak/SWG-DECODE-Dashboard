@@ -891,7 +891,7 @@ button,nav button,summary,label,.mode-choice{touch-action:manipulation;-webkit-t
 <!-- Keep hidden config group for protocol compatibility. Operator mode is handled exclusively on Control page. -->
 <div class="hidden-support"><div id="cfg_control"></div><button id="read_control"></button><button id="save_control"></button></div>
 <footer>SWG-DECODE Cloud HMI v2.9.16 RF08-DIAG18 T009 · Firmware V0.7.19-RF08-DIAG18-T009 (requires flash) · AUTO/MANUAL RF MAY TRANSMIT WHEN SAFETY PASSES · MOTOR GPIO OFF · Bench RF ต้องแยก Receiver/มอเตอร์จริง · Safety ต้องทดสอบแยก</footer></main>
-<div class="sheet" id="modal" role="dialog" aria-modal="true" aria-label="เชื่อมต่อ HiveMQ"><div class="inner"><h2>เชื่อมต่อ HiveMQ Cloud</h2><p class="muted">เปิดอินเทอร์เน็ตก่อน · ESP32 ใช้ TLS 8883, Browser ใช้ WSS 8884/mqtt</p><label for="host">HiveMQ Host</label><input id="host" placeholder="xxxxxxxx.s1.eu.hivemq.cloud" autocomplete="off"><label for="device">Device ID</label><input id="device" value="umbrella-001" autocomplete="off"><label for="user">Dashboard MQTT Username</label><input id="user" autocomplete="username"><label for="pass">Dashboard MQTT Password</label><input id="pass" type="password" autocomplete="current-password"><p class="mini">เบราว์เซอร์จะจำ Host, Device ID และ Username เท่านั้น ไม่บันทึก Password</p><p id="connectError" class="notice error"></p><div class="form-actions"><button id="cancel">ยกเลิก</button><button id="connect" class="primary">เชื่อมต่อ</button></div><button id="disconnect" style="display:none;width:100%;margin-top:10px" class="danger">ตัดการเชื่อมต่อ</button></div></div>
+<div class="sheet" id="modal" role="dialog" aria-modal="true" aria-label="เชื่อมต่อ HiveMQ"><div class="inner"><h2>เชื่อมต่อ HiveMQ Cloud</h2><p class="muted">เปิดอินเทอร์เน็ตก่อน · ESP32 ใช้ TLS 8883, Browser ใช้ WSS 8884/mqtt</p><label for="host">HiveMQ Host</label><input id="host" placeholder="xxxxxxxx.s1.eu.hivemq.cloud" autocomplete="off"><label for="device">Device ID</label><input id="device" value="umbrella-001" autocomplete="off"><label for="user">Dashboard MQTT Username</label><input id="user" autocomplete="username"><label for="pass">Dashboard MQTT Password</label><input id="pass" type="password" autocomplete="current-password"><p class="mini">Host, Device ID และ Username จะถูกจำไว้ · MQTT Password จะถูกจำเฉพาะเมื่อเลือก “จำรหัสบนเครื่องนี้”</p><p id="connectError" class="notice error"></p><div class="form-actions"><button id="cancel">ยกเลิก</button><button id="connect" class="primary">เชื่อมต่อ</button></div><button id="disconnect" style="display:none;width:100%;margin-top:10px" class="danger">ตัดการเชื่อมต่อ</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.15.2/dist/mqtt.min.js"></script>
 <script>
 'use strict';
@@ -5545,6 +5545,67 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
  setInterval(render,2000);window.addEventListener('swg-broker-connection-state',render);
  render();
+})();
+</script>
+
+<!-- SCS Cloud UX: opt-in automatic MQTT login on private device. Does not store/admin-unlock Cloud Admin Key. -->
+<style id="scs-private-mqtt-remember-style">
+#scsMqttRememberWrap{display:flex;flex-direction:column;gap:7px;margin:9px 0 6px;padding:11px;border:1px solid #8facce;border-radius:12px;background:rgba(231,242,255,.78)}
+#scsMqttRememberWrap .scs-rem-choice{display:flex;align-items:flex-start;gap:9px;cursor:pointer;line-height:1.4;color:#183a60;font-weight:750}
+#scsMqttRememberWrap input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:#2377c8;margin:1px 0 0}
+#scsMqttForgetBtn{align-self:flex-start;font-size:12px;padding:5px 10px;border:1px solid #92a7bf;background:transparent;border-radius:8px;color:#153e64;cursor:pointer}
+#scsMqttRememberInfo{font-size:11px;line-height:1.45;color:#576c80}
+#scsMqttRememberState{font-size:12px;font-weight:650;color:#0b6a67}
+</style>
+<script id="scs-private-mqtt-remember-v1">
+(()=>{
+'use strict';
+const ID='swg-mqtt-private-device-login-v1';
+const elx=id=>document.getElementById(id);
+const passInput=elx('pass'),connectButton=elx('connect'),usernameInput=elx('user');
+if(!passInput||!connectButton||!usernameInput)return;
+const wrap=document.createElement('div');wrap.id='scsMqttRememberWrap';
+wrap.innerHTML='<label class="scs-rem-choice"><input id="scsMqttRememberCheck" type="checkbox"><span>จำ MQTT Password บนเครื่องนี้ และเชื่อมต่ออัตโนมัติเมื่อเปิดเว็บ<br><small>Remember on this private device / Auto connect</small></span></label><small id="scsMqttRememberInfo">สำหรับเครื่องส่วนตัวเท่านั้น: รหัส MQTT จะเก็บใน Website Storage ของเบราว์เซอร์ (ไม่เข้ารหัส) ไม่ได้ส่งให้ GitHub; อย่าเปิดบนเครื่องที่ใช้ร่วมกัน · Cloud Admin Key ไม่ถูกบันทึก</small><button id="scsMqttForgetBtn" type="button">ลบรหัส MQTT ที่จำไว้ / Forget</button><span id="scsMqttRememberState" role="status" aria-live="polite"></span>';
+const oldTip=passInput.nextElementSibling;
+if(oldTip)oldTip.insertAdjacentElement('afterend',wrap);else passInput.insertAdjacentElement('afterend',wrap);
+const chk=elx('scsMqttRememberCheck'),state=elx('scsMqttRememberState');
+const read=()=>{try{const x=JSON.parse(localStorage.getItem(ID)||'null');return x&&typeof x.host==='string'&&typeof x.device==='string'&&typeof x.user==='string'&&typeof x.pass==='string'&&x.host&&x.device&&x.user&&x.pass?x:null}catch(_){return null}};
+const forget=()=>{try{localStorage.removeItem(ID)}catch(_){ }state.textContent='ลบข้อมูลเข้าสู่ระบบที่จำไว้บนเครื่องนี้แล้ว';};
+const saved=read();
+if(saved){elx('host').value=saved.host;elx('device').value=saved.device;usernameInput.value=saved.user;passInput.value=saved.pass;chk.checked=true;state.textContent='มีข้อมูล MQTT บนเครื่องนี้ · Auto Connect เปิดใช้งาน';}
+let pending=null,auto=false;
+elx('scsMqttForgetBtn').addEventListener('click',()=>{forget();chk.checked=false;passInput.value='';auto=false;});
+chk.addEventListener('change',()=>{if(!chk.checked){forget()}else{state.textContent='เมื่อกดเชื่อมต่อสำเร็จ จะจำรหัสบนเครื่องนี้';}});
+connectButton.addEventListener('click',()=>{
+ const host=elx('host').value.trim().replace(/^wss?:\/\//i,'').replace(/:8884.*$/,'').replace(/\/$/,'');
+ const device=elx('device').value.trim(),user=usernameInput.value.trim(),pass=passInput.value;
+ pending=chk.checked&&host&&device&&user&&pass?{host,device,user,pass}:null;
+ if(!chk.checked){try{localStorage.removeItem(ID)}catch(_){}}
+},true);
+window.addEventListener('swg-broker-connection-state',()=>{
+ if(!client?.connected||!pending)return;
+ if(elx('host').value.trim().replace(/^wss?:\/\//i,'').replace(/:8884.*$/,'').replace(/\/$/,'')!==pending.host)return;
+ try{localStorage.setItem(ID,JSON.stringify({...pending,savedAt:new Date().toISOString()}));state.textContent='บันทึกแล้ว · ครั้งหน้าเปิดเว็บจะเชื่อมต่อ MQTT อัตโนมัติ';}
+ catch(_){state.textContent='เบราว์เซอร์ไม่อนุญาตให้จำรหัส · ครั้งหน้าต้องกรอกใหม่';}
+ pending=null;auto=false;
+});
+if(saved){
+ const init=()=>{
+   if(auto||!chk.checked||!read())return;
+   if(!window.mqtt){state.textContent='โหลด MQTT.js ไม่สำเร็จ · เปิดการเชื่อมต่อด้วยตนเอง';return;}
+   auto=true;
+   state.textContent='กำลังเชื่อมต่อ HiveMQ อัตโนมัติ…';
+   connectButton.click();
+   setTimeout(()=>{
+     if(auto&&!client?.connected){
+       auto=false;state.textContent='Auto Connect ยังไม่สำเร็จ · ตรวจอินเทอร์เน็ตและ MQTT Password';
+       if(typeof modal==='function')modal(true);
+     }
+   },25000);
+ };
+ if(document.readyState==='complete')setTimeout(init,150);
+ else window.addEventListener('load',()=>setTimeout(init,150),{once:true});
+}
 })();
 </script>
 </body></html>
