@@ -5735,7 +5735,7 @@ if(saved){
 #scsUsageMain .scs-usage-kpi small{font-size:11px;display:block;color:#536e87}
 #scsUsageMain .scs-usage-kpi strong{display:block;font:bold clamp(16px,2vw,23px)/1.4 system-ui,sans-serif;color:#126b78;font-variant-numeric:tabular-nums}
 #scsUsageMain .scs-usage-info{margin:9px 0;font:500 11px/1.5 system-ui,sans-serif;color:#5b7287}
-#scsUsageMain .scs-usage-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:8px 0}
+#scsUsageMain .scs-usage-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:8px 0}#scsUsageMain .scs-usage-empty{grid-column:1/-1;padding:14px;border:1px dashed #a9c5d9;border-radius:11px;background:#f8fcff;color:#45647c;text-align:center;font-size:12px}
 #scsUsageMain .scs-usage-day{min-width:0;text-align:center;font:600 10px/1.35 system-ui,sans-serif}
 #scsUsageMain .scs-usage-bar-bg{height:45px;background:#d9e8f3;display:flex;align-items:end;border-radius:5px;overflow:hidden;margin:5px 0}
 #scsUsageMain .scs-usage-bar{width:100%;height:0;background:#21a58d;transition:height .25s}
@@ -5752,19 +5752,19 @@ if(saved){
  const hud=document.getElementById('swgTopHud');if(!hud)return;
  const section=document.createElement('section');section.id='scsUsageMain';
  section.innerHTML=
-  '<div class="scs-usage-top"><h3>☂️ SCS · Daily OPEN Hours / เวลาร่มกาง</h3><span id="scsUsageState">WAITING FOR RH24</span></div>'+
+  '<div class="scs-usage-top"><h3>☂️ SCS · Daily OPEN Hours / เวลาร่มกาง</h3><span id="scsUsageState">WAITING FOR RH25</span></div>'+
   '<div class="scs-usage-kpis">'+
   '<div class="scs-usage-kpi"><small>OPEN วันนี้ / Today</small><strong id="scsUsageToday">--</strong></div>'+
   '<div class="scs-usage-kpi"><small>OPEN ครั้งนี้ / Current verified</small><strong id="scsUsageCurrent">--</strong></div>'+
   '<div class="scs-usage-kpi"><small>เมื่อวาน / Yesterday</small><strong id="scsUsageYesterday">--</strong></div>'+
   '<div class="scs-usage-kpi"><small>สะสมวันมีข้อมูล (สูงสุด 32 วัน) / Stored days</small><strong id="scsUsageTotal">--</strong></div></div>'+
-  '<div id="scsUsageInfo" class="scs-usage-info">รอ Firmware RH24 ส่งค่าจาก Reed และ RTC ผ่าน MQTT /operations/usage</div>'+
+  '<div id="scsUsageInfo" class="scs-usage-info">รอ Firmware RH25 ส่งค่าจาก Reed และ RTC ผ่าน MQTT /operations/usage</div>'+
   '<div id="scsUsageWeek" class="scs-usage-week"></div>'+
   '<details><summary>ประวัติย้อนหลัง 32 วัน / 32-day saved history</summary><div id="scsUsageAll" class="scs-usage-all"></div></details>'+
   '<p class="scs-usage-info"><a href="./daily-open-hours.html" target="_blank" rel="noopener noreferrer">ตรวจละเอียดจาก SD CSV</a> · ค่าเป็นเวลาที่ Reed ยืนยัน OPEN เท่านั้น · ไม่เติมข้อมูลช่วง RTC/Reed ขาด · CURRENT เริ่มใหม่เมื่อ ESP32 รีสตาร์ต · ไม่กระทบ RF/Safety</p>';
  hud.parentNode.insertBefore(section,hud);
  const $=id=>document.getElementById(id);
- let last=null,received=0,retained=true,hooked=null;
+ let last=null,received=0,retained=true,hooked=null,packetCount=0,firstReceived=0;
  const isDay=x=>Number.isInteger(x)&&x>=20240101&&x<=20991231;
  const asSecs=x=>Number.isSafeInteger(x)&&x>=0&&x<=86400?x:null;
  const fmt=x=>x===null?'--':Math.floor(x/3600)+'h '+String(Math.floor(x%3600/60)).padStart(2,'0')+'m';
@@ -5780,41 +5780,47 @@ if(saved){
    return p.days.every(r=>Array.isArray(r)&&r.length>=3&&isDay(r[0])&&asSecs(r[1])!==null&&Number.isSafeInteger(r[2])&&r[2]>=0);
  };
  function draw(){
-   if(!last){$('scsUsageState').textContent='WAITING FOR RH24';return;}
-   // ESP32 usage is primary; browser partial hours remain inside collapsed details.
+   if(!last){$('scsUsageState').textContent='WAITING FOR RH25';return;}
    const map=new Map(last.days.map(r=>[r[0],r]));
    const online=typeof client!=='undefined'&&!!client?.connected&&status?.online!==false;
-   const live=online&&!retained&&received>0&&(Date.now()-received)<45000;
-   $('scsUsageState').textContent=live?'LIVE · ESP32':'LAST SAVED · '+(online?'WAITING UPDATE':'OFFLINE');
+   const fresh=received>0&&(Date.now()-received)<45000;
+   const live=online&&fresh&&(!retained||packetCount>=2);
+   $('scsUsageState').textContent=live?'LIVE · RH25':online&&fresh?'RH25 · VERIFYING LIVE ≤15s':'LAST SAVED · '+(online?'WAITING UPDATE':'OFFLINE');
    const d=last.today,validClock=last.rtc_valid===true&&isDay(d);
-   $('scsUsageToday').textContent=validClock?fmt(asSecs(last.today_open_sec)):'--';
-   $('scsUsageCurrent').textContent=!validClock?'--':last.reed_verified_open===true?fmt(last.current_open_sec):'0h 00m';
+   $('scsUsageToday').textContent=validClock?fmt(asSecs(last.today_open_sec)):'RTC --';
+   $('scsUsageCurrent').textContent=!validClock?'RTC --':last.reed_verified_open===true?fmt(last.current_open_sec):'CLOSED · 0m';
    const y=validClock?map.get(shift(d,-1)):null;
-   $('scsUsageYesterday').textContent=y?fmt(y[1]):'--';
-   const sum=last.days.reduce((a,r)=>a+r[1],0);
-   $('scsUsageTotal').textContent=fmt(sum);
+   $('scsUsageYesterday').textContent=y?fmt(y[1]):'ไม่มีข้อมูล';
+   $('scsUsageTotal').textContent=last.days.length+' วัน';
+   const historyStart=last.history_since_day||0;
+   const noHistory=validClock&&last.days.length===0&&asSecs(last.today_open_sec)===0;
    $('scsUsageInfo').textContent=
-     (live?'ESP32 LIVE':'รับข้อมูลที่บันทึกไว้ · ไม่ถือว่าเป็น Live')+
+     (live?'รับค่าปัจจุบันจาก RH25':'ค่าล่าสุดจาก RH25 · กำลังรอรอบส่งถัดไป')+
      ' · วัน: '+(validClock?d:'RTC INVALID')+
-     ' · ประวัติเริ่ม '+(last.history_since_day||'--')+
+     ' · '+(historyStart?'ประวัติเริ่ม '+historyStart:'ประวัติจะเริ่มเมื่อ Reed ยืนยัน OPEN ครั้งแรก')+
      ' · ข้อมูลไม่แน่นอนวันนี้ '+(last.today_unknown_events??'--')+' ครั้ง'+
-     ' · NVS '+(last.nvs_ok===true?'OK':'CHECK')+
-     ' · เก็บข้อมูลใน ESP32 แม้ปิดเว็บไซต์';
+     ' · NVS '+(last.nvs_ok===true?'OK':'CHECK');
    const week=$('scsUsageWeek');week.replaceChildren();
-   if(validClock)for(let i=6;i>=0;i--){
+   if(noHistory){
+     const empty=document.createElement('div');empty.className='scs-usage-empty';
+     empty.textContent='วันนี้ยังไม่มีช่วง OPEN ที่ Reed ยืนยัน · ระบบ RH25 พร้อมและจะเริ่มสร้างกราฟเมื่อร่ม OPEN';
+     week.append(empty);
+   }else if(validClock)for(let i=6;i>=0;i--){
      const day=shift(d,-i),row=map.get(day);
      const sec=day===d?asSecs(last.today_open_sec):(row?row[1]:null);
      const outer=document.createElement('div');outer.className='scs-usage-day';
      const bg=document.createElement('div');bg.className='scs-usage-bar-bg'+(sec===null?' unknown':'');
      const bar=document.createElement('div');bar.className='scs-usage-bar';
-     if(sec!==null)bar.style.height=(sec/86400*100).toFixed(2)+'%';
+     if(sec!==null)bar.style.height=Math.max(sec>0?3:0,sec/86400*100).toFixed(2)+'%';
      bg.append(bar);
      const label=document.createElement('div');label.textContent=short(day);
-     const val=document.createElement('div');val.textContent=sec===null?'--':Math.round(sec/60)+'m';
+     const val=document.createElement('div');val.textContent=sec===null?'ไม่มีข้อมูล':Math.round(sec/60)+'m';
      outer.append(bg,label,val);week.append(outer);
    }
    const all=$('scsUsageAll');all.replaceChildren();
-   for(const r of [...last.days].sort((a,b)=>b[0]-a[0])){
+   if(!last.days.length){
+     const div=document.createElement('div');div.className='scs-usage-line';div.textContent='ยังไม่มีประวัติที่บันทึก · จะเริ่มเมื่อ Reed ยืนยัน OPEN';all.append(div);
+   }else for(const r of [...last.days].sort((a,b)=>b[0]-a[0])){
      const div=document.createElement('div');div.className='scs-usage-line';
      div.textContent=r[0]+' · '+fmt(r[1])+' · Gap events: '+r[2];
      all.append(div);
@@ -5829,7 +5835,7 @@ if(saved){
      try{
        const parsed=JSON.parse(payload.toString());
        if(!validPacket(parsed))return;
-       last=parsed;retained=packet?.retain===true;received=Date.now();draw();
+       last=parsed;retained=packet?.retain===true;received=Date.now();if(!firstReceived)firstReceived=received;packetCount++;draw();
      }catch(_){}
    });
  }
@@ -5838,7 +5844,7 @@ if(saved){
  attach();draw();
 })();
 </script>
-<script src="./rh25-history.js?v=20261221-rh25-3" defer></script>
+<script src="./rh25-history.js?v=20261221-rh25-4" defer></script>
 <script src="./scs-rh25-1-repeated-gust.js?v=20261221a" defer></script>
 <script src="./scs-rh25-live-integration.js?v=20261221b" defer></script>
 </body></html>
