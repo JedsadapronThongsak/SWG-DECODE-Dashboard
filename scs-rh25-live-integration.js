@@ -60,6 +60,18 @@ function boot(){
    const connlabel='MQTT: '+(live?'LIVE':d.connected?'CONNECTED · TELEMETRY STALE':'OFFLINE');
    if(connection.textContent!==connlabel)connection.textContent=connlabel;
    if(save){save.disabled=!(live&&configSupported);save.title=save.disabled?'RH25: Cloud Save ยังไม่รองรับ · ต้องได้รับ repeated_gust.settings จาก RH25.1':'รองรับการบันทึกผ่าน MQTT cfg/set เมื่อ ESP32 ยืนยัน'}
+   const rgFields=['on','window','min','bursts','accum'].map(k=>document.getElementById('scsRg_'+k));
+   for(const f of rgFields)if(f)f.disabled=!(live&&configSupported);
+   // RH25 still publishes a read-only snapshot of the five monitor parameters.
+   // Do not pretend that MQTT /cfg/set is supported until an actual RH25.1 cfg/state is received.
+   if(live&&!configSupported&&d.t&&rgFields.every(Boolean) && d.t.rg_window_s!==undefined){
+      const [on,windowSec,minBurst,burstCount,accum]=rgFields;
+      on.checked=d.t.rg_enabled===true;
+      windowSec.value=d.t.rg_window_s??'';
+      minBurst.value=d.t.rg_min_burst_s??'';
+      burstCount.value=d.t.rg_burst_limit??'';
+      accum.value=d.t.rg_accum_limit_s??'';
+   }
    if(readoutValues){
      const t=live?d.t:null;
      const available=t&&t.rg_enabled!==undefined&&t.rg_window_s!==undefined;
