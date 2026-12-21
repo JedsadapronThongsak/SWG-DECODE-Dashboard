@@ -201,7 +201,7 @@ function paint(kind,canvas){
  if(css.width<10||css.height<10)return;
  canvas.width=Math.round(css.width*dpr);canvas.height=Math.round(css.height*dpr);
  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
- const w=css.width,h=css.height,plotLeft=43,plotRight=w-12,top=22,bottom=h-46;
+ const w=css.width,h=css.height,plotLeft=43,plotRight=w-12,top=12,bottom=h-46;
  ctx.fillStyle='#102d44';ctx.fillRect(0,0,w,h);
  ctx.strokeStyle='#2e5266';ctx.lineWidth=1;ctx.fillStyle='#9fc0d0';ctx.font='12px system-ui';
  const range=displayRange||getRange();const from=range.error?(rows[0]?.[0]||0):range.start;
@@ -244,8 +244,6 @@ function paint(kind,canvas){
    }
    ctx.stroke();
  }
- ctx.font='11px system-ui';ctx.fillStyle='#a7cbdb';
- ctx.fillText(kind==='wind'?'■ Wind AVG   ■ Wind MAX   ■ Gust MAX   ▰ Reed position':'■ Temperature AVG   ▰ Reed position',55,14);
 }
 function render(){
  const r=displayRange||getRange();
@@ -270,7 +268,16 @@ function mount(){
  <button id="scsH25Reload" type="button">↻ โหลดใหม่จาก SD</button></div>
  <div id="scsH25Custom" class="scsh25-custom" hidden><label>เริ่มต้น <input id="scsH25From" type="datetime-local"></label><label>สิ้นสุด <input id="scsH25To" type="datetime-local"></label><button id="scsH25Apply" type="button">แสดงผล</button></div>
  <div id="scsH25Status" class="scsh25-status" data-kind="pending">WAITING FOR RH25</div><div id="scsH25RangeText" class="scsh25-caption">ย้อนหลัง 24 ชั่วโมง</div><div id="scsH25Displayed" class="scsh25-caption" role="status"></div>
- <div class="scsh25-charts"><div><strong>🌬️ Wind RPM / Gust · Historical</strong><canvas id="scsH25Wind" aria-label="Wind and gust history from actual SD records" role="img"></canvas></div><div><strong>🌡️ Temperature °C · Historical</strong><canvas id="scsH25Temp" aria-label="Temperature history from actual SD records" role="img"></canvas></div></div>
+ <div class="scsh25-charts">
+  <div><div class="scsh25-chart-head"><strong>🌬️ Wind RPM / Gust · Historical</strong><button type="button" class="scs-chart-info-button" aria-expanded="false" aria-controls="scsH25WindInfo" title="วิธีอ่านกราฟลม">ⓘ</button></div>
+   <div class="scsh25-legend" aria-label="คำอธิบายสีกราฟลม"><span style="--swatch:#67d6d4">Wind AVG</span><span style="--swatch:#f4d36d">Wind MAX</span><span style="--swatch:#fa947d">Gust MAX</span><span class="scsh25-reed" style="--swatch:#29b99e">Reed OPEN</span><span class="scsh25-reed" style="--swatch:#ab9cea">CLOSED</span><span class="scsh25-reed" style="--swatch:#e7c56b">เปลี่ยนสถานะ</span><span class="scsh25-reed" style="--swatch:#687b91">UNKNOWN</span></div>
+   <div id="scsH25WindInfo" class="scs-chart-help" hidden><b>วิธีอ่าน:</b> แกนตั้งเป็น RPM และแกนนอนเป็นเวลา · <b>Wind AVG</b> คือค่าเฉลี่ยในแต่ละช่วง · <b>Wind MAX</b> คือค่าสูงสุดของลมในช่วง · <b>Gust MAX</b> คือยอดลมกระโชก จึงมักเป็นเส้นที่พุ่งสูงกว่า · แถบสีด้านล่างคือสถานะ Reed จริงของร่ม · เส้นขาดหมายถึงข้อมูล SD ขาด ไม่ใช่ค่า 0</div>
+   <canvas id="scsH25Wind" aria-label="Wind AVG cyan, Wind MAX yellow, Gust MAX coral and Reed state history from actual SD records" role="img"></canvas></div>
+  <div><div class="scsh25-chart-head"><strong>🌡️ Temperature °C · Historical</strong><button type="button" class="scs-chart-info-button" aria-expanded="false" aria-controls="scsH25TempInfo" title="วิธีอ่านกราฟอุณหภูมิ">ⓘ</button></div>
+   <div class="scsh25-legend" aria-label="คำอธิบายสีกราฟอุณหภูมิ"><span style="--swatch:#80dbdd">Temperature AVG</span><span class="scsh25-reed" style="--swatch:#29b99e">Reed OPEN</span><span class="scsh25-reed" style="--swatch:#ab9cea">CLOSED</span><span class="scsh25-reed" style="--swatch:#e7c56b">เปลี่ยนสถานะ</span><span class="scsh25-reed" style="--swatch:#687b91">UNKNOWN</span></div>
+   <div id="scsH25TempInfo" class="scs-chart-help" hidden><b>วิธีอ่าน:</b> แกนตั้งเป็น °C และแกนนอนเป็นเวลา · เส้นฟ้าคืออุณหภูมิเฉลี่ยจริงในแต่ละช่วงจาก SD · แถบสีด้านล่างแสดงตำแหน่งร่มในเวลาเดียวกัน เพื่อเทียบว่าอุณหภูมิสัมพันธ์กับการ OPEN/CLOSED หรือไม่ · เส้นขาดหมายถึงไม่มีข้อมูลในช่วงนั้น</div>
+   <canvas id="scsH25Temp" aria-label="Temperature average cyan and Reed state history from actual SD records" role="img"></canvas></div>
+ </div>
  <p id="scsH25Summary" class="scsh25-foot">ไม่มีข้อมูลจนกว่าจะได้รับข้อมูลจริงจาก SD</p><p class="scsh25-foot">ข้อมูลสรุปแต่ละช่วง: Wind AVG/MAX, Gust MAX, Temp AVG และ Reed สถานะจริง · ค่าที่ขาดแสดงเป็น Gap · กราฟ Live และ Thresholds เดิมอยู่ในหน้า ภาพรวม</p>`;
  if(dest.dataset.page==='logging')dest.append(elem);else dest.prepend(elem);
  for(const b of elem.querySelectorAll('[data-scs-range]'))b.addEventListener('click',()=>{
@@ -282,6 +289,10 @@ function mount(){
  });
  id('scsH25Reload').addEventListener('click',()=>requestHistory(true));
  id('scsH25Apply').addEventListener('click',loadHistoryFromCacheAndRequest);
+ for(const button of elem.querySelectorAll('.scs-chart-info-button'))button.addEventListener('click',()=>{
+   const box=id(button.getAttribute('aria-controls'));if(!box)return;
+   const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));box.hidden=!open;
+ });
  const now=new Date();
  const localVal=d=>{const offset=d.getTimezoneOffset()*60000;return new Date(d-offset).toISOString().slice(0,16)};
  id('scsH25To').value=localVal(now);id('scsH25From').value=localVal(new Date(now.getTime()-DAY*1000));
@@ -297,6 +308,25 @@ function mount(){
  document.addEventListener('visibilitychange',resume);
  window.addEventListener('pageshow',resume);
  resetDevice(activeDevice()||id('device')?.value?.trim()||'unknown');setLabel(requestedRange);showCache();render();return true;
+}
+function headingBefore(canvas){
+ let node=canvas?.previousElementSibling;
+ while(node&&node.tagName!=='H3')node=node.previousElementSibling;
+ return node;
+}
+function addDashboardGraphHelp(canvasId,helpHtml,legendHtml){
+ const canvas=id(canvasId);if(!canvas||id(canvasId+'Help'))return;
+ const heading=canvas.closest('.graph-panel')?.querySelector(':scope > h3')||headingBefore(canvas);if(!heading)return;
+ heading.classList.add('scs-chart-heading');
+ const button=document.createElement('button');button.type='button';button.className='scs-chart-info-button';button.textContent='ⓘ';button.title='วิธีอ่านกราฟ';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls',canvasId+'Help');heading.append(button);
+ const help=document.createElement('div');help.id=canvasId+'Help';help.className='scs-chart-help';help.hidden=true;help.innerHTML=helpHtml;heading.after(help);
+ button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));help.hidden=!open;});
+ if(legendHtml&&!canvas.parentElement.querySelector('[data-scs-legend="'+canvasId+'"]')){const legend=document.createElement('div');legend.className='scs-chart-color-key';legend.dataset.scsLegend=canvasId;legend.innerHTML=legendHtml;canvas.before(legend);}
+}
+function mountDashboardGraphHelp(){
+ addDashboardGraphHelp('windGraph','<b>วิธีอ่าน:</b> เส้นฟ้า RPM คือความเร็วลมปัจจุบัน · เส้นเหลือง Gust คือยอดลมกระโชก · เส้นประ Reserved / Warning / Critical คือเกณฑ์ที่ ESP32 ยืนยัน · Reed OPEN/CLOSED ด้านล่างใช้เทียบตำแหน่งร่มในเวลาเดียวกัน · ช่วงขาดคือ NO DATA ไม่ใช่ค่า 0');
+ addDashboardGraphHelp('tempGraph','<b>วิธีอ่าน:</b> เส้นฟ้าคืออุณหภูมิจริง °C · เส้นประ CLOSE / OPEN / Reserved คือเกณฑ์จาก ESP32 · Reed OPEN/CLOSED ด้านล่างช่วยเทียบตำแหน่งร่มกับอุณหภูมิ · ช่วงขาดคือ NO DATA ไม่ใช่ค่า 0');
+ addDashboardGraphHelp('rh20-trend','<b>วิธีอ่าน:</b> เส้นฟ้าแสดง Internal RAM Free ที่ Browser รับจริงจาก ESP32 · ค่าสูงหมายถึง RAM ว่างมากกว่า · เส้นขาดเมื่อข้อมูลห่างกันเกิน 90 วินาที และระบบจะไม่สร้างค่ามาเชื่อมเอง','<span style="--swatch:#5ec8ff">Internal RAM Free</span>');
 }
 function mountNavigation(){
  const nav=document.querySelector('header nav'),main=document.querySelector('main');
@@ -355,6 +385,7 @@ function mountSettingsRibbon(){
 }
 function boot(){
  if(!mount())return;
+ mountDashboardGraphHelp();
  attachClient();poll();
  if(!checkTimer)checkTimer=setInterval(poll,1000);
 }
