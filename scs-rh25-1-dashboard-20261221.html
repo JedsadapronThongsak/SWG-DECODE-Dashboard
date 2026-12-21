@@ -5894,8 +5894,12 @@ html.scs-ui-c:not(#scs-x) #swgxStrip{display:none!important}
 /* ---------- overview grid (Option C) ---------- */
 html.scs-ui-c:not(#scs-x) main section[data-page="overview"]:not([hidden]){display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:12px!important;align-items:start}
 html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>*{grid-column:1/-1!important;grid-row:auto!important;margin:0!important;order:30}
-html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>.swg-g6-stage{grid-column:span 6!important;grid-row:auto!important;order:1!important}
-html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>.swg-overview-wind{grid-column:span 6!important;grid-row:auto!important;order:2!important}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>.swg-g6-stage{grid-column:span 8!important;grid-row:auto!important;order:1!important}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>details[data-fold="ov-gauges"]{grid-column:span 4!important;grid-row:auto!important;order:1!important;align-self:stretch;margin:0!important;background:var(--c-card)!important;border:1px solid var(--c-line)!important;border-radius:14px!important;overflow:hidden}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>details[data-fold="ov-gauges"]>summary{min-height:48px;padding:12px 14px!important}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>details[data-fold="ov-gauges"]>#swgTopHud{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:0 10px 10px;margin:0!important}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>details[data-fold="ov-gauges"]>#swgHudLimit{padding:0 12px 10px;margin:0!important}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>.swg-overview-wind{grid-column:1/-1!important;grid-row:auto!important;order:2!important}
 html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsAttnCard{grid-column:span 4!important;grid-row:auto!important;order:3!important;align-self:stretch}
 html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsOpsCard{grid-column:span 4!important;grid-row:auto!important;order:4!important;align-self:stretch}
 html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsMoreHead{order:5!important}
@@ -5963,6 +5967,7 @@ details>summary .scs-bdg{margin-left:8px}
  html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>.swg-g6-stage,html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>.swg-overview-wind,
  html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsAttnCard,html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsOpsCard,
  html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsUsageMain,html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>details{grid-column:1/-1!important}
+ html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>details[data-fold="ov-gauges"]>#swgTopHud{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #scsDiagTop{grid-template-columns:1fr}
 }
 @media (max-width:1023px){
@@ -6182,6 +6187,7 @@ function layout(){
     if(usage&&!usage.dataset.scsCollapsible){usage.dataset.scsCollapsible='1';usage.hidden=true}
     const part=$('#scsObservedHoursDetails');if(usage&&part&&part.parentElement!==usage)usage.appendChild(part);
     const hud=$('#swgTopHud');const hudFold=hud&&hud.closest('details');if(hudFold&&hudFold.parentElement!==ov)ov.appendChild(hudFold);
+    if(hudFold&&!hudFold.dataset.scsGaugeDocked){hudFold.dataset.scsGaugeDocked='1';hudFold.open=true}
     const rg=$('#scsRepeatedGustBar'),wind=ov.querySelector(':scope>.swg-overview-wind');if(rg&&wind&&rg.parentElement!==wind)wind.appendChild(rg);
     if(!$('#scsMoreHead')){const h=document.createElement('div');h.id='scsMoreHead';h.innerHTML='<h3>More details</h3><button type="button" id="scsUsageToggle" aria-controls="scsUsageMain" aria-expanded="false">☂️ View OPEN hours</button>';ov.appendChild(h)}
     const usageBtn=$('#scsUsageToggle');
