@@ -5,7 +5,7 @@
 (()=>{
 'use strict';
 const PREFIX='scs-rh25-history-cache-v1:';
-const DAY=86400, MAX_SPAN=7*DAY;
+const DAY=86400, MAX_SPAN=7*DAY, REQUEST_TIMEOUT_MS=45000;
 const id=x=>document.getElementById(x);
 let attached=null,active=null,cache={},device='',requestedRange='24h',rawRequestCounter=0,readyPreviously=false,autoRequested=false;
 let rows=[],displayRange=null,resultState='WAITING FOR RH25',lastProgressAt=0,checkTimer=0;
@@ -80,15 +80,17 @@ function retainNote(){return rows.length?' · คงกราฟ SD ล่าส
 function failRequest(message){
  active=null;setState(message+retainNote(),'warning');render();
 }
-function requestHistory(){
+function requestHistory(force=false){
  const range=getRange();
  if(range.error){setState(range.error+retainNote(),'error');return;}
  if(!ready()){setState('MQTT OFFLINE / SUBSCRIBE PENDING · รอเชื่อมต่อ'+retainNote(),'pending');return;}
  const currentDevice=activeDevice();
  if(!currentDevice)return;
  if(currentDevice!==device){resetDevice(currentDevice);showCache();}
- // Same-range double click or connection callback must not cancel an in-flight scan.
- if(active&&active.range===requestedRange&&(requestedRange!=='custom'||(active.start===range.start&&active.end===range.end)))return;
+ // Automatic callbacks do not duplicate an in-flight scan. The visible reload button
+ // may force a fresh request so a lost MQTT/SD response can never lock the UI.
+ if(active&&active.range===requestedRange&&(requestedRange!=='custom'||(active.start===range.start&&active.end===range.end))&&!force)return;
+ if(force&&active)active=null;
  const reqId='h'+Date.now().toString(36)+(++rawRequestCounter).toString(36)+Math.random().toString(36).slice(2,8);
  active={id:reqId,range:requestedRange,start:range.start,end:range.end,bucket:range.bucket,rows:[],seq:0,status:'READING',at:Date.now()};
  autoRequested=true;lastProgressAt=Date.now();
@@ -161,7 +163,7 @@ function poll(){
  if(connected&&!autoRequested){autoRequested=true;requestHistory();}
  if(!connected&&readyPreviously)onDisconnect();
  readyPreviously=connected;
- if(active&&Date.now()-lastProgressAt>240000)failRequest('History timeout · ยังไม่มีข้อมูลครบ (SD / MQTT หลุดหรืออ่านช้า)');
+ if(active&&Date.now()-lastProgressAt>REQUEST_TIMEOUT_MS)failRequest('History timeout 45 วินาที · กดโหลดใหม่ได้ (ยังคงกราฟ SD ล่าสุดไว้)');
 }
 function paint(kind,canvas){
  if(!canvas)return;
@@ -219,7 +221,7 @@ function render(){
  const r=displayRange||getRange();
  const shown=id('scsH25Displayed');
  if(shown)shown.textContent=displayRange?'ข้อมูลที่กราฟแสดง ('+(displayRange.status||'CACHED')+'): '+formatTS(displayRange.start)+' – '+formatTS(displayRange.end)+' · '+ Math.round(displayRange.bucket/60)+' นาที/จุด · โหลดล่าสุด '+new Date(displayRange.savedAt||Date.now()).toLocaleString('th-TH'):'ยังไม่มีข้อมูล SD ที่อ่านสำเร็จ';
- const reload=id('scsH25Reload');if(reload)reload.disabled=!!active&&active.range===requestedRange;
+ const reload=id('scsH25Reload');if(reload){reload.disabled=false;reload.textContent=active?'↻ ยกเลิกและโหลดใหม่จาก SD':'↻ โหลดใหม่จาก SD';reload.setAttribute('aria-busy',String(!!active));}
  const label=id('scsH25Summary');if(label){
    const last=rows.length?rows[rows.length-1]:null;
    const gap=rows.reduce((n,x,i)=>n+(i>0&&x[0]-rows[i-1][0]>(r.bucket||60)*1.6?1:0),0);
@@ -242,7 +244,7 @@ function mount(){
  <p id="scsH25Summary" class="scsh25-foot">ไม่มีข้อมูลจนกว่าจะได้รับข้อมูลจริงจาก SD</p><p class="scsh25-foot">ข้อมูลสรุปแต่ละช่วง: Wind AVG/MAX, Gust MAX, Temp AVG และ Reed สถานะจริง · ค่าที่ขาดแสดงเป็น Gap · กราฟ Live และ Thresholds เดิมอยู่ในหน้า ภาพรวม</p>`;
  if(dest.dataset.page==='logging')dest.append(elem);else dest.prepend(elem);
  for(const b of elem.querySelectorAll('[data-scs-range]'))b.addEventListener('click',()=>{requestedRange=b.dataset.scsRange;setLabel(requestedRange);if(requestedRange!=='custom')loadHistoryFromCacheAndRequest();});
- id('scsH25Reload').addEventListener('click',requestHistory);
+ id('scsH25Reload').addEventListener('click',()=>requestHistory(true));
  id('scsH25Apply').addEventListener('click',loadHistoryFromCacheAndRequest);
  const now=new Date();
  const localVal=d=>{const offset=d.getTimezoneOffset()*60000;return new Date(d-offset).toISOString().slice(0,16)};
@@ -330,3 +332,4 @@ else boot();
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',foldObservedHours,{once:true});
  else foldObservedHours();
 })();
+
