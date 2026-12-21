@@ -119,33 +119,19 @@ function attachClient(){
  c.on('close',()=>{if(attached===c){active=null;setState('MQTT OFFLINE · ข้อมูลย้อนหลังล่าสุดอาจเป็น Cache','cached');}});
  if(c.connected)setTimeout(()=>{if(attached===c)requestHistory();},1000);
 }
-function line(ctx,values,start,end,y0,y1,color,width=2){
- let started=false,last=-1;
- ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();
- const top=22,bottom=214,left=42,right=980-14;
- for(const r of values){
-   const v=r[1],t=r[0];if(!Number.isFinite(v)||t<start||t>end){started=false;continue;}
-   const x=left+(t-start)/(end-start)*(right-left);
-   const y=bottom-(v-y0)/(y1-y0)*(bottom-top);
-   if(!started|| (last>=0&&t-last>r[2]*1.55))ctx.moveTo(x,y);
-   else ctx.lineTo(x,y);
-   started=true;last=t;
- }
- ctx.stroke();
-}
 function paint(kind,canvas){
  if(!canvas)return;
  const dpr=Math.min(window.devicePixelRatio||1,2.5);const css=canvas.getBoundingClientRect();
  if(css.width<10||css.height<10)return;
  canvas.width=Math.round(css.width*dpr);canvas.height=Math.round(css.height*dpr);
- const ctx=canvas.getContext('2d');ctx.scale(canvas.width/980,canvas.height/270);
- const w=980,h=270,plotLeft=42,plotRight=966,top=22,bottom=215;
+ const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+ const w=css.width,h=css.height,plotLeft=43,plotRight=w-12,top=22,bottom=h-46;
  ctx.fillStyle='#102d44';ctx.fillRect(0,0,w,h);
  ctx.strokeStyle='#2e5266';ctx.lineWidth=1;ctx.fillStyle='#9fc0d0';ctx.font='12px system-ui';
  const range=getRange();const from=range.error?(rows[0]?.[0]||0):range.start;
  const to=range.error?(rows.at(-1)?.[0]||from+3600):range.end;
  const valid=(kind==='wind'?rows.flatMap(r=>[r[1],r[2],r[3]]):rows.map(r=>r[4])).filter(Number.isFinite);
- if(!rows.length||!valid.length){ctx.fillStyle='#c8e2ec';ctx.font='17px system-ui';ctx.fillText('NO HISTORICAL DATA · รอข้อมูลจาก SD / RH25',plotLeft+50,115);return;}
+ if(!rows.length||!valid.length){ctx.fillStyle='#c8e2ec';ctx.font='bold 14px system-ui';ctx.fillText('NO HISTORICAL DATA',plotLeft+5,Math.round(h*.42));ctx.font='12px system-ui';ctx.fillText('รอข้อมูลจริงจาก SD / RH25',plotLeft+5,Math.round(h*.42)+23);return;}
  let minVal=Math.min(...valid),maxVal=Math.max(...valid);
  if(kind==='wind')minVal=Math.max(0,Math.min(minVal,0));
  if(maxVal-minVal<2){maxVal+=1;minVal-=1;}
@@ -156,16 +142,17 @@ function paint(kind,canvas){
    ctx.fillText((maxVal-(maxVal-minVal)*tick/4).toFixed(1),5,y+4);
  }
  const dt=Math.max(1,to-from);const px=t=>plotLeft+(t-from)/dt*(plotRight-plotLeft);
- for(let tick=0;tick<=4;tick++){
-   const t=from+dt*tick/4,x=px(t);ctx.fillStyle='#a5c3d1';
-   ctx.fillText(formatTS(t),Math.max(45,Math.min(900,x-25)),248);
+ for(let tick=0;tick<=2;tick++){
+   const t=from+dt*tick/2,x=px(t);ctx.fillStyle='#a5c3d1';
+   const label=dt>DAY?new Date(t*1000).toLocaleDateString('th-TH',{day:'2-digit',month:'2-digit'}):new Date(t*1000).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',hour12:false});
+   ctx.fillText(label,Math.max(plotLeft,Math.min(w-52,x-22)),h-14);
  }
  // Observed Reed endpoint state per bucket; mixed/unknown are explicitly distinct.
  for(const r of rows){
    if(r[0]<from||r[0]>to)continue;
-   const width=Math.max(2,(r.bucket||0)||(dt>0?((r[0]+(range.bucket||60)-r[0])/dt)*(plotRight-plotLeft):5));
+   const bucketWidth=dt>0?((range.bucket||60)/dt)*(plotRight-plotLeft):5;
    ctx.fillStyle=r[5]===1?'#29b99e':r[5]===0?'#ab9cea':r[5]===2?'#e7c56b':'#687b91';
-   ctx.fillRect(px(r[0]),220,Math.min(10,Math.max(2,width||4)),6);
+   ctx.fillRect(px(r[0]),bottom+4,Math.min(12,Math.max(2,bucketWidth||4)),6);
  }
  const sets=kind==='wind'?[
    {i:1,c:'#67d6d4',w:2.3},{i:2,c:'#f4d36d',w:1.7},{i:3,c:'#fa947d',w:2}]:[{i:4,c:'#80dbdd',w:2.4}];
