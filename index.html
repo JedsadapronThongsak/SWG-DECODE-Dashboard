@@ -5847,8 +5847,396 @@ if(saved){
 <script src="./rh25-history.js?v=20261221-rh25-4" defer></script>
 <script src="./scs-rh25-1-repeated-gust.js?v=20261221a" defer></script>
 <script src="./scs-rh25-live-integration.js?v=20261221b" defer></script>
+<style id="scs-ui-c-css">
+/* SCS RH25.1 · UI Option C (Balanced Consumer + Engineering) · production UI layer */
+html.scs-ui-c{--c-bg:#f4f6f8;--c-card:#fff;--c-seg:#f1f4f7;--c-line:#dfe5eb;--c-tx:#16202b;--c-mut:#5b6876;--c-acc:#1b4f8f;--c-acc2:#1b6fc4;
+ --c-ok:#127b48;--c-ok-bg:#e6f5ed;--c-warn:#955a00;--c-warn-bg:#fff2da;--c-bad:#c0242f;--c-bad-bg:#fce8ea;--c-info:#1d5ea8;--c-info-bg:#e6effa;--c-rail:232px}
+html.scs-ui-c:not(#scs-x) body{background:var(--c-bg)!important}
+/* ---------- status bar (always visible) ---------- */
+#scsStatusBar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--c-card);border:1px solid var(--c-line);border-radius:14px;
+ padding:9px 14px;margin:0 0 12px;box-shadow:0 1px 2px rgba(22,32,43,.05);position:sticky;top:8px;z-index:40;font-family:inherit;color:var(--c-tx)}
+#scsStatusBar .sb-l,#scsStatusBar .sb-r{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;min-width:0}
+#scsStatusBar .kv{display:flex;flex-direction:column;line-height:1.15;min-width:62px}
+#scsStatusBar .kv small{color:var(--c-mut);font-size:11px;font-weight:600}
+#scsStatusBar .kv b{font-size:14px;font-weight:800;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis}
+#scsStatusBar .kv.ok b{color:var(--c-ok)}#scsStatusBar .kv.warn b{color:var(--c-warn)}#scsStatusBar .kv.bad b{color:var(--c-bad)}#scsStatusBar .kv.info b{color:var(--c-info)}#scsStatusBar .kv.muted b{color:var(--c-mut)}
+.scs-chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--c-seg);color:var(--c-mut)}
+.scs-chip::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.scs-chip.ok{background:var(--c-ok-bg);color:var(--c-ok)}.scs-chip.warn{background:var(--c-warn-bg);color:var(--c-warn)}.scs-chip.bad{background:var(--c-bad-bg);color:var(--c-bad)}.scs-chip.info{background:var(--c-info-bg);color:var(--c-info)}
+#scsEngBtn{border:1px solid var(--c-line);background:var(--c-card);color:var(--c-tx);border-radius:10px;min-height:36px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer}
+html.scs-ui-c:not(#scs-x) #swgxStrip{display:none!important}
+/* ---------- engineering drawer ---------- */
+#scsEngDrawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,94vw);background:var(--c-card);border-left:1px solid var(--c-line);box-shadow:-12px 0 40px rgba(0,0,0,.16);
+ transform:translateX(105%);transition:transform .2s;z-index:1200;padding:16px;overflow:auto;color:var(--c-tx)}
+#scsEngDrawer[aria-hidden="true"]{visibility:hidden}
+#scsEngDrawer.open{transform:none;visibility:visible}
+#scsEngDrawer .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+#scsEngDrawer h3{margin:0;font-size:16px}
+#scsEngDrawer pre{font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--c-seg);border-radius:10px;padding:10px;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+#scsEngDrawer button{border:1px solid var(--c-line);background:var(--c-card);border-radius:10px;min-height:36px;padding:6px 12px;cursor:pointer;font-weight:700}
+#scsEngDrawer .mut{color:var(--c-mut);font-size:12px}
+/* ---------- new overview cards ---------- */
+.scs-c-card{background:var(--c-card);border:1px solid var(--c-line);border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(22,32,43,.05);min-width:0;color:var(--c-tx)}
+.scs-c-card .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.scs-c-card h3{margin:0;font-size:15px}
+.scs-alerts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.scs-alerts li{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:9px 12px;border-radius:12px;background:var(--c-seg);border-left:4px solid var(--c-mut)}
+.scs-alerts li b{font-size:13.5px}.scs-alerts li span{grid-column:1;color:var(--c-mut);font-size:12.5px}
+.scs-alerts li button{grid-row:1/3;grid-column:2;align-self:center;border:0;background:none;color:var(--c-tx);font-weight:700;cursor:pointer;min-height:36px}
+.scs-alerts li.warn{border-color:var(--c-warn);background:var(--c-warn-bg)}.scs-alerts li.bad{border-color:var(--c-bad);background:var(--c-bad-bg)}.scs-alerts li.info{border-color:var(--c-info);background:var(--c-info-bg)}
+.scs-empty{margin:0;padding:11px 12px;border-radius:12px;background:var(--c-ok-bg);color:var(--c-ok);font-size:13.5px;font-weight:600}
+.scs-empty.mut{background:var(--c-seg);color:var(--c-mut)}
+.scs-dl{margin:0}.scs-dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--c-line)}.scs-dl div:last-child{border:0}
+.scs-dl dt{color:var(--c-mut);font-size:12.5px}.scs-dl dd{margin:0;font-weight:700;font-size:13px;text-align:right;overflow-wrap:anywhere}
+.scs-link{border:1px solid var(--c-line);background:var(--c-card);border-radius:10px;min-height:38px;padding:7px 12px;font-weight:700;cursor:pointer;color:var(--c-tx);margin-top:10px}
+.scs-bdg{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;font-size:11.5px;font-weight:800;background:var(--c-seg);color:var(--c-mut)}
+.scs-bdg.warn{background:var(--c-warn);color:#fff}.scs-bdg.bad{background:var(--c-bad);color:#fff}
+/* ---------- overview grid (Option C) ---------- */
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]:not([hidden]){display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:12px!important;align-items:start}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>*{grid-column:1/-1!important;grid-row:auto!important;margin:0!important;order:30}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>.swg-g6-stage{grid-column:span 6!important;grid-row:auto!important;order:1!important}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>.swg-overview-wind{grid-column:span 6!important;grid-row:auto!important;order:2!important}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsAttnCard{grid-column:span 4!important;grid-row:auto!important;order:3!important;align-self:stretch}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsOpsCard{grid-column:span 4!important;grid-row:auto!important;order:4!important;align-self:stretch}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsUsageMain{grid-column:span 4!important;grid-row:auto!important;order:5!important;align-self:stretch}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsMoreHead{order:9!important}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>details{grid-column:span 6!important;grid-row:auto!important;order:10!important}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsLiveFirmwareBadge{order:40!important}
+html.scs-ui-c:not(#scs-x) #scsUsageMain{background:var(--c-card)!important;border:1px solid var(--c-line)!important;border-radius:14px!important;padding:14px 16px!important;box-shadow:0 1px 2px rgba(22,32,43,.05)!important}
+html.scs-ui-c:not(#scs-x) #scsUsageMain .scs-usage-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.scs-ui-c:not(#scs-x) .swg-overview-wind #scsRepeatedGustBar{margin:10px 0 0!important}
+#scsMoreHead{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 0!important}
+#scsMoreHead h3{margin:0;font-size:15px;color:var(--c-tx)}
+/* ---------- control: two columns on desktop ---------- */
+@media (min-width:1100px){
+ html.scs-ui-c:not(#scs-x) main section[data-page="control"]:not([hidden]){display:grid!important;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+ html.scs-ui-c:not(#scs-x) main section[data-page="control"]>*{grid-column:1/-1;margin:0!important}
+ html.scs-ui-c:not(#scs-x) main section[data-page="control"]>.panel{grid-column:span 1}
+}
+/* ---------- settings: category list on the left ---------- */
+#scsSetSearch{display:block;margin:0 0 10px}
+#scsSetSearch input{width:100%;border:1px solid var(--c-line);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;background:#fff;color:var(--c-tx);min-height:42px}
+#scsSetSearch small{display:block;color:var(--c-mut);font-size:12px;margin-top:5px}
+.scs-search-hidden{display:none!important}
+@media (min-width:1100px){
+ html.scs-ui-c:not(#scs-x) #cloud-settings:not([hidden]){display:grid!important;grid-template-columns:300px minmax(0,1fr);column-gap:16px;row-gap:0;align-items:start}
+ html.scs-ui-c:not(#scs-x) #cloud-settings>*{grid-column:2;margin-top:0!important;margin-bottom:12px!important}
+ html.scs-ui-c:not(#scs-x) #cloud-settings>#scsSetSide{grid-column:1;grid-row:1/span 60;position:sticky;top:76px;align-self:start}
+ html.scs-ui-c:not(#scs-x) #scsSetSide>*{margin:0 0 12px!important}
+ html.scs-ui-c:not(#scs-x) #scsSetSide .steps{display:grid!important;grid-template-columns:1fr!important;gap:8px}
+ html.scs-ui-c:not(#scs-x) #scsSetSide .steps button{width:100%}
+ html.scs-ui-c:not(#scs-x) #scsSetSide #scsSettingsRibbon>summary{pointer-events:none}
+ html.scs-ui-c:not(#scs-x) #scsSetSide .scs-category-buttons{display:grid!important;grid-template-columns:1fr!important;gap:2px!important}
+ html.scs-ui-c:not(#scs-x) #scsSetSide .scs-category-buttons button{justify-content:flex-start!important;text-align:left!important;width:100%;border-radius:10px!important}
+}
+/* ---------- diagnostics ---------- */
+#scsDiagTop{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:0 0 12px}
+#scsVerdict{border-left:5px solid var(--c-ok)}#scsVerdict.warn{border-left-color:var(--c-warn)}#scsVerdict.bad{border-left-color:var(--c-bad)}
+.scs-path{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.scs-path li{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--c-seg);color:var(--c-tx)}
+.scs-path li i{width:9px;height:9px;border-radius:50%;background:var(--c-mut)}.scs-path li.ok i{background:var(--c-ok)}.scs-path li.warn i{background:var(--c-warn)}.scs-path li.bad i{background:var(--c-bad)}
+.scs-path li+li::before{content:'→';margin-right:4px;color:var(--c-mut)}
+.scs-tools{display:grid;gap:8px}
+.scs-tools button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:1px solid var(--c-line);background:var(--c-card);border-radius:12px;min-height:46px;padding:8px 12px;font-weight:700;cursor:pointer;color:var(--c-tx)}
+.scs-tools button small{color:var(--c-mut);font-weight:600}
+details>summary .scs-bdg{margin-left:8px}
+/* ---------- navigation: desktop side rail ---------- */
+.scs-nav-label{display:none}
+@media (min-width:1024px){
+ html.scs-ui-c:not(#scs-x) body>header{position:fixed!important;left:0;top:0;bottom:0;width:var(--c-rail)!important;margin:0!important;padding:16px 12px!important;background:#fbfcfd!important;border-right:1px solid var(--c-line)!important;
+  display:flex!important;flex-direction:column!important;gap:14px;overflow-y:auto;z-index:50;box-shadow:none!important;border-radius:0!important}
+ html.scs-ui-c:not(#scs-x) body>header .top{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;position:static!important}
+ html.scs-ui-c:not(#scs-x) body>header .brand small{display:none!important}
+ html.scs-ui-c:not(#scs-x) body>header .connect{display:flex!important;flex-wrap:wrap!important;gap:6px!important;justify-content:flex-start!important;order:3}
+ html.scs-ui-c:not(#scs-x) body>header nav{display:flex!important;flex-direction:column!important;gap:3px!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;position:static!important;width:auto!important;max-width:none!important;overflow:visible!important}
+ html.scs-ui-c:not(#scs-x) body>header nav [data-nav]{width:100%!important;justify-content:flex-start!important;text-align:left!important;border-radius:10px!important;min-height:42px!important;padding:9px 12px!important;flex:none!important}
+ html.scs-ui-c:not(#scs-x) body>header nav .scs-nav-label{display:block;margin:14px 6px 4px;color:var(--c-mut);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+ html.scs-ui-c:not(#scs-x) body>main,html.scs-ui-c:not(#scs-x) body>main~footer,html.scs-ui-c:not(#scs-x) main>footer{margin-left:calc(var(--c-rail) + 4px)!important}
+ html.scs-ui-c:not(#scs-x) body>main{max-width:none!important;width:auto!important;padding:14px 20px 20px!important;box-sizing:border-box}
+ html.scs-ui-c:not(#scs-x) body>footer,html.scs-ui-c:not(#scs-x) main>footer{width:auto!important}
+}
+/* ---------- tablet / mobile ---------- */
+@media (max-width:1099px){
+ html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>.swg-g6-stage,html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>.swg-overview-wind,
+ html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsAttnCard,html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsOpsCard,
+ html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsUsageMain,html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>details{grid-column:1/-1!important}
+ #scsDiagTop{grid-template-columns:1fr}
+}
+@media (max-width:1023px){
+ #scsStatusBar{position:sticky;top:4px}
+}
+@media (max-width:560px){
+ #scsStatusBar{padding:8px 10px}
+ #scsStatusBar .sb-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:6px}
+ #scsStatusBar .kv{min-width:0}
+ #scsStatusBar .kv b{max-width:100%}
+ #scsEngBtn{grid-column:1/-1}
+ html.scs-ui-c:not(#scs-x) #scsUsageMain .scs-usage-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (prefers-reduced-motion:reduce){#scsEngDrawer{transition:none}}
+@media (min-width:1100px){html.scs-ui-c:not(#scs-x) #scsSetSide #scsSettingsRibbon>summary{display:none!important}
+ html.scs-ui-c:not(#scs-x) #scsSetSide .scs-category-buttons button{min-height:38px!important;font-size:13.5px!important}}
+#scsStatusBar .sb-r.dim .kv b{opacity:.6}
+#scsEngDrawer pre{color:var(--c-tx)!important;background:var(--c-seg)!important;opacity:1!important}
+#scsEngDrawer button,#scsEngDrawer h3,#scsEngDrawer .scs-tools button small{color:var(--c-tx)!important}
+#scsEngDrawer [data-x]{min-width:40px;font-size:16px}
+</style>
+<script id="scs-ui-c">
+/* SCS RH25.1 · UI Option C · PRODUCTION UI LAYER (2026-12-21)
+   - Adds: always-visible status bar, Needs-attention + Operation cards, engineering drawer (raw telemetry, read-only),
+     diagnostics verdict + engineering shortcuts, settings search + left category list, side navigation.
+   - Moves a few existing overview elements into the new grid. No element, id, handler, MQTT topic, JSON key,
+     API route or storage key is removed or renamed. Never publishes MQTT, never calls APIs, never changes safety/RF logic.
+   - Freshness threshold 20 s = the same value the existing G6 viewer uses. */
+(function(){
+'use strict';
+if(window.__scsUiC)return;window.__scsUiC=true;
+const FRESH_MS=20000;
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const en=()=>document.documentElement.dataset.swgLang==='en';
+const L=(th,e)=>en()?e:th;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const setH=(el,h)=>{if(el&&el.__h!==h){el.innerHTML=h;el.__h=h}};
+const txt=e=>e?(e.textContent||'').replace(/\s+/g,' ').trim():'';
+let last=null,lastAt=0,rxN=0;
+function go(page){const b=$('header nav [data-nav="'+page+'"]')||$('[data-nav="'+page+'"]');if(b)b.click()}
+
+/* read-only tap of the telemetry stream every other panel already uses */
+function tap(){if(typeof ingest!=='function'||ingest.__scsC)return;const prev=ingest;const w=function(t){prev.apply(this,arguments);if(t&&typeof t==='object'){last=t;lastAt=Date.now();rxN++;paint()}};w.__scsC=true;ingest=w}
+
+/* ---------- derived display state (no new rules: mirrors existing UI text + reported fields) ---------- */
+function state(){
+  const bs=$('#brokerStatus'),bt=txt(bs).toUpperCase();
+  const cloud=/OFFLINE|ไม่|ยังไม่|DISCONNECT|ERROR|ผิดพลาด|FAILED/.test(bt)?'bad':/ONLINE|CONNECTED|เชื่อมต่อแล้ว|LIVE/.test(bt)?'ok':'muted';
+  const age=lastAt?Math.round((Date.now()-lastAt)/1000):null;
+  const fresh=!last?'waiting':(Date.now()-lastAt)<=FRESH_MS?(cloud==='bad'?'cached':'live'):'stale';
+  const t=last||{};
+  const awEl=$('#swgG6AwningStatus');const aw=txt(awEl)||'--';const awS=(awEl&&awEl.dataset.state)||'';
+  const awTone=/fault|conflict/i.test(awS+aw)?'bad':/unknown|wait|รอ/i.test(awS+aw)?'warn':/moving/i.test(awS)?'info':'ok';
+  /* wind: firmware-reported safety words first, then reported limits (display only) */
+  const sw=String((t.safety_state||'')+' '+(t.safety_reason||'')).toUpperCase();
+  const rpm=typeof t.rpm==='number'?t.rpm:null;
+  const windConfigured=t.wind_limits_configured===true&&Number.isFinite(t.wind_warning_rpm)&&Number.isFinite(t.wind_critical_rpm);
+  let lvl=null;
+  if(/WIND_CRITICAL|WIND_UNSAFE/.test(sw))lvl='CRITICAL';
+  else if(t.wind_warning===true||t.wind_warning_latched===true||/WIND_WARNING/.test(sw))lvl='WARNING';
+  else if(rpm!=null&&!windConfigured)lvl='NOT CONFIGURED';
+  else if(rpm!=null&&rpm>=t.wind_critical_rpm)lvl='CRITICAL';
+  else if(rpm!=null&&rpm>=t.wind_warning_rpm)lvl='WARNING';
+  else if(rpm!=null&&windConfigured)lvl=L('ปกติ','Normal');
+  const wind=rpm==null?'--':Math.round(rpm)+' RPM · '+lvl;
+  const windTone=lvl==='CRITICAL'?'bad':lvl==='WARNING'||lvl==='NOT CONFIGURED'?'warn':rpm==null?'muted':'ok';
+  const phase=String(t.auto_retry_phase||'').toUpperCase();
+  let op=[L('ไม่มีงานค้าง','Idle'),'muted'];
+  if(/LOCKOUT/.test(phase))op=['LOCKOUT','bad'];
+  else if(phase&&!/^(IDLE|NONE|—|-|READY)$/.test(phase))op=[phase,'info'];
+  else if(t.rf_tx_running===true)op=['RF TX'+(t.rf_tx_direction?' · '+t.rf_tx_direction:''),'info'];
+  if(!last)op=['--','muted'];
+  const cmdAck=txt($('#ack'));
+  const subscribed=typeof subscriptionOK==='boolean'?subscriptionOK:null;
+  return {cloud,cloudTxt:txt(bs)||'--',age,fresh,t,aw,awTone,wind,windTone,windConfigured,op,phase,mode:t.control_mode||null,cmdAck,subscribed};
+}
+const freshLbl=s=>({live:L('Live · '+s.age+' วิ','Live · '+s.age+' s'),waiting:L('รอข้อมูล ESP32','Waiting for ESP32'),stale:L('ข้อมูลเก่า · '+s.age+' วิ','Stale · '+s.age+' s'),cached:L('ค่าล่าสุด (ไม่ Live)','Last received (not live)')})[s.fresh];
+const freshTone={live:'ok',waiting:'muted',stale:'warn',cached:'info'};
+
+/* ---------- builders ---------- */
+function bar(){
+  const b=document.createElement('div');b.id='scsStatusBar';b.setAttribute('role','region');b.setAttribute('aria-label','SCS live status');b.setAttribute('aria-live','off');
+  b.innerHTML=`<div class="sb-l"><span class="scs-chip" data-k="cloud"></span><span class="scs-chip" data-k="esp"></span><span class="scs-chip" data-k="fresh"></span></div>
+   <div class="sb-r"><span class="kv" data-k="mode"><small></small><b></b></span><span class="kv" data-k="aw"><small></small><b></b></span><span class="kv" data-k="wind"><small></small><b></b></span><span class="kv" data-k="op"><small></small><b></b></span>
+   <button type="button" id="scsEngBtn" aria-controls="scsEngDrawer" aria-expanded="false">⌘ <span></span></button></div>`;
+  return b;
+}
+function drawer(){
+  const d=document.createElement('aside');d.id='scsEngDrawer';d.setAttribute('aria-hidden','true');d.setAttribute('aria-label','Engineering');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.inert=true;
+  d.innerHTML=`<div class="hd"><h3></h3><button type="button" data-x>✕</button></div><p class="mut" data-k="meta"></p><pre data-k="raw"></pre>
+   <div class="scs-tools"><button type="button" data-go="ladder"></button><button type="button" data-go="logging"></button><button type="button" data-go="diagnostics"></button></div>`;
+  return d;
+}
+function card(id,title){const c=document.createElement('section');c.id=id;c.className='scs-c-card';c.innerHTML=`<div class="hd"><h3>${title}</h3><span data-k="b"></span></div><div data-k="body"></div>`;return c}
+
+function health(s){
+  const t=s.t,bad=[],warn=[],unknown=[];
+  if(!last)return {bad,warn,unknown:[L('ยังไม่มี Telemetry','No telemetry yet')]};
+  if(t.reed_conflict_confirmed===true||(t.reed_open_stable===true&&t.reed_closed_stable===true))bad.push('REED CONFLICT');
+  else if(t.reed_unknown_confirmed===true||(t.reed_open_stable===false&&t.reed_closed_stable===false))warn.push('REED UNKNOWN');
+  else if(typeof t.reed_open_stable!=='boolean'||typeof t.reed_closed_stable!=='boolean')unknown.push('Reed');
+  if(t.rtc_valid===false)bad.push('RTC INVALID');else if(typeof t.rtc_valid!=='boolean')unknown.push('RTC');
+  if(t.temperature_valid===false)bad.push('TEMPERATURE SENSOR');else if(typeof t.temperature_valid!=='boolean')unknown.push('Temperature');
+  if(t.sd_write_error===true)bad.push('SD WRITE ERROR');else if(t.sd_ready===false)warn.push('SD NOT READY');else if(typeof t.sd_ready!=='boolean')unknown.push('SD');
+  if(t.cpr_calibrated===false)warn.push('CPR NOT CALIBRATED');else if(typeof t.cpr_calibrated!=='boolean')unknown.push('CPR');
+  if(!s.windConfigured)warn.push('WIND LIMITS NOT CONFIGURED');
+  const safety=String((t.safety_state||'')+' '+(t.safety_reason||'')).toUpperCase();
+  if(/FAULT|UNSAFE|LOCKOUT|CRITICAL/.test(safety))bad.push(safety.trim());
+  else if(/BLOCK|NOT_CONFIGURED|NOT CONFIGURED/.test(safety))warn.push(safety.trim());
+  return {bad:[...new Set(bad)],warn:[...new Set(warn)],unknown:[...new Set(unknown)]};
+}
+
+function attention(s){
+  const a=[];
+  const h=health(s);
+  if(s.cloud==='bad')a.push(['bad',L('Cloud ไม่ได้เชื่อมต่อ','Cloud not connected'),s.cloudTxt,'diagnostics']);
+  if(s.fresh==='waiting'&&s.cloud!=='bad')a.push(['info',L('ยังไม่ได้รับข้อมูลจาก ESP32','No ESP32 data yet'),L('ตรวจ Device ID / Topic','Check Device ID / topic'),'diagnostics']);
+  if(s.fresh==='stale')a.push(['warn',L('ไม่ได้รับข้อมูลใหม่ '+s.age+' วินาที','No new data for '+s.age+' s'),L('ค่าที่เห็นเป็นค่าล่าสุด ไม่ใช่ Live','Values are last received, not live'),'diagnostics']);
+  if(s.windTone==='warn'&&s.windConfigured)a.push(['warn',L('ลม: ','Wind: ')+s.wind,L('ระบบทำงานตามเงื่อนไข Wind เดิม','Original wind rules apply'),'overview']);
+  if(s.windTone==='bad')a.push(['bad',L('ลม: ','Wind: ')+s.wind,L('ตรวจสถานะหุบและ Reed','Check close status and Reed'),'control']);
+  if(last&&!s.windConfigured)a.push(['warn','Wind Limits · NOT CONFIGURED',L('ตั้งค่า Warning/Critical ที่ Firmware ก่อนสรุป Normal','Configure Firmware Warning/Critical limits before showing Normal'),'settings']);
+  if(s.awTone==='bad')a.push(['bad',L('ร่ม: ','Awning: ')+s.aw,L('ดูรายละเอียด Reed / Interlock','See Reed / interlock detail'),'ladder']);
+  if(h.bad.some(x=>x.includes('RTC')))a.push(['bad','RTC INVALID',L('ตรวจ DS3231 และเวลา Firmware','Check DS3231 and Firmware clock'),'diagnostics']);
+  if(h.bad.some(x=>x.includes('TEMPERATURE')))a.push(['bad',L('Temperature Sensor ผิดปกติ','Temperature sensor fault'),L('ตรวจ DS18B20 และสายสัญญาณ','Check DS18B20 and wiring'),'diagnostics']);
+  if(h.bad.some(x=>x.includes('SD')))a.push(['bad','SD WRITE ERROR',L('ตรวจ SD Card และ Logging queue','Check SD card and logging queue'),'logging']);
+  if(s.op[1]==='bad')a.push(['bad','Auto Retry LOCKOUT',L('Reset ได้ที่ ตั้งค่า → เครื่องมือผู้ดูแล (ต้องใช้ Admin Key)','Reset in Settings → Admin tools (Admin Key)'),'settings']);
+  else if(s.op[1]==='info'&&s.op[0]!=='--')a.push(['info',L('กำลังทำงาน: ','Active: ')+s.op[0],L('รอ Reed ยืนยันตามขั้นตอนเดิม','Waiting for Reed confirmation'),'control']);
+  return a;
+}
+
+function paint(){
+  const s=state();
+  const b=$('#scsStatusBar');
+  if(b){
+    const set=(k,t,tone)=>{const e=b.querySelector('[data-k="'+k+'"]');if(!e)return;e.className=(e.classList.contains('kv')?'kv ':'scs-chip ')+tone;if(e.classList.contains('kv')){e.querySelector('small').textContent=t[0];e.querySelector('b').textContent=t[1];e.title=t[1]}else e.textContent=t}
+    set('cloud','Cloud · '+(s.cloud==='ok'?'Online':s.cloud==='bad'?'Offline':'--'),s.cloud);
+    set('esp','ESP32 · '+(s.fresh==='live'?'Online':s.fresh==='waiting'?L('รอ','waiting'):L('ไม่ตอบ','no reply')),s.fresh==='live'?'ok':s.fresh==='waiting'?'muted':'warn');
+    set('fresh',freshLbl(s),freshTone[s.fresh]);
+    set('mode',[L('โหมด','Mode'),s.mode||'--'],s.mode?(s.fresh==='live'?'ok':'muted'):'muted');
+    set('aw',[L('ร่ม','Awning'),s.aw],s.awTone);
+    set('wind',[L('ลม','Wind'),s.wind],s.windTone);
+    set('op',[L('งาน','Operation'),s.op[0]],s.op[1]);
+    const sr=b.querySelector('.sb-r');if(sr){sr.classList.toggle('dim',s.fresh!=='live');sr.title=s.fresh!=='live'?L('ค่าล่าสุดที่ได้รับ ไม่ใช่ Live','Last received values, not live'):''}
+    const eb=$('#scsEngBtn span');if(eb)eb.textContent=L('ข้อมูลวิศวกร','Engineering');
+  }
+  const at=$('#scsAttnCard');
+  if(at){const a=attention(s);at.querySelector('h3').textContent=L('ต้องให้ความสนใจ','Needs attention');
+    const bb=at.querySelector('[data-k="b"]');setH(bb,a.length?`<span class="scs-bdg ${a.some(x=>x[0]==='bad')?'bad':'warn'}">${a.length}</span>`:'');
+    setH(at.querySelector('[data-k="body"]'),a.length?`<ul class="scs-alerts">${a.map(x=>`<li class="${x[0]}"><b>${esc(x[1])}</b><span>${esc(x[2])}</span><button type="button" data-go="${x[3]}">${L('ดู','View')} →</button></li>`).join('')}</ul>`
+      :`<p class="scs-empty">✓ ${L('ไม่มีเรื่องที่ต้องจัดการ','Nothing needs attention')}</p>`)}
+  const oc=$('#scsOpsCard');
+  if(oc){const t=s.t;oc.querySelector('h3').textContent=L('งานที่กำลังทำ · Timer','Active operation · timers');
+    const ack=txt($('#controlAck'))||'--';
+    const v=x=>x==null||x===''?'--':esc(x);
+    setH(oc.querySelector('[data-k="body"]'),`<dl class="scs-dl">
+      <div><dt>${L('คำขอล่าสุด','Requested action')}</dt><dd>${v(t.requested_action)}</dd></div>
+      <div><dt>Auto Retry</dt><dd>${v(t.auto_retry_phase)}${t.auto_retry_last_result?' · '+esc(t.auto_retry_last_result):''}</dd></div>
+      <div><dt>RF TX</dt><dd>${t.rf_tx_running===true?'RUNNING'+(t.rf_tx_direction?' · '+esc(t.rf_tx_direction):''):t.rf_tx_running===false?'IDLE':'--'}</dd></div>
+      <div><dt>Config ACK</dt><dd>${esc(ack.replace(/^Last Cloud Config ACK:\s*/i,''))}</dd></div></dl>
+      <button type="button" class="scs-link" data-go="ladder">${L('Timer ทั้ง 9 ตัว · Interlock →','All 9 timers · interlock →')}</button>`)}
+  const mh=$('#scsMoreHead h3');if(mh)mh.textContent=L('รายละเอียดเพิ่มเติม','More details');
+  const dr=$('#scsEngDrawer');
+  if(dr){dr.querySelector('h3').textContent=L('ข้อมูลวิศวกร · Raw telemetry (อ่านอย่างเดียว)','Engineering · raw telemetry (read-only)');
+    dr.querySelector('[data-k="meta"]').textContent=last?L('รับแล้ว '+rxN+' packet · ล่าสุด '+s.age+' วินาทีที่แล้ว','Received '+rxN+' packets · last '+s.age+' s ago'):L('ยังไม่ได้รับ telemetry','No telemetry received yet');
+    if(dr.classList.contains('open'))dr.querySelector('[data-k="raw"]').textContent=last?JSON.stringify(last,null,1):'--';
+    const tb=dr.querySelectorAll('.scs-tools button');
+    tb[0].innerHTML='🪜 PLC Ladder · Interlock <small>20 rungs · 9 TON</small>';tb[1].innerHTML='SD Logging <small>CSV · History</small>';tb[2].innerHTML=L('ตรวจสอบการเชื่อมต่อ','Diagnostics')+' <small>MQTT · Health</small>'}
+  /* diagnostics verdict */
+  const vd=$('#scsVerdict');
+  if(vd){const node=(n,t)=>`<li class="${t}"><i></i>${n}</li>`;
+    const h=health(s);
+    const verdict=s.awTone==='bad'||s.op[1]==='bad'||s.cloud==='bad'||h.bad.length?['bad',L('มีปัญหาที่ต้องแก้','Action required')]:s.fresh!=='live'?['warn',L('ข้อมูลไม่สด','Data not live')]:h.warn.length?['warn',L('Monitoring มีคำเตือน','Monitoring has warnings')]:h.unknown.length?['warn',L('Monitoring ยังตรวจไม่ครบ','Monitoring incomplete')]:['ok',L('Monitoring ปกติ','Monitoring values normal')];
+    vd.className='scs-c-card '+verdict[0];
+    vd.querySelector('h3').textContent=L('สรุปผลการตรวจ','Diagnostic verdict');
+    setH(vd.querySelector('[data-k="b"]'),`<span class="scs-chip ${verdict[0]}">${verdict[1]}</span>`);
+    const subTone=s.subscribed===true?'ok':s.subscribed===false?(s.cloud==='ok'?'bad':'muted'):'muted';
+    const ackText=s.cmdAck&&s.cmdAck!=='--'?s.cmdAck:L('ยังไม่มี Command ACK','No command ACK yet');
+    const issueText=[...h.bad,...h.warn,...h.unknown.map(x=>'UNKNOWN '+x)].join(' · ');
+    setH(vd.querySelector('[data-k="body"]'),`<ol class="scs-path">${node('Browser','ok')}${node('Broker',s.cloud)}${node('Subscription',subTone)}${node('ESP32 Telemetry',s.fresh==='live'?'ok':s.fresh==='stale'?'warn':'muted')}</ol>
+      <p class="scs-dl" style="margin-top:8px;color:var(--c-mut);font-size:12.5px">${L('Command ACK (แยกจาก Telemetry)','Command ACK (separate from telemetry)')}: ${esc(ackText)}<br>${L('อัปเดตล่าสุด','Last update')}: ${s.age==null?'--':s.age+L(' วินาทีที่แล้ว',' s ago')}${issueText?' · '+esc(issueText):''}<br><strong>${L('Monitoring เท่านั้น · ไม่ใช่การอนุมัติ RF/Safety','Monitoring only · not RF/Safety approval')}</strong></p>`);
+    const tl=$('#scsDiagTools');if(tl){tl.querySelector('h3').textContent=L('เครื่องมือวิศวกร','Engineering tools');}
+  }
+  badges();
+}
+
+/* Warning/Error badge on folded panels (reads the panel's own visible status words) */
+function badges(){
+  for(const d of $$('main section[data-page="diagnostics"] details, main section[data-page="overview"]>details')){
+    const sum=d.querySelector(':scope>summary');if(!sum)continue;
+    let bd=sum.querySelector('.scs-bdg');
+    /* only live status elements (have an id) that the existing UI itself marks as error/warning */
+    const live=[...d.querySelectorAll('[id]')].filter(e=>!e.closest('summary')&&!e.hidden&&getComputedStyle(e).display!=='none'&&txt(e)!=='');
+    const bad=live.filter(e=>e.matches('.error,.bad,.fault,.danger,.crit,[data-tone=crit],[data-tone=bad],[data-state=fault]')).length;
+    const warn=live.filter(e=>e.matches('.warn,.warning,[data-tone=warn],[data-state=warn],[data-state=stale]')).length;
+    const k=bad?'bad':warn?'warn':'';const n=bad||warn;
+    if(!k){if(bd)bd.remove();continue}
+    if(!bd){bd=document.createElement('span');sum.appendChild(bd)}
+    bd.className='scs-bdg '+k;bd.textContent=n>9?'9+':String(n);bd.title=k==='bad'?'Error / Fault':'Warning';
+  }
+}
+
+/* ---------- layout ---------- */
+function layout(){
+  const main=$('main');if(!main)return;
+  if(!$('#scsStatusBar')){const banner=$('#scs-rh25-1-banner');const b=bar();if(banner)banner.after(b);else main.prepend(b)}
+  if(!$('#scsEngDrawer'))document.body.appendChild(drawer());
+  const nav=$('header nav');
+  if(nav&&!nav.querySelector('.scs-nav-label')){const lad=nav.querySelector('[data-nav="ladder"]');if(lad){const l=document.createElement('div');l.className='scs-nav-label';l.setAttribute('aria-hidden','true');l.textContent='Engineering';lad.before(l)}}
+  const nl=nav&&nav.querySelector('.scs-nav-label');if(nl)nl.textContent=L('เครื่องมือวิศวกร','Engineering');
+  const ov=$('main section[data-page="overview"]');
+  if(ov){
+    if(!$('#scsAttnCard'))ov.prepend(card('scsAttnCard','Needs attention'));
+    if(!$('#scsOpsCard'))$('#scsAttnCard').after(card('scsOpsCard','Operation'));
+    const usage=$('#scsUsageMain');if(usage&&usage.parentElement!==ov)ov.appendChild(usage);
+    const part=$('#scsObservedHoursDetails');if(usage&&part&&part.parentElement!==usage)usage.appendChild(part);
+    const hud=$('#swgTopHud');const hudFold=hud&&hud.closest('details');if(hudFold&&hudFold.parentElement!==ov)ov.appendChild(hudFold);
+    const rg=$('#scsRepeatedGustBar'),wind=ov.querySelector(':scope>.swg-overview-wind');if(rg&&wind&&rg.parentElement!==wind)wind.appendChild(rg);
+    if(!$('#scsMoreHead')){const h=document.createElement('div');h.id='scsMoreHead';h.innerHTML='<h3>More details</h3>';ov.appendChild(h)}
+  }
+  const set=$('#cloud-settings');
+  if(set&&!$('#scsSetSide')){
+    const side=document.createElement('div');side.id='scsSetSide';
+    const search=document.createElement('label');search.id='scsSetSearch';search.innerHTML='<span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search</span><input type="search" autocomplete="off"><small></small>';
+    const readPanel=[...set.children].find(c=>c.classList&&c.classList.contains('panel')&&c.querySelector('#readAll'));
+    const ribbon=$('#scsSettingsRibbon');
+    const anchor=readPanel||ribbon;
+    if(anchor){anchor.before(side);side.appendChild(search);if(readPanel)side.appendChild(readPanel);if(ribbon){side.appendChild(ribbon);if(matchMedia('(min-width:1100px)').matches)ribbon.open=true}}
+    search.querySelector('input').addEventListener('input',e=>filterSettings(e.target.value));
+  }
+  if($('#scsSetSearch')){const i=$('#scsSetSearch input');i.placeholder=L('ค้นหาการตั้งค่า… เช่น Wind, OLED, SSID','Search settings… e.g. Wind, OLED, SSID')}
+  const dg=$('main section[data-page="diagnostics"]');
+  if(dg&&!$('#scsDiagTop')){
+    const top=document.createElement('div');top.id='scsDiagTop';
+    const v=card('scsVerdict','Verdict');const tools=card('scsDiagTools','Engineering tools');
+    tools.querySelector('[data-k="body"]').innerHTML='<div class="scs-tools"><button type="button" data-go="ladder">🪜 PLC Ladder · Interlock <small>20 rungs · 9 TON</small></button><button type="button" data-go="logging">SD Logging <small>CSV · History</small></button><button type="button" data-eng>⌘ Raw telemetry <small>read-only</small></button></div>';
+    top.append(v,tools);
+    const h2=dg.querySelector(':scope>h2');if(h2)h2.after(top);else dg.prepend(top);
+  }
+}
+function filterSettings(q){
+  const set=$('#cloud-settings');if(!set)return;q=q.trim().toLowerCase();
+  if(q){const all=$('#scsSettingsRibbon .scs-category-buttons button');if(all)all.click()}
+  const cats=[...set.querySelectorAll(':scope>details, :scope>.settings-list>details, :scope>.panel.settings-list>details')].filter(d=>d.id!=='scsSettingsRibbon');
+  let n=0;
+  for(const d of cats){const hit=!q||txt(d).toLowerCase().includes(q);d.classList.toggle('scs-search-hidden',!hit);if(hit&&q){n++;d.open=true}}
+  const sm=$('#scsSetSearch small');if(sm)sm.textContent=q?L('พบ '+n+' หมวด','Found '+n+' categories'):'';
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g&&(g.closest('#scsStatusBar,#scsEngDrawer,.scs-c-card'))){e.preventDefault();const p=g.dataset.go;closeDrawer();go(p);return}
+  if(e.target.closest('#scsEngBtn,[data-eng]')){const d=$('#scsEngDrawer');const open=!d.classList.contains('open');d.classList.toggle('open',open);d.setAttribute('aria-hidden',String(!open));d.inert=!open;$('#scsEngBtn').setAttribute('aria-expanded',String(open));paint();if(open)d.querySelector('[data-x]').focus();return}
+  if(e.target.closest('#scsEngDrawer [data-x]')){closeDrawer();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+document.addEventListener('keydown',e=>{
+  const d=$('#scsEngDrawer');if(e.key!=='Tab'||!d?.classList.contains('open'))return;
+  const f=[...d.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&!x.hidden);
+  if(!f.length)return;const first=f[0],lastF=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();lastF.focus()}else if(!e.shiftKey&&document.activeElement===lastF){e.preventDefault();first.focus()}
+});
+function closeDrawer(){const d=$('#scsEngDrawer');if(d&&d.classList.contains('open')){d.classList.remove('open');d.setAttribute('aria-hidden','true');d.inert=true;const b=$('#scsEngBtn');if(b){b.setAttribute('aria-expanded','false');b.focus()}}}
+
+function boot(){
+  document.documentElement.classList.add('scs-ui-c');
+  const css=document.getElementById('scs-ui-c-css');if(css&&window.__SCS_UI_C_CSS&&!css.textContent)css.textContent=window.__SCS_UI_C_CSS;
+  tap();layout();paint();
+  setTimeout(()=>{tap();layout();paint()},1500);
+  setInterval(()=>{layout();paint()},1000);
+  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-swg-lang']});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
+</script>
 </body></html>
 
 <style id="swg-diag17-wind-ui">
 /* Visual wording only; telemetry keys and command processing retained. */
 </style>
+
