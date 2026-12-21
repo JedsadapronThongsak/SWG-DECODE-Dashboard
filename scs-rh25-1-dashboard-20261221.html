@@ -5781,7 +5781,8 @@ if(saved){
  };
  function draw(){
    if(!last){$('scsUsageState').textContent='WAITING FOR RH24';return;}
-   // When authoritative ESP32 RH24 usage is present, hide the older browser-only partial counter.\n   const older=document.getElementById('scsOpenHoursPanel');if(older)older.style.display='none';\n   const map=new Map(last.days.map(r=>[r[0],r]));
+   // ESP32 usage is primary; browser partial hours remain inside collapsed details.
+   const map=new Map(last.days.map(r=>[r[0],r]));
    const online=typeof client!=='undefined'&&!!client?.connected&&status?.online!==false;
    const live=online&&!retained&&received>0&&(Date.now()-received)<45000;
    $('scsUsageState').textContent=live?'LIVE · ESP32':'LAST SAVED · '+(online?'WAITING UPDATE':'OFFLINE');
@@ -5837,7 +5838,7 @@ if(saved){
  attach();draw();
 })();
 </script>
-<script src="./rh25-history.js?v=20261221-rh25-2" defer></script>
+<script src="./rh25-history.js?v=20261221-rh25-3" defer></script>
 <script src="./scs-rh25-1-repeated-gust.js?v=20261221a" defer></script>
 <script src="./scs-rh25-live-integration.js?v=20261221b" defer></script>
 </body></html>
