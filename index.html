@@ -5898,15 +5898,18 @@ html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>.swg-g6-stage{grid-
 html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>.swg-overview-wind{grid-column:span 6!important;grid-row:auto!important;order:2!important}
 html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsAttnCard{grid-column:span 4!important;grid-row:auto!important;order:3!important;align-self:stretch}
 html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsOpsCard{grid-column:span 4!important;grid-row:auto!important;order:4!important;align-self:stretch}
-html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsUsageMain{grid-column:span 4!important;grid-row:auto!important;order:5!important;align-self:stretch}
-html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsMoreHead{order:9!important}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsMoreHead{order:5!important}
+html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsUsageMain{grid-column:1/-1!important;grid-row:auto!important;order:6!important;align-self:stretch}
 html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>details{grid-column:span 6!important;grid-row:auto!important;order:10!important}
 html.scs-ui-c:not(#scs-x) main section[data-page="overview"]>#scsLiveFirmwareBadge{order:40!important}
 html.scs-ui-c:not(#scs-x) #scsUsageMain{background:var(--c-card)!important;border:1px solid var(--c-line)!important;border-radius:14px!important;padding:14px 16px!important;box-shadow:0 1px 2px rgba(22,32,43,.05)!important}
 html.scs-ui-c:not(#scs-x) #scsUsageMain .scs-usage-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 html.scs-ui-c:not(#scs-x) .swg-overview-wind #scsRepeatedGustBar{margin:10px 0 0!important}
-#scsMoreHead{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 0!important}
+#scsUsageMain[hidden]{display:none!important}
+#scsMoreHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 2px 0!important}
 #scsMoreHead h3{margin:0;font-size:15px;color:var(--c-tx)}
+#scsUsageToggle{border:1px solid var(--c-line);background:var(--c-card);color:var(--c-tx);border-radius:10px;min-height:38px;padding:7px 12px;font:700 13px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(22,32,43,.05)}
+#scsUsageToggle:hover{background:var(--c-seg)}
 /* ---------- control: two columns on desktop ---------- */
 @media (min-width:1100px){
  html.scs-ui-c:not(#scs-x) main section[data-page="control"]:not([hidden]){display:grid!important;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
@@ -6121,6 +6124,8 @@ function paint(){
       <div><dt>Config ACK</dt><dd>${esc(ack.replace(/^Last Cloud Config ACK:\s*/i,''))}</dd></div></dl>
       <button type="button" class="scs-link" data-go="ladder">${L('Timer ทั้ง 9 ตัว · Interlock →','All 9 timers · interlock →')}</button>`)}
   const mh=$('#scsMoreHead h3');if(mh)mh.textContent=L('รายละเอียดเพิ่มเติม','More details');
+  const usage=$('#scsUsageMain'),usageBtn=$('#scsUsageToggle');
+  if(usage&&usageBtn){const open=!usage.hidden;usageBtn.textContent=open?L('☂️ ซ่อนเวลาร่มกาง','☂️ Hide OPEN hours'):L('☂️ เรียกดูเวลาร่มกาง','☂️ View OPEN hours');usageBtn.setAttribute('aria-expanded',String(open))}
   const dr=$('#scsEngDrawer');
   if(dr){dr.querySelector('h3').textContent=L('ข้อมูลวิศวกร · Raw telemetry (อ่านอย่างเดียว)','Engineering · raw telemetry (read-only)');
     dr.querySelector('[data-k="meta"]').textContent=last?L('รับแล้ว '+rxN+' packet · ล่าสุด '+s.age+' วินาทีที่แล้ว','Received '+rxN+' packets · last '+s.age+' s ago'):L('ยังไม่ได้รับ telemetry','No telemetry received yet');
@@ -6174,10 +6179,13 @@ function layout(){
     if(!$('#scsAttnCard'))ov.prepend(card('scsAttnCard','Needs attention'));
     if(!$('#scsOpsCard'))$('#scsAttnCard').after(card('scsOpsCard','Operation'));
     const usage=$('#scsUsageMain');if(usage&&usage.parentElement!==ov)ov.appendChild(usage);
+    if(usage&&!usage.dataset.scsCollapsible){usage.dataset.scsCollapsible='1';usage.hidden=true}
     const part=$('#scsObservedHoursDetails');if(usage&&part&&part.parentElement!==usage)usage.appendChild(part);
     const hud=$('#swgTopHud');const hudFold=hud&&hud.closest('details');if(hudFold&&hudFold.parentElement!==ov)ov.appendChild(hudFold);
     const rg=$('#scsRepeatedGustBar'),wind=ov.querySelector(':scope>.swg-overview-wind');if(rg&&wind&&rg.parentElement!==wind)wind.appendChild(rg);
-    if(!$('#scsMoreHead')){const h=document.createElement('div');h.id='scsMoreHead';h.innerHTML='<h3>More details</h3>';ov.appendChild(h)}
+    if(!$('#scsMoreHead')){const h=document.createElement('div');h.id='scsMoreHead';h.innerHTML='<h3>More details</h3><button type="button" id="scsUsageToggle" aria-controls="scsUsageMain" aria-expanded="false">☂️ View OPEN hours</button>';ov.appendChild(h)}
+    const usageBtn=$('#scsUsageToggle');
+    if(usage&&usageBtn&&!usageBtn.dataset.bound){usageBtn.dataset.bound='1';usageBtn.addEventListener('click',()=>{usage.hidden=!usage.hidden;paint()})}
   }
   const set=$('#cloud-settings');
   if(set&&!$('#scsSetSide')){
