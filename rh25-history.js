@@ -315,3 +315,18 @@ function boot(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
 else boot();
 })();
+
+/* Fold browser-observed partial hours; keep ESP32 usage as the main report. */
+(()=>{
+ function foldObservedHours(){
+  const panel=document.getElementById('scsOpenHoursPanel');
+  if(!panel||document.getElementById('scsObservedHoursDetails'))return;
+  const details=document.createElement('details');details.id='scsObservedHoursDetails';
+  details.className='swg-details-panel';
+  const summary=document.createElement('summary');
+  summary.textContent='รายละเอียด · เวลาร่มกางที่นับเฉพาะตอนเปิดเว็บ (Partial)';
+  details.append(summary);panel.before(details);details.append(panel);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',foldObservedHours,{once:true});
+ else foldObservedHours();
+})();
