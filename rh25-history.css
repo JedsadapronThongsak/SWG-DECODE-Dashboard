@@ -5,6 +5,7 @@
 #scsH25Panel .scsh25-title small{display:block;color:#5f7a8b;font-size:11px;margin-top:3px}
 #scsH25Panel .scsh25-readonly{font-size:10px;font-weight:850;color:#147a79;border:1px solid #97c9d1;border-radius:40px;padding:5px 9px}
 #scsH25Panel button{appearance:none;border:1px solid #b7d4e4;background:#fff;color:#204864;min-height:34px;padding:6px 12px;border-radius:10px;font:750 11px system-ui,sans-serif;cursor:pointer}
+#scsH25Panel button:disabled,#scsH25Panel input:disabled{cursor:not-allowed!important;opacity:.68!important;filter:saturate(.55);box-shadow:none!important}
 #scsH25Panel .scsh25-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:12px 0}
 #scsH25Panel .scsh25-ranges{display:flex;flex-wrap:wrap;gap:5px}
 #scsH25Panel [data-scs-range][aria-pressed="true"]{background:#126f83!important;color:white!important;border-color:#126f83!important}
