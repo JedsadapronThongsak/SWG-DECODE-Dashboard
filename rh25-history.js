@@ -5,18 +5,18 @@
 (()=>{
 'use strict';
 const PREFIX='scs-rh25-history-cache-v1:';
-const DAY=86400, MAX_SPAN=7*DAY, REQUEST_TIMEOUT_MS=45000;
+const DAY=86400, MAX_SPAN=7*DAY, REQUEST_TIMEOUT_MS=45000, RELOAD_COOLDOWN_MS=8000;
 const id=x=>document.getElementById(x);
 let attached=null,active=null,cache={},device='',requestedRange='24h',rawRequestCounter=0,readyPreviously=false,autoRequested=false;
 let rows=[],displayRange=null,resultState='WAITING FOR RH25',lastProgressAt=0,checkTimer=0;
-let retry=null, lastRequestAt=0;
+let retry=null, lastRequestAt=0, reloadBlockedUntil=0;
 const loggingVisible=()=>!document.hidden && !id('scsH25Panel')?.closest('[data-page]')?.hidden;
 function safeStorageGet(k){try{return localStorage.getItem(k)}catch(_){return null}}
 function safeStorageSet(k,v){try{localStorage.setItem(k,v)}catch(_){}}
 const pretty=v=>Number.isFinite(v)?v.toFixed(1):'--';
 const formatTS=sec=>new Date(sec*1000).toLocaleString('th-TH',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',hour12:false});
 function resetDevice(next){
- if(next===device)return;device=next;active=null;retry=null;lastRequestAt=0;rows=[];displayRange=null;cache={};autoRequested=false;
+ if(next===device)return;device=next;active=null;retry=null;lastRequestAt=0;reloadBlockedUntil=0;rows=[];displayRange=null;cache={};autoRequested=false;
  try{const c=JSON.parse(safeStorageGet(PREFIX+device)||'{}');if(c&&typeof c==='object'&&c.version===1&&c.series)cache=c.series;}catch(_){}
 }
 function getRange(){
@@ -91,6 +91,13 @@ function recover(message){
  failRequest(message+' · กำลังลองใหม่อัตโนมัติ 1 ครั้ง');
 }
 function requestHistory(force=false,prior=null){
+ if(active||retry){
+   setState('กำลังอ่าน SD · กรุณารอให้คำขอปัจจุบันจบ'+retainNote(),'pending');render();return;
+ }
+ if(force&&Date.now()<reloadBlockedUntil){
+   const left=Math.max(1,Math.ceil((reloadBlockedUntil-Date.now())/1000));
+   setState('SD SYNC เพิ่งจบ · โหลดใหม่ได้ใน '+left+' วินาที'+retainNote(),'pending');render();return;
+ }
  const range=prior||getRange();
  if(range.error){setState(range.error+retainNote(),'error');return;}
  if(!ready()){setState('MQTT OFFLINE / SUBSCRIBE PENDING · รอเชื่อมต่อ'+retainNote(),'pending');return;}
@@ -146,6 +153,7 @@ function onHistory(topic,payload){
    return;
  }
  const request=active;active=null;
+ reloadBlockedUntil=Date.now()+RELOAD_COOLDOWN_MS;
  request.status=String(data.status||'UNKNOWN');
  const status=request.status,part=Number(data.missing_days)||0;
  const details=request.rows.length+' ช่วงเวลา · ไฟล์ขาด '+part+' วัน';
@@ -194,6 +202,7 @@ function poll(){
  }
  if(active && Date.now()-active.at>=900000)failRequest('อ่าน SD เกิน 15 นาที · ลองเลือกช่วงสั้นลง');
  else if(active && Date.now()-lastProgressAt>=REQUEST_TIMEOUT_MS)recover('ไม่ได้รับข้อมูล SD เพิ่มใน 45 วินาที');
+ if(!active&&!retry&&reloadBlockedUntil&&Date.now()>=reloadBlockedUntil){reloadBlockedUntil=0;render();}
 }
 function paint(kind,canvas){
  if(!canvas)return;
@@ -249,7 +258,11 @@ function render(){
  const r=displayRange||getRange();
  const shown=id('scsH25Displayed');
  if(shown)shown.textContent=displayRange?'ข้อมูลที่กราฟแสดง ('+(displayRange.status||'CACHED')+'): '+formatTS(displayRange.start)+' – '+formatTS(displayRange.end)+' · '+ Math.round(displayRange.bucket/60)+' นาที/จุด · โหลดล่าสุด '+new Date(displayRange.savedAt||Date.now()).toLocaleString('th-TH'):'ยังไม่มีข้อมูล SD ที่อ่านสำเร็จ';
- const reload=id('scsH25Reload');if(reload){reload.disabled=false;reload.textContent=active?'↻ ยกเลิกและโหลดใหม่จาก SD':'↻ โหลดใหม่จาก SD';reload.setAttribute('aria-busy',String(!!active));}
+ const busy=!!active||!!retry,cooling=!busy&&Date.now()<reloadBlockedUntil;
+ const reload=id('scsH25Reload');if(reload){reload.disabled=busy||cooling;reload.textContent=active?'กำลังอ่าน SD…':retry?'กำลังเตรียมลองใหม่…':cooling?'รอสักครู่…':'↻ โหลดใหม่จาก SD';reload.setAttribute('aria-busy',String(busy));}
+ for(const button of document.querySelectorAll?.('#scsH25Controls [data-scs-range]')||[])button.disabled=busy;
+ const apply=id('scsH25Apply');if(apply)apply.disabled=busy;
+ for(const input of document.querySelectorAll?.('#scsH25Custom input')||[])input.disabled=busy;
  const label=id('scsH25Summary');if(label){
    const last=rows.length?rows[rows.length-1]:null;
    const gap=rows.reduce((n,x,i)=>n+(i>0&&x[0]-rows[i-1][0]>(r.bucket||60)*1.6?1:0),0);
@@ -281,13 +294,14 @@ function mount(){
  <p id="scsH25Summary" class="scsh25-foot">ไม่มีข้อมูลจนกว่าจะได้รับข้อมูลจริงจาก SD</p><p class="scsh25-foot">ข้อมูลสรุปแต่ละช่วง: Wind AVG/MAX, Gust MAX, Temp AVG และ Reed สถานะจริง · ค่าที่ขาดแสดงเป็น Gap · กราฟ Live และ Thresholds เดิมอยู่ในหน้า ภาพรวม</p>`;
  if(dest.dataset.page==='logging')dest.append(elem);else dest.prepend(elem);
  for(const b of elem.querySelectorAll('[data-scs-range]'))b.addEventListener('click',()=>{
+   if(active||retry){setState('กำลังอ่าน SD · รอให้จบก่อนเปลี่ยนช่วงเวลา'+retainNote(),'pending');render();return;}
    const next=b.dataset.scsRange;
    if(next!==requestedRange){retry=null;active=null;requestedRange=next;render();}
    setLabel(requestedRange);
    if(next!=='custom')loadHistoryFromCacheAndRequest();
    else setState('เลือกช่วงเวลาแล้วกดแสดงผล'+retainNote(),'pending');
  });
- id('scsH25Reload').addEventListener('click',()=>requestHistory(true));
+ id('scsH25Reload').addEventListener('click',()=>{if(!active&&!retry)requestHistory(true);});
  id('scsH25Apply').addEventListener('click',loadHistoryFromCacheAndRequest);
  for(const button of elem.querySelectorAll('.scs-chart-info-button'))button.addEventListener('click',()=>{
    const box=id(button.getAttribute('aria-controls'));if(!box)return;
