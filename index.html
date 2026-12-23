@@ -2809,11 +2809,8 @@ html[data-swg-lang="en"] .swg-help-accordions div[data-lang="en"],html[data-swg-
 html[data-swg-lang="en"] .swg-help-accordions summary span[data-lang="en"]{display:inline!important}
 @media(max-width:650px){
  .top{gap:6px;padding:10px 12px 8px;a
-... 53435 bytes omitted ...
-;min-width:34px;padding:0!important}
- .swg-lang-segment button{min-width:34px!important;font-size:11px!important;padding:4px 8px!important;min-height:30px!important}
- nav{padding:8px 10px 12px;gap:6px}
- nav button{font-size:12px;min-height:42px;padding:7px 1px}
+... 53944 bytes omitted ...
+:7px 1px}
  nav button::before{font-size:16px!important}
  section[data-page="overview"] .swg-g6-stage{margin:0 0 10px;padding:11px;border-radius:18px}
  .swg-g6-top{display:block;min-height:95px}
@@ -3028,6 +3025,9 @@ section[data-page="overview"] .swg-temperature-quick{display:none!important} /* 
    if(card)card.dataset.level=value===null||scale===null?'unknown':critical!==null&&value>=critical?'critical':value>=warning?'over':'normal';
  }
  function paint(){
+   // Keep this folded HUD on the same canonical sample as the live status bar.
+   // This avoids losing RPM/temperature when another dashboard module wraps ingest().
+   if(telemetry&&typeof telemetry==='object'&&lastRx>last){t=telemetry;last=lastRx;}
    const fresh=last>0&&Date.now()-last<=20000&&!!lastRx&&Date.now()-lastRx<=20000&&!!client?.connected&&subscriptionOK===true&&status?.online!==false;
    const rpm=fresh?toNum(t?.rpm):null;
    const gust=fresh?toNum(t?.wind_gust_rpm):null;
