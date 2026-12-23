@@ -2808,9 +2808,388 @@ html[data-swg-lang="en"] [data-lang="en"]{display:revert!important}
 html[data-swg-lang="en"] .swg-help-accordions div[data-lang="en"],html[data-swg-lang="en"] .swg-help-lead[data-lang="en"],html[data-swg-lang="en"] .swg-help-foot[data-lang="en"]{display:block!important}
 html[data-swg-lang="en"] .swg-help-accordions summary span[data-lang="en"]{display:inline!important}
 @media(max-width:650px){
- .top{gap:6px;padding:10px 12px 8px;a
-... 53944 bytes omitted ...
-:7px 1px}
+ .top{gap:6px;padding:10px 12px 8px;align-items:center}.brand{flex:1 1 160px;min-width:0}
+ .brand small{font-size:10px;line-height:1.25;display:block;max-width:220px}
+ .connect{gap:5px;justify-content:flex-end;flex-wrap:wrap;max-width:200px}
+ .connect .status{font-size:10px;white-space:nowrap}
+ .swg-utility-actions{margin:0;gap:4px}
+ .swg-language-button,.swg-help-button{min-height:31px!important;padding:5px 9px!important;font-size:12px!important}
+ .swg-help-button span{display:none}
+ section[data-page="overview"] .swg-g6-scene{height:245px}
+ section[data-page="overview"] .swg-g6-stage{padding:9px}
+ .swg-g6-top{gap:5px}.swg-g6-badges{justify-content:flex-start}
+ .swg-g6-live,.swg-g6-preview-flag{font-size:10px!important;padding:5px 7px!important}
+ section[data-page="overview"] .swg-g6-state{padding:9px}
+ .swg-details-panel,.swg-display-options{margin:8px 0}
+ section[data-page="overview"] .panel{padding:12px}
+ nav{padding-left:9px;padding-right:9px}
+}
+
+@media(max-width:650px){
+ .top{display:flex;flex-direction:column;align-items:stretch;padding:9px 10px 8px;gap:6px}
+ .brand{width:100%;min-width:0;flex:none}
+ .brand h1{font-size:22px;white-space:nowrap;line-height:1.12}
+ .brand small{max-width:none;font-size:10px;white-space:normal}
+ .connect{display:flex;max-width:none;width:100%;justify-content:space-between;align-items:center;gap:5px;flex-wrap:nowrap}
+ .connect .status{font-size:9px;padding:6px 8px 6px 18px;min-height:30px}
+ .connect .status:before{left:7px}
+ #openSettings{padding:5px 8px!important;min-height:32px!important;font-size:11px!important;white-space:nowrap}
+ .swg-utility-actions{margin:0;gap:4px}
+ .swg-language-button,.swg-help-button{min-height:32px!important;padding:5px 8px!important}
+ nav button{font-size:12px}
+ .swg-g6-badges .swg-g6-preview-flag{width:auto;flex:0 0 auto}
+}
+</style>
+
+
+<script id="swg-v22-clean-js">
+(()=>{
+ 'use strict';
+ const overview=document.querySelector('section[data-page="overview"]');
+ const stage=overview?.querySelector('.swg-g6-stage');
+ const root=document.documentElement;
+ const languageButton=document.getElementById('swgLanguageButton');
+ const HELP=()=>typeof setTab==='function'&&setTab('help');
+ const back=document.getElementById('swgBackHome');if(back)back.addEventListener('click',()=>typeof setTab==='function'&&setTab('overview'));
+ // Reduce visual noise without deleting elements or their original IDs/event listeners.
+ if(stage){
+   const top=stage.querySelector('.swg-g6-top');
+   const flag=document.getElementById('swgG6PreviewFlag');
+   const live=document.getElementById('swgG6Live');
+   if(top && flag && live){let badges=document.createElement('span');badges.className='swg-g6-badges';top.append(badges);badges.append(live,flag);}
+   const choices=stage.querySelector('.swg-g6-preview-choices');
+   const toolbar=stage.querySelector('.swg-g6-toolbar');
+   const state=stage.querySelector('.swg-g6-state');
+   if(choices && toolbar && state){
+     const more=document.createElement('details');more.className='swg-display-options';
+     const summary=document.createElement('summary');summary.setAttribute('data-swg-translatable','1');summary.textContent='ตัวเลือกภาพและมุมมอง';
+     more.append(summary,choices,toolbar);state.after(more);
+   }
+ }
+ if(overview){
+   const panels=Array.from(overview.children).filter(el=>el.classList?.contains('panel'));
+   if(panels.length>1)panels[1].classList.add('swg-aux-metrics');
+   const charts=Array.from(overview.children).find(el=>el.classList?.contains('graphs'));
+   const graphInfo=Array.from(overview.children).find(el=>el.classList?.contains('graph-info'));
+   const preRF=document.getElementById('preRfBanner');
+   const lastPanel=panels[panels.length-1];
+   if(charts){
+     const detail=document.createElement('details');detail.className='swg-details-panel';detail.id='swgOverviewDetails';
+     const summary=document.createElement('summary');summary.textContent='กราฟและข้อมูลเชิงลึก';summary.setAttribute('data-swg-translatable','1');
+     detail.append(summary);charts.before(detail);
+     for(const node of [preRF,graphInfo,charts,lastPanel])if(node && node!==detail)detail.append(node);
+     detail.addEventListener('toggle',()=>{if(detail.open)requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))});
+     if(preRF){
+       const warning=document.createElement('div');warning.className='swg-simple-warning';warning.hidden=true;detail.before(warning);
+       const upd=()=>{const str=preRF.textContent||'';const critical=/\b(CRITICAL|FAULT|LOCKOUT|REED_CONFLICT|HIGH WIND)\b/i.test(str);warning.hidden=!critical;if(critical)warning.textContent=str.slice(0,260)};
+       new MutationObserver(upd).observe(preRF,{subtree:true,childList:true,characterData:true});upd();
+     }
+   }
+ }
+ const diagnostics=document.querySelector('section[data-page="diagnostics"]');
+ if(diagnostics){
+   const pre=document.getElementById('preRfDiagnostics');
+   const log=document.getElementById('log');const logPanel=log?.closest('.panel');
+   const more=document.createElement('details');more.className='swg-details-panel';more.id='swgDiagnosticsMore';
+   const title=document.createElement('summary');title.textContent='ข้อมูลขั้นสูงและ Activity Log';title.setAttribute('data-swg-translatable','1');more.append(title);
+   if(pre||logPanel){(pre||logPanel).before(more);if(pre)more.append(pre);if(logPanel)more.append(logPanel)}
+ }
+ document.querySelectorAll('#cloud-settings .settings-list > details').forEach(d=>d.open=false);
+ // language translation map inserted below (static text; never rewrites data payloads)
+ const TR={"ระบบตรวจวัดและควบคุมจำลอง · Cloud HMI v2.1.2 · G6 360° / MQTT Diagnostics":"SWG-DECODE · Cloud HMI v2.2 · XPENG G6","ยังไม่เชื่อมต่อ":"Not connected","เชื่อมต่อ Cloud ⚙":"Connect Cloud ⚙","ภาพรวม":"Overview","ควบคุม":"Control","ตั้งค่า":"Settings","ตรวจสอบ":"Diagnostics","ภาพรวมระบบ":"System overview","ค่าจาก ESP32 ตามเวลาจริง · ไม่มีการจำลองตัวเลขบนหน้าจอ":"Live values from ESP32 · no simulated sensor data","กำลังรอ ESP32 Telemetry":"Waiting for ESP32 telemetry","ดูรูปกันสาด":"Awning views","☂ ดูกาง OPEN":"☂ OPEN preview","▰ ดูหุบ CLOSED":"▰ CLOSED preview","◉ ตาม Reed จริง":"◉ Live Reed","PREVIEW ONLY · ไม่ใช่สถานะจริง":"PREVIEW ONLY · not live","ภาพต้นแบบดีไซน์ · แสดงกันสาด OPEN เสมอ · ไม่ใช่สถานะอุปกรณ์จริง":"Design concept: awning OPEN · not hardware state","↔ ลากเมาส์ / ลากนิ้วเพื่อหมุน · เลื่อนล้อเมาส์เพื่อซูม":"↔ Drag to rotate · scroll to zoom","ด้านหน้า":"Front","ด้านข้าง":"Side","ด้านหลัง":"Rear","หมุนอัตโนมัติ":"Auto rotate","รีเซ็ตมุม":"Reset angle","ภาพดีไซน์":"Concept image","ภาพประกอบ 8 มุมของ XPENG G6 พร้อมกันสาดทรงบาง ไม่ใช่โมเดล CAD จริง และการเปลี่ยนมุมภาพไม่ส่งคำสั่งควบคุมไป ESP32":"Eight illustrative XPENG G6 views with thin awning; not a true CAD model. Changing the view never commands the ESP32.","Wind Statistics · รายงานช่วงเวลา":"Wind statistics · time windows","กำลังรอ MQTT Telemetry...":"Waiting for MQTT telemetry...","MAX / AVG มาจาก ESP32 เท่านั้น ไม่ใช่ค่าจำลอง":"MAX / AVG from ESP32 only · no simulated values","ความเร็วลม":"Wind speed","ลมกระโชก":"Wind gust","อุณหภูมิภายนอก":"Outside temperature","ตำแหน่งร่ม":"Awning position","PRE-RF DIAGNOSTICS: รอค่าจริงจาก ESP32":"PRE-RF DIAGNOSTICS: waiting for ESP32","กราฟวิเคราะห์จาก ESP32":"ESP32 trend graphs","— ทุกเส้น Limit อ่านค่าจริงจาก Firmware เท่านั้น; หากยังไม่ตั้งค่า จะแสดง NOT CONFIGURED ไม่วาดค่าจำลอง":"— Limits use real Firmware values; unconfigured thresholds show NOT CONFIGURED.","ความเร็วลม · Wind RPM / Gust":"Wind · RPM / Gust","Wind Limits: รอ Telemetry จาก ESP32":"Wind limits: awaiting ESP32 telemetry","Reed: รอสถานะจาก ESP32":"Reed: waiting for ESP32","เส้นเกณฑ์และการแสดงผลกราฟลม":"Wind chart thresholds & overlays","เส้น Limit ที่ ESP32 ยืนยัน":"ESP32-confirmed thresholds","อ่าน Wind Limits จาก ESP32 เท่านั้น • เมื่อ Wind Limits ยังไม่ได้ตั้งค่าจะแสดง NOT CONFIGURED • ไม่มีปุ่มอนุมัติ RF ในหน้านี้":"Wind limits come from ESP32 only. Unapproved calibration shows NOT CONFIGURED. RF cannot be approved here.","อุณหภูมิ · Temperature °C":"Temperature · °C","Temperature Limits: รอ Telemetry จาก ESP32":"Temperature limits: waiting for ESP32","เส้นเกณฑ์และการแสดงผลกราฟอุณหภูมิ":"Temperature chart thresholds & overlays","อ่านค่า Temperature OPEN/CLOSE จริงจาก ESP32 · ตั้งค่าได้ที่แท็บ ตั้งค่า > ตารางเวลา/อุณหภูมิ แล้วรอ ACK จาก Firmware":"Actual OPEN/CLOSE thresholds from ESP32. Change in Settings → Schedule/Temperature; wait for ACK.","สถานะที่ต้องรู้":"System at a glance","การเชื่อมต่อ":"Connection","รอเชื่อมต่อ":"Connecting…","โหมดปัจจุบัน":"Current mode","เงื่อนไขลม":"Wind safety","ไปหน้าควบคุม":"Go to control","ไปหน้าตั้งค่า":"Go to settings","ควบคุมร่ม":"Awning control","เลือกโหมดก่อนสั่ง · คำสั่งอาจส่ง RF จริงเมื่อ Safety Gate ผ่าน (ไม่ต้อง ARM) · ตรวจสถานะล่าสุดก่อนใช้งาน":"Choose mode first. AUTO/MANUAL motor output is disabled.","สถานะการทำงาน:":"Operating status:","— การกด OPEN/CLOSE/STOP ยังไม่ทำให้ร่มเคลื่อนที่จริง":"— OPEN/CLOSE/STOP do not drive the physical awning in AUTO/MANUAL.","1. เลือกโหมดการทำงาน":"1. Select operating mode","โหมดปัจจุบันจาก ESP32:":"ESP32 confirmed mode:","กำลังอ่าน...":"Loading…","ระบบตัดสินใจตามเวลา อุณหภูมิ ลม และ Safety · RF อาจส่งจริงเมื่อ Safety Gate ผ่าน":"ESP32 checks schedule, temperature, wind and safety (AUTO output disabled)","ผู้ใช้กด OPEN / STOP / CLOSE โดยยังตรวจเงื่อนไข Safety":"Operator requests OPEN / STOP / CLOSE, subject to safety checks","ใช้ทดสอบกรณีพิเศษ: อาจส่ง RF จริง ต้องอนุญาตและกดค้าง 3 วินาที":"Special bench test · authorisation and 3-second hold required","กำลังรอข้อมูล...":"Waiting for data…","โหมด EMERGENCY สำหรับ":"EMERGENCY mode is for","จำลองคำสั่งเท่านั้น":"bench testing only","ข้ามเงื่อนไขลม / Schedule / Reed เฉพาะระดับ Intent; ห้ามนำไปใช้ข้ามระบบป้องกันของอุปกรณ์จริง":"Some wind/schedule/Reed intent checks are bypassed. Never use this to bypass physical safety protection.","ยืนยันเปลี่ยนโหมด":"Confirm mode change","ยังไม่มีคำสั่งเปลี่ยนโหมด":"No mode change requested","2. ส่งคำสั่ง":"2. Send control request","โหมดที่ ESP32 ยืนยัน":"ESP32-confirmed mode","ตรวจเงื่อนไขจาก ESP32":"ESP32 verifies safety","กดค้าง 3 วินาที":"Hold for 3 seconds","MANUAL: บางคำสั่งอาจไม่อนุญาต หาก Wind/Schedule/Safety ยังไม่พร้อม":"MANUAL: requests may be rejected if wind/schedule/safety conditions fail","กด OPEN หรือ CLOSE ค้าง 3 วินาทีต่อเนื่อง หากยกนิ้วก่อน ระบบยกเลิกคำสั่ง":"Hold OPEN or CLOSE for 3 seconds. Releasing early cancels the request.","รอเชื่อมต่อ HiveMQ":"Waiting for HiveMQ","3. สิทธิ์การใช้งาน Cloud":"3. Cloud permissions","สำหรับการเริ่มใช้ครั้งแรก หรือเมื่อต้องการอนุญาต Emergency Bench RFเท่านั้น":"For first-time authorisation or approved bench emergency testing only","สิทธิ์ Remote Manual":"Remote Manual permission","ตรวจสอบ...":"Checking…","สิทธิ์ Emergency":"Emergency permission","ไม่ใช่รหัส Wi-Fi / Google Sheets / HiveMQ และไม่บันทึกลงเครื่องอัตโนมัติ":"Not the Wi-Fi, Sheets or HiveMQ password. Not stored automatically.","เปิดสิทธิ์ควบคุม Cloud (ไม่เปลี่ยนโหมด)":"Enable Cloud control permission (does not change mode)","อนุญาต Emergency Bench RF":"Authorise Emergency bench test","เชื่อมต่อ Cloud ก่อน":"Connect Cloud first","รอข้อมูลสิทธิ์จาก ESP32":"Waiting for ESP32 permissions","รอข้อมูลสิทธิ์ Emergency":"Waiting for Emergency permission","ตั้งค่าระบบ":"System settings","แต่ละหมวดแยกจากกัน · กดบันทึกแล้วแก้เฉพาะค่าที่เปลี่ยนของหมวดนั้น":"Settings are organised into independent groups.","เมื่อเปิดหมวดเป็นครั้งแรก ให้กด":"When opening a group for the first time, select","อ่านค่าจาก ESP32":"Read from ESP32","ก่อนแก้ไข การบันทึกเป็นรายค่าและต้องได้รับ ACK; หากเกิดข้อผิดพลาดกลางทาง บางค่าอาจบันทึกแล้ว ให้กดอ่านซ้ำเพื่อตรวจสอบ":"before editing. Each value requires an ACK. If an error occurs, read again to verify which settings were saved.","อ่านค่าทุกหมวดจาก ESP32":"Read all groups from ESP32","อ่านด้วย Admin Key (กรอกในหน้า “ควบคุม”)":"Read with Admin Key (enter in Control)","ยังไม่อ่านข้อมูล":"Not read yet","ยังไม่มีการบันทึก":"No settings saved yet","1. ตารางเวลา / อุณหภูมิ / Hysteresis":"1. Schedule / Temperature / Hysteresis","เลือกวันจันทร์–อาทิตย์อิสระ และเวลาแบบนาฬิกา · ค่าช่วงเปิด/ปิดอุณหภูมิควรรอผลจาก Logging ก่อน ไม่ต้องเดาตัวเลข":"Choose weekdays and clock times. Use logged evidence before choosing temperature thresholds.","อ่านค่าหมวดนี้":"Read this group","ยกเลิกการแก้ไข":"Discard changes","บันทึกเฉพาะหมวดนี้":"Save this group","อ่านค่า Wind จาก ESP32":"Read wind values from ESP32","บันทึก Wind / ถอน Approval":"Save wind / revoke approval","กรอก RPM สองค่าคั่นด้วย comma; ไม่มีการเติมค่าทดลองอัตโนมัติ. หากต้อง Clear ให้กรอก CLEAR. Cloud ตั้งค่าได้เมื่อ ESP32 อนุญาต Cloud Settings;":"Enter two RPM values separated by a comma, or CLEAR to remove. Cloud editing requires ESP32 permission.","ไม่สามารถอนุมัติความปลอดภัยแทนการทดสอบที่หน้างาน":"On-site safety approval cannot be replaced by Cloud settings.","กำหนดจำนวนครั้งและเวลารอการยืนยันตำแหน่ง · ส่ง RF ซ้ำเมื่อ Reed ต้นทางยังยืนยันตำแหน่งเดิมและไม่พบการเคลื่อนที่ · เมื่อครบจำนวนจึง LOCKOUT · AUTO RF จริงเกิดได้เมื่อ Local Safety Gate ผ่าน; ไม่มี Receiver ACK":"Configure attempt count and Reed verification time; AUTO/MANUAL RF output remains off.","อ่านค่า":"Read","ยกเลิกแก้ไข":"Discard","บันทึก Auto Retry":"Save Auto Retry","ตั้งค่าการเปิดจอตลอดเวลา หรือให้จอพักหลังไม่ใช้งาน":"Configure display auto-sleep","บันทึก OLED":"Save OLED","เลือกประเภทข้อมูลและช่วงเวลาที่ส่งขึ้น Google Sheets; Token เดิมจะไม่ถูกแสดงกลับมาที่ Browser":"Choose logging types and upload interval; existing token is never returned to the browser.","บันทึก Google Sheets":"Save Google Sheets","6. Network / AP / HiveMQ (ขั้นสูง)":"6. Network / AP / HiveMQ (advanced)","⚠ การเปลี่ยน SSID, Host, Port, Device ID, Username หรือรหัสผ่านจะมีผลหลัง Restart; หากตั้งผิดอาจต้องกลับไปกู้ผ่าน AP. การแก้สิทธิ์สำคัญต้องใช้ Admin Key":"⚠ Network changes may require a restart. Wrong SSID/Host/credentials may require AP recovery. Admin Key required for privileged settings.","บันทึก Network (ขั้นสูง)":"Save network (advanced)","เครื่องมือสำหรับผู้ดูแล":"Administrator tools","การทดสอบ Sheets และ Reset Fault ไม่เกี่ยวกับการเปลี่ยนโหมด โปรดใช้เมื่อทราบผลกระทบ":"Sheets test and fault reset are separate from operating mode. Use with care.","ส่งรายการ TEST ไป Sheets":"Send TEST row to Sheets","รีเซ็ต Auto Retry Lockout":"Reset Auto Retry lockout","การรีสตาร์ตจะตัด Cloud ชั่วคราว และอาจทำให้ Firmware กลับเป็น AUTO ตามการออกแบบ":"Restart interrupts Cloud temporarily and may return Firmware to AUTO mode.","ตรวจสอบการเชื่อมต่อ":"Connection diagnostics","แยกสถานะ Browser → HiveMQ → ESP32 → ACK เพื่อหาต้นเหตุได้เร็ว":"Troubleshoot Browser → HiveMQ → ESP32 → ACK separately","การเชื่อมต่อและการยืนยันคำสั่ง":"Connection & command acknowledgment","Telemetry Troubleshooting · ตรวจหาสาเหตุ NO DATA":"Telemetry troubleshooting · NO DATA","BROKER CONNECTED ไม่ได้ยืนยันว่า ESP32 Publish Telemetry ได้ — โปรดตรวจ /api/status หากยัง NO DATA":"BROKER CONNECTED does not guarantee ESP32 telemetry publishing; check /api/status if NO DATA.","หาก MQTT RX เฉพาะ /status แต่ไม่มี /telemetry ให้ตรวจที่ ESP32:":"If MQTT receives /status but not /telemetry, inspect ESP32:","และ Device ID":"and Device ID","การ Subscribe":"Subscription","รอข้อมูล":"Waiting for data","ข้อความที่ได้รับ":"Messages received","Topic ล่าสุด":"Latest topic","ควรได้รับ":"Expected","กรุณาเชื่อมต่อ":"Please connect","ค่าจาก Firmware จริงเท่านั้น; PASS = Monitoring check ผ่าน ไม่ใช่ RF readiness; RF สถานะจริงอ่านจาก ESP32 และอาจส่งได้เมื่อผ่าน Local Safety Gate":"Real Firmware values only; MISSING = unknown, PENDING = not ready. AUTO/MANUAL RF and motor remain off.","สถานะ PASS จาก Telemetry ไม่ใช่การทดสอบ Safety Hardware; Reed limit-switch, CC1101 output, motion timeout, emergency fail-safe ต้องทดสอบแยกจริงก่อนเปิดใช้ RF":"Telemetry PASS is not a hardware safety test. Reed switches, RF, motion timeout and emergency fail-safe require physical validation.","ยังไม่เชื่อมต่อ Cloud":"Cloud not connected","เชื่อมต่อ HiveMQ Cloud":"Connect HiveMQ Cloud","เปิดอินเทอร์เน็ตก่อน · ESP32 ใช้ TLS 8883, Browser ใช้ WSS 8884/mqtt":"Internet required · ESP32 TLS 8883; browser WSS 8884/mqtt","เบราว์เซอร์จะจำ Host, Device ID และ Username เท่านั้น ไม่บันทึก Password":"The browser remembers Host, Device ID and Username, not the password.","ยกเลิก":"Cancel","เชื่อมต่อ":"Connect","ตัดการเชื่อมต่อ":"Disconnect","เปิดใช้ตารางเวลา":"Enable schedule","เวลาเริ่ม (ตามนาฬิกา)":"Start time (clock)","เวลาสิ้นสุด (ตามนาฬิกา)":"End time (clock)","วันที่อนุญาตให้เปิดร่ม":"Allowed weekdays","ใช้เงื่อนไขอุณหภูมิ":"Enable temperature logic","อุณหภูมิ OPEN,CLOSE (°C เช่น 45,35) — เว้นว่างหากรอผล Logging":"OPEN,CLOSE temperatures (°C, e.g. 45,35) — leave blank if awaiting logs","ชดเชยอุณหภูมิ (°C)":"Temperature offset (°C)","ชดเชย RPM ลม (เพื่อวิเคราะห์)":"Wind RPM offset (diagnostics)","Hysteresis ขั้นต่ำ (°C)":"Minimum hysteresis (°C)","หน่วงเวลาเปิด (วินาที)":"Open delay (seconds)","หน่วงเวลาปิด (วินาที)":"Close delay (seconds)","เปิดไว้อย่างน้อย (วินาที · สำรอง)":"Min open time (seconds · reserved)","ปิดไว้อย่างน้อย (วินาที · สำรอง)":"Min closed time (seconds · reserved)","เวลาฟื้นตัวจากลม (วินาที · สำรอง)":"Wind recovery (seconds · reserved)","Wind Warning,Critical (RPM) — กรอกคู่หรือ CLEAR":"Wind Warning,Critical (RPM) — enter pair or CLEAR","m/s per RPM · Optional calibration (กรอก CLEAR เพื่อลบ)":"m/s per RPM · optional calibration (CLEAR to remove)","เปิด Auto Retry (RF อาจส่งจริงเมื่อผ่าน Safety Gate)":"Enable Auto Retry (AUTO/MANUAL output disabled)","พยายามสูงสุด รวมครั้งแรก":"Maximum attempts (including first)","รอยืนยัน Reed ปลายทาง (วินาที)":"Reed endpoint timeout (seconds)","ช่วงห่างก่อน Retry (วินาที)":"Retry gap (seconds)","Reed ต้องนิ่ง (มิลลิวินาที)":"Reed settle time (ms)","Cooldown คำสั่งทิศเดิม (วินาที)":"Repeat direction cooldown (seconds)","ให้จอ OLED พักอัตโนมัติ":"Auto-sleep OLED","เวลารอก่อนดับจอ (นาที)":"OLED sleep timeout (minutes)","เปิดส่ง Google Sheets":"Enable Google Sheets","ส่งบันทึกเหตุการณ์":"Upload events","ส่งค่า RPM / อุณหภูมิเป็นระยะ":"Upload periodic RPM / temperature","ส่งตัวนับ OPEN / CLOSE":"Upload OPEN / CLOSE counters","ความถี่ในการส่ง Batch (วินาที)":"Batch interval (seconds)","จำนวนแถวต่อ Batch สูงสุด":"Maximum rows per batch","รอ Retry เมื่อส่งไม่สำเร็จ (วินาที)":"Retry delay on failed upload (seconds)","Token ใหม่ (เว้นว่าง = ใช้ค่าเดิม)":"New token (blank = keep existing)","เปิด AP ค้าง (นาที; 0 = ไม่ปิด)":"AP hold time (minutes; 0 = always on)","ระยะ Retry Wi-Fi (วินาที)":"Wi-Fi retry interval (seconds)","ระยะ Retry MQTT (วินาที)":"MQTT retry interval (seconds)","ความถี่ส่ง MQTT (วินาที)":"MQTT publish interval (seconds)","ชื่อ Wi-Fi (มีผลหลัง Restart)":"Wi-Fi SSID (after restart)","รหัส Wi-Fi ใหม่ (เว้นว่าง = เดิม)":"New Wi-Fi password (blank = retain)","HiveMQ Hostname (มีผลหลัง Restart)":"HiveMQ hostname (after restart)","HiveMQ Port (มีผลหลัง Restart)":"HiveMQ port (after restart)","Device ID (มีผลหลัง Restart)":"Device ID (after restart)","ESP32 MQTT Username (มีผลหลัง Restart)":"ESP32 MQTT username (after restart)","ESP32 MQTT Password ใหม่ (เว้นว่าง = เดิม)":"New ESP32 MQTT password (blank = retain)","Topic สำหรับส่ง Telemetry (มีผลหลัง Restart)":"Telemetry topic (after restart)","เปิด MQTT":"Enable MQTT","ใช้ TLS กับ Broker":"Use Broker TLS","อนุญาต Manual ผ่าน Cloud":"Allow Cloud Manual","อนุญาตแก้ Parameters ผ่าน Cloud (Admin Key)":"Allow Cloud parameter changes (Admin Key)","อนุญาต Emergency Bench RFผ่าน Cloud (Admin Key)":"Allow Cloud Emergency bench mode (Admin Key)","ตัวเลือกภาพและมุมมอง":"View options & angles","กราฟและข้อมูลเชิงลึก":"Charts & detailed information","ข้อมูลขั้นสูงและ Activity Log":"Advanced diagnostics & activity log","SWG-DECODE Cloud HMI v2.2 · Firmware V0.7.19 · AUTO/MANUAL RF MAY TRANSMIT WHEN SAFETY PASSES · MOTOR GPIO OFF · Bench RF ต้องแยก Receiver/มอเตอร์จริง · Safety ต้องทดสอบแยก":"SWG-DECODE Cloud HMI v2.2 · Firmware V0.7.19 · AUTO/MANUAL output OFF · Isolate motor for EMERGENCY RF bench tests","ระบบตรวจวัดและควบคุมจำลอง · Cloud HMI v2.2 · XPENG G6 · Clean UI":"Monitoring & control · Cloud HMI v2.2 · XPENG G6 · Clean UI","PREVIEW ONLY · ไม่ใช่สถานะ Reed จริง":"PREVIEW ONLY · not live Reed state","LIVE · ใช้สถานะ Reed จาก ESP32":"LIVE · ESP32 Reed endpoint","WAITING · ยังไม่มีข้อมูลจริง":"WAITING · no live data","ข้อมูลจริงจาก ESP32":"Live ESP32 telemetry","หยุดหมุน":"Stop rotation","กลับไปภาพหมุนหลายมุม":"Back to 8-view rotation","OPEN · กางเต็มแล้ว":"OPEN · fully extended","CLOSED · หุบเก็บแล้ว":"CLOSED · retracted","MOVING · ยังไม่ยืนยันปลายทาง":"MOVING · endpoint unconfirmed","UNKNOWN · ตำแหน่งไม่ยืนยัน":"UNKNOWN · position unconfirmed","FAULT · REED CONFLICT":"FAULT · REED CONFLICT","ตัวอย่างภาพเท่านั้น · ไม่ส่งคำสั่งไป ESP32":"Illustrative image only · no command sent"};
+ const enToTh=new Map(Object.entries(TR).map(([th,en])=>[en,th]));
+ let current='th';try{current=localStorage.getItem('swg-ui-lang-v22')==='en'?'en':'th'}catch(_){ }
+ const originals=new WeakMap();const translated=new Set();
+ const ignoredParent=(node)=>!!node.parentElement?.closest('script,style,pre,code,#hmiToast,#log,#notice,#cfgStatus,#cfgAck,#settingsResult,#swgG6Mode,#swgG6Reeds,#swgG6Outputs,#swgTelemHint');
+ const identify=node=>{
+   if(ignoredParent(node))return null;
+   const str=node.nodeValue||'';const trim=str.trim();if(!trim)return null;
+   if(originals.has(node))return originals.get(node);
+   let pair=null;
+   if(Object.hasOwn(TR,trim))pair={th:trim,en:TR[trim]};
+   else if(enToTh.has(trim))pair={th:enToTh.get(trim),en:trim};
+   if(pair){originals.set(node,pair);translated.add(node);}
+   return pair;
+ };
+ const applyNode=node=>{
+   if(node.nodeType!==Node.TEXT_NODE)return;
+   const pair=identify(node);if(!pair)return;
+   const raw=node.nodeValue||'';const v=raw.trim();
+   if(v!==pair.th && v!==pair.en){
+      // text replaced at runtime; this may now be telemetry or an MQTT status
+      originals.delete(node);translated.delete(node);
+      if(!identify(node))return;
+   }
+   const item=originals.get(node);if(!item)return;
+   const pre=(node.nodeValue||'').match(/^\s*/)?.[0]||'';
+   const suf=(node.nodeValue||'').match(/\s*$/)?.[0]||'';
+   const next=pre+item[current]+suf;
+   if(node.nodeValue!==next)node.nodeValue=next;
+ };
+ const processTree=node=>{
+   if(!node)return;
+   if(node.nodeType===Node.TEXT_NODE){applyNode(node);return;}
+   if(node.nodeType!==Node.ELEMENT_NODE || node.matches('script,style'))return;
+   const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+   while(walker.nextNode())applyNode(walker.currentNode);
+ };
+ function applyLanguage(lang){
+   current=lang==='en'?'en':'th';root.dataset.swgLang=current;root.lang=current;
+   if(languageButton){languageButton.textContent=current==='en'?'TH':'EN';languageButton.setAttribute('aria-label',current==='en'?'เปลี่ยนเป็นภาษาไทย':'Switch language to English');}
+   processTree(document.body);
+   try{localStorage.setItem('swg-ui-lang-v22',current)}catch(_){ }
+ }
+ // Watch only settings UI created at runtime, not the entire rapidly changing telemetry DOM.
+ for(const cfg of document.querySelectorAll('#cloud-settings .cloud-grid')){
+   let raf=0;new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;processTree(cfg)})}).observe(cfg,{childList:true,subtree:true});
+ }
+ // Translate UI state badges rewritten by the original, unchanged view/controller handlers.
+ // Guarded to avoid changing backend MQTT values, timestamps, counters or topics.
+ for(const id of ['swgG6PreviewFlag','swgG6Live','swgG6AwningStatus','swgG6Spin','swgG6ConceptBtn']){
+   const el=document.getElementById(id);if(!el)continue;
+   let raf=0;new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;processTree(el)})}).observe(el,{childList:true,subtree:true,characterData:true});
+ }
+ applyLanguage(current);
+ languageButton?.addEventListener('click',()=>applyLanguage(current==='en'?'th':'en'));
+ window.SwgI18n={set:applyLanguage,get:()=>current};
+})();
+</script>
+
+
+<style id="swg-v23-wind-fan-css">
+/* v2.3 DISPLAY ONLY · no hardware controls, no new MQTT commands */
+.swg-g6-scene .swg-wind-fan {
+  --swg-fan-color:#172638;
+  --swg-fan-period:2s;
+  position:absolute;z-index:3;left:clamp(9px,2.4%,24px);top:54px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:clamp(80px,12%,112px);min-height:104px;
+  padding:7px 5px 8px;border-radius:17px;
+  color:var(--swg-fan-color);background:rgba(252,254,255,.81);
+  border:1px solid rgba(155,181,212,.62);box-shadow:0 8px 22px rgba(25,59,100,.08);
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+}
+.swg-wind-fan .swg-fan-svg {width:clamp(49px,6.3vw,72px);height:clamp(49px,6.3vw,72px);display:block;overflow:visible}
+.swg-wind-fan .swg-fan-rotor {fill:currentColor;transform-origin:50% 50%;transform-box:view-box;animation:swg-fan-turn var(--swg-fan-period) linear infinite;animation-play-state:paused;will-change:transform}
+.swg-wind-fan[data-rotating="true"] .swg-fan-rotor {animation-play-state:running}
+.swg-wind-fan[data-state="stop"] {--swg-fan-color:#121820}
+.swg-wind-fan[data-state="normal"] {--swg-fan-color:#00a853}
+.swg-wind-fan[data-state="over"],.swg-wind-fan[data-state="critical"] {--swg-fan-color:#e02b35}
+.swg-wind-fan[data-state="unknown"] {--swg-fan-color:#435569}
+.swg-wind-fan[data-state="critical"] {border-color:#ef8d94;background:rgba(255,245,245,.92)}
+.swg-wind-fan .swg-fan-rpm {color:#213e5b;white-space:nowrap;font-size:10px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.swg-wind-fan .swg-fan-rpm strong {font-size:12px}
+.swg-wind-fan .swg-fan-label {display:block;max-width:100%;color:var(--swg-fan-color);text-align:center;font-size:9px;font-weight:850;line-height:1.2;letter-spacing:.025em;white-space:nowrap;margin-top:3px}
+@keyframes swg-fan-turn{to{transform:rotate(360deg)}}
+@media(max-width:650px){
+  .swg-g6-scene .swg-wind-fan {top:56px;left:7px;width:65px;min-height:79px;padding:4px 2px 5px;border-radius:12px}
+  .swg-wind-fan .swg-fan-svg{width:42px;height:42px}
+  .swg-wind-fan .swg-fan-rpm{font-size:9px}.swg-wind-fan .swg-fan-rpm strong{font-size:10px}
+  .swg-wind-fan .swg-fan-label{font-size:8px;letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .swg-wind-fan[data-rotating="true"] .swg-fan-rotor {animation-duration:calc(var(--swg-fan-period) * 2)}
+}
+</style>
+
+
+<script id="swg-v23-wind-fan-js">
+/* Wind fan is DISPLAY ONLY. Threshold source: ESP32 telemetry.wind_warning_rpm.
+   Literal state order: stale/missing -> unknown; RPM <= 0 -> black stopped;
+   no configured warning -> unknown (may rotate, but NEVER green);
+   0<RPM<warning -> green, RPM>=warning -> red, critical -> red critical.
+   Firmware configuration and freshness remain separate from colour. */
+(()=>{
+ 'use strict';
+ const fan=document.getElementById('swgWindFan');
+ const num=document.getElementById('swgFanRpm');
+ const label=document.getElementById('swgFanLabel');
+ if(!fan||!num||!label)return;
+ let sample=null,received=0;
+ const asN=(v)=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))?Number(v):null;
+ const isEn=()=>document.documentElement.dataset.swgLang==='en';
+ const text=(th,en)=>isEn()?en:th;
+ function paint(){
+   // Fail-safe data binding: later UI extensions may wrap/reassign ingest().
+   // Always recover the latest canonical MQTT telemetry used by the status bar.
+   if(telemetry&&typeof telemetry==='object'&&lastRx>received){sample=telemetry;received=lastRx;}
+   const fresh=received>0&&Date.now()-received<=20000&&!!lastRx&&Date.now()-lastRx<=20000&&!!client?.connected&&subscriptionOK===true&&status?.online!==false;
+   const r=sample?asN(sample.rpm):null;
+   const warning=sample?asN(sample.wind_warning_rpm):null;
+   const critical=sample?asN(sample.wind_critical_rpm):null;
+   const approved=sample?.wind_limits_configured===true;
+   let state='unknown',rotating=false,reason='';
+   if(!fresh||r===null||r<0){
+     reason=sample&&received>0?text('ข้อมูลเก่า','STALE'):text('รอข้อมูล','WAITING');
+   }else if(r<=0){
+     state='stop';reason=text('หยุด','STOP');
+   }else if(warning===null||warning<=0||(critical!==null&&critical<=warning)){
+     // Keep rotation measurement, but do not indicate in-spec without a valid limit.
+     rotating=true;reason=text('ไร้สเปก','NO LIMIT');
+   }else if(critical!==null&&critical>warning&&r>=critical){
+     state='critical';rotating=true;reason=text('เกินวิกฤต','CRITICAL');
+   }else if(r>=warning){
+     state='over';rotating=true;reason=text('เกินสเปก','OVER SPEC');
+   }else{
+     state='normal';rotating=true;reason=approved?text('ในสเปก','IN SPEC'):text('ต่ำกว่าเกณฑ์*','UNDER LIMIT*');
+   }
+   fan.dataset.state=state;
+   fan.dataset.rotating=String(rotating);
+   const dur=rotating&&r>0?60/r:2;
+   fan.style.setProperty('--swg-fan-period',dur.toFixed(5)+'s');
+   // Important: CSS animation rotates by motor-equivalent RPM, NOT a fabricated sensor value.
+   num.textContent=fresh&&r!==null&&r>=0?r.toFixed(1):'--';
+   label.textContent=reason;
+   const thHint=approved?'':text(' · ยังไม่ได้ตั้งค่าเกณฑ์',' · threshold not configured');
+   const tip=`${text('ใบพัดลม','Wind sensor fan')} · ${fresh&&r!==null?r.toFixed(1)+' RPM':text('ไม่มีข้อมูลสด','no fresh data')} · ${reason}${fresh&&r>0&&warning>0?' · Warning '+warning+' RPM':''}${fresh&&r>0?thHint:''}`;
+   fan.setAttribute('aria-label',tip);
+   fan.title=tip;
+ }
+ // Wrap the original MQTT telemetry ingestion chain rather than replacing it.
+ if(typeof ingest==='function'){
+   const originalIngest=ingest;
+   ingest=function(t){
+     originalIngest(t);
+     if(t&&typeof t==='object'){sample=t;received=Date.now();paint();}
+   };
+ }
+ setInterval(paint,1000);window.addEventListener('swg-broker-connection-state',paint);
+ // Language toggle only changes labels; it never changes safety thresholds.
+ document.getElementById('swgLanguageButton')?.addEventListener('click',()=>queueMicrotask(paint));
+ document.addEventListener('visibilitychange',paint);
+ window.SwgWindFan={update(t){sample=t;received=Date.now();paint()},get(){return {state:fan.dataset.state,rotating:fan.dataset.rotating,rpm:num.textContent,label:label.textContent}}};
+ paint();
+})();
+</script>
+
+
+<style id="swg-v24-preview-match">
+/* SWG-DECODE v2.4: layout-only visual improvement. Data from ESP32/MQTT unchanged. */
+:root{--swg-ink:#0d2047;--swg-sky:#168fea;--swg-glass:#f7fbff;--swg-border:#d9e6fa}
+html{min-width:320px;scroll-behavior:smooth}
+html body{color:#152b50!important;background:linear-gradient(135deg,#f2f7ff 0%,#e9f2ff 60%,#e5f0ff 100%)!important;font-family:"IBM Plex Sans Thai",system-ui,sans-serif}
+body::before,body::after,header::after{display:none!important}
+header{position:relative;box-shadow:none;background:transparent;border:0;padding-top:max(0px,env(safe-area-inset-top))}
+.top,header nav,main{max-width:none;width:100%;margin-inline:auto}
+.top{padding:14px clamp(14px,2vw,38px) 4px;display:flex;align-items:center;gap:20px}
+.brand h1{font-size:clamp(19px,1.9vw,29px);display:flex;align-items:center;gap:9px;white-space:nowrap;color:#102247!important;text-shadow:none;letter-spacing:-.045em}
+.swg-cloud-logo{width:clamp(32px,3.5vw,49px);height:auto;flex:none;filter:drop-shadow(0 4px 8px rgba(17,130,231,.1))}
+.brand small{font-size:11px;letter-spacing:.16em;font-weight:700;color:#516a8c;display:block;padding-left:clamp(40px,4vw,58px);margin-top:-3px}
+.connect{gap:10px;align-items:center;flex-wrap:nowrap}
+.connect .status{font-weight:800;text-transform:none;letter-spacing:0;border-color:#bfe6d6!important;border-radius:100px;padding:7px 12px 7px 26px;background:#d9f8e8;color:#075c39!important;font-size:13px;box-shadow:0 2px 13px rgba(28,144,95,.07)}
+.connect .status::before{background:#09b834!important;box-shadow:none!important;animation:none}
+#openSettings{order:9;border:1px solid #d3e1f7!important;background:rgba(255,255,255,.82)!important;box-shadow:0 4px 13px rgba(41,83,143,.1)!important;border-radius:50%!important;width:39px;min-width:39px;height:39px;min-height:39px;padding:0!important;font-size:0!important;color:#142955!important;display:grid;place-items:center}
+#openSettings::before{content:"⚙";font-size:24px;line-height:1}
+.swg-utility-actions{display:flex;align-items:center;gap:6px;margin:0}
+#swgLanguageButton{display:none!important}
+.swg-help-button{height:39px;min-height:39px!important;width:39px;min-width:39px;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;background:rgba(255,255,255,.88)!important;color:#102b55!important;border-color:#d3e1f7!important;font-size:21px!important;font-weight:800!important;box-shadow:0 4px 13px rgba(41,83,143,.1)!important}
+.swg-help-button span{display:none!important}
+.swg-lang-segment{display:flex;align-items:center;background:#fff;border:1px solid #cddffa;border-radius:23px;overflow:hidden;box-shadow:0 3px 10px rgba(20,79,151,.075)}
+.swg-lang-segment button{min-height:34px!important;min-width:42px!important;border:0!important;box-shadow:none!important;background:transparent!important;color:#233a60!important;border-radius:21px!important;padding:4px 13px!important;font-size:13px!important;font-weight:800!important}
+html:not([data-swg-lang="en"]) #swgLangTH,html[data-swg-lang="en"] #swgLangEN{background:linear-gradient(160deg,#008eff,#0066dc)!important;color:#fff!important;box-shadow:0 3px 9px rgba(0,106,218,.18)!important}
+nav{padding:10px clamp(12px,2vw,38px) 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+nav button{min-height:44px;font-size:clamp(13px,1.08vw,16px);font-weight:750;border-radius:15px!important;color:#18365a!important;border:1px solid #d4e1f6!important;background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(245,250,255,.8))!important;box-shadow:0 4px 11px rgba(22,76,147,.08)!important}
+nav button.selected{color:#fff!important;background:linear-gradient(125deg,#0484df,#0361cf)!important;border-color:#1178d8!important;box-shadow:0 6px 15px rgba(5,120,218,.18)!important}
+nav button[data-nav="overview"]::before{content:"⌂  ";font-size:20px;vertical-align:middle}
+nav button[data-nav="control"]::before{content:"◉  ";font-size:17px}
+nav button[data-nav="settings"]::before{content:"☷  ";font-size:18px}
+nav button[data-nav="diagnostics"]::before{content:"⌁  ";font-size:21px}
+main{padding:0 clamp(12px,2vw,38px) 60px}
+main section[data-page="overview"]>.page-title{display:none}
+main section[data-page="overview"]>.page-intro{display:none}
+section[data-page="overview"] .swg-g6-stage{padding:clamp(10px,1.6vw,22px);margin:0 0 14px;border-radius:23px;background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(227,240,255,.73));border:1px solid #cfdef5;box-shadow:0 8px 25px rgba(36,87,153,.065);overflow:hidden}
+.swg-g6-top{display:flex;align-items:flex-end;justify-content:space-between;gap:9px;min-height:55px;position:relative;flex-wrap:wrap}
+.swg-g6-top>div:first-child{min-width:0}
+.swg-g6-kicker{display:block;color:#112449;font-size:clamp(15px,1.75vw,25px)!important;font-weight:850!important;letter-spacing:.002em!important;line-height:1.25;padding-left:14px;position:relative}
+.swg-g6-kicker::before{content:"";width:4px;height:19px;position:absolute;left:0;top:3px;border-radius:4px;background:linear-gradient(#15daed,#007de8)}
+.swg-g6-top h2{font-size:clamp(17px,1.7vw,25px);color:#0f2043;letter-spacing:-.03em;line-height:1.24;margin:5px 0 0}
+.swg-g6-sub{color:#596e8a;font-weight:750;font-size:.65em}
+.swg-g6-badges{display:flex;gap:5px;align-items:center;justify-content:flex-end;max-width:100%;margin:0}
+.swg-g6-live,.swg-g6-preview-flag{padding:5px 9px!important;font-size:11px!important;border-radius:999px!important;white-space:nowrap}
+.swg-g6-live.ready,.swg-g6-preview-flag.live{background:#dff8e9!important;color:#086c35!important;border:1px solid #81d3a1!important}
+.swg-g6-preview-flag:not(.live){color:#8e6019;border-color:#e2c99d;background:#fff3e1}
+/* Visually faithful scene from the approved G6 mockup; original 8-photo turntable remains inside View options. */
+section[data-page="overview"] .swg-g6-scene{height:clamp(240px,43vh,620px);position:relative;margin:0 0 3px;border:0;border-radius:19px;background:transparent;overflow:hidden}
+.swg-g6-scene #swgG6Canvas{opacity:0;position:absolute;inset:0;z-index:0;transition:opacity .16s ease;touch-action:pan-y}
+.swg-gallery-art{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 55% 65%,#f9fcff 10%,#eaf3ff 75%,rgba(232,242,255,.0) 100%)}
+.swg-gallery-photo{position:absolute;width:min(85%,1100px);right:0;bottom:0;aspect-ratio:769/380}
+.swg-gallery-photo>img{mask-image:radial-gradient(ellipse 96% 110% at 52% 53%,#000 79%,transparent 102%);position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;object-position:right bottom;mix-blend-mode:multiply;filter:drop-shadow(0 12px 13px rgba(59,100,149,.04))}
+.swg-hero-open-canopy{position:absolute;z-index:2;width:117%;height:43%;left:-8%;top:-16%;overflow:visible;filter:drop-shadow(0px 3px 3px rgba(24,48,80,.12));display:none}
+.swg-gallery-art[data-awning="open"] .swg-hero-open-canopy{display:block}
+.swg-g6-scene.turntable-active #swgG6Canvas{opacity:1;z-index:2}
+.swg-g6-scene.turntable-active .swg-gallery-art{display:none}
+.swg-g6-scene:not(.turntable-active) .swg-g6-angle,.swg-g6-scene:not(.turntable-active) .swg-g6-drag{display:none!important}
+.swg-g6-scene .swg-wind-fan{z-index:3;left:3.6%;top:32%;width:clamp(60px,14%,158px);min-height:0;padding:0;background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important}
+.swg-wind-fan .swg-fan-svg{width:clamp(57px,8vw,120px);height:clamp(57px,8vw,120px);filter:drop-shadow(0 2px 5px rgba(20,70,95,.07))}
+.swg-wind-fan .swg-fan-rpm,.swg-wind-fan .swg-fan-label{display:none}
+section[data-page="overview"] .swg-g6-state{display:flex;align-items:center;gap:16px;min-height:69px;padding:10px clamp(12px,2vw,24px);background:linear-gradient(110deg,rgba(255,255,255,.86),rgba(247,251,255,.86));border:1px solid #d7e3f6;border-radius:19px;margin-top:1px;box-shadow:0 5px 15px rgba(45,100,161,.06)}
+.swg-g6-state::before{content:"▱";width:58px;min-width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:40px;line-height:1;color:#048930;background:linear-gradient(145deg,#e0fae9,#b5f4cc)}
+.swg-g6-state-primary{min-width:0;flex:1}
+.swg-g6-state-primary small{color:#334866;letter-spacing:.035em;font-weight:850;font-size:clamp(10px,1.15vw,15px);line-height:1.2}
+.swg-g6-state-primary strong{font-size:clamp(19px,2.35vw,35px);line-height:1.2;font-weight:850;letter-spacing:-.015em;color:#07842f!important}
+.swg-g6-state-primary strong[data-state="unknown"],.swg-g6-state-primary strong[data-state="moving"]{color:#97701d!important}
+.swg-g6-state-primary strong[data-state="fault"]{color:#cf2a40!important}
+.swg-g6-state-secondary{border:0;border-left:1px solid #ccdced;padding-left:18px;font-size:13px}
+section[data-page="overview"] .swg-g6-stage>.swg-display-options{margin:9px 0 0}
+.swg-turntable-toggle{margin:8px 0;padding:8px 12px!important;min-height:34px!important;background:#e1f2ff!important;color:#1c5280!important;border-color:#acd5f1!important}
+/* 4 key values only on overview; full trends and other telemetry remain in collapsible details. */
+section[data-page="overview"] .swg-overview-wind{padding:clamp(11px,1.6vw,24px)!important;margin:0 0 11px;border-radius:22px!important;background:linear-gradient(135deg,#fff,rgba(248,252,255,.94))!important;border:1px solid #d6e2f5!important;box-shadow:0 7px 21px rgba(30,83,152,.055)!important}
+.swg-overview-wind>h2{color:#0f2349!important;font-size:clamp(16px,1.6vw,23px);font-weight:850;letter-spacing:-.025em;margin:0 0 10px;display:flex;gap:7px;align-items:center}
+.swg-overview-wind>h2::before{display:none}
+.swg-wind-head-icon{font-size:27px;color:#168dea;line-height:1}
+.swg-wind-head-chart{margin-left:auto;color:#1685e5;border:1px solid #d1e3ff;border-radius:12px;background:#f5faff;padding:2px 9px;font-size:26px;line-height:1.15}
+#swgWindSummary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,.9vw,14px)}
+#swgWindSummary>.card{min-width:0;min-height:76px;border-radius:14px;border:1px solid #cfe1fa;padding:10px clamp(6px,.95vw,18px);box-shadow:none;display:flex;flex-direction:column;justify-content:center;gap:0}
+#swgWindSummary>.card::before{display:none}
+#swgWindSummary>.card:nth-child(1){background:linear-gradient(135deg,#eaf4ff,#e0eeff)!important}
+#swgWindSummary>.card:nth-child(2){background:linear-gradient(135deg,#f4efff,#eae8ff)!important;border-color:#e0d7fb}
+#swgWindSummary>.card:nth-child(3){background:linear-gradient(135deg,#e4fbf8,#dcf7f3)!important;border-color:#c9eee8}
+#swgWindSummary>.card:nth-child(4){background:linear-gradient(135deg,#fff5eb,#fff0e5)!important;border-color:#fae3d0}
+#swgWindSummary>.card:nth-child(n+5){display:none}
+#swgWindSummary>.card:nth-child(2) small,#swgWindSummary>.card:nth-child(3) small,#swgWindSummary>.card:nth-child(4) small{font-size:0!important}
+#swgWindSummary>.card:nth-child(2) small::before{content:"MAX";font-size:clamp(11px,1vw,15px)}
+#swgWindSummary>.card:nth-child(3) small::before{content:"AVG";font-size:clamp(11px,1vw,15px)}
+#swgWindSummary>.card:nth-child(4) small::before{content:"GUST";font-size:clamp(11px,1vw,15px)}
+#swgWindSummary>.card strong::after{content:"RPM";display:block;font-size:clamp(9px,.87vw,13px);font-weight:700;letter-spacing:.02em;color:#5d779b;line-height:1.25}
+#swgWindSummary>.card small{font-size:clamp(9px,1vw,14px);color:#3e608d;font-weight:800;letter-spacing:0;line-height:1.3}
+#swgWindSummary>.card:nth-child(2) small{color:#7535ad}
+#swgWindSummary>.card:nth-child(3) small{color:#119777}
+#swgWindSummary>.card:nth-child(4) small{color:#b85b17}
+#swgWindSummary>.card strong{font-size:clamp(17px,2vw,32px);font-weight:850;letter-spacing:-.045em;color:#0d234c;margin:1px 0 0}
+.swg-fan-legend{border-top:1px solid #d5e2f2;margin-top:12px;padding:10px 3px 0;display:flex;align-items:center;justify-content:space-around;gap:10px;color:#162d53;font-size:12px}
+.swg-fan-legend-title{font-size:12px;color:#7189a3;font-weight:750}
+.swg-fan-legend>span:not(.swg-fan-legend-title){display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center}
+.swg-fan-legend b{font-weight:850;font-size:12px}
+.swg-fan-legend small{font-size:10px;color:#667c95;white-space:nowrap}
+.swg-fan-dot{width:22px;height:22px;display:inline-block;background:var(--fc);clip-path:polygon(40% 0%,57% 3%,61% 21%,55% 45%,73% 52%,94% 67%,87% 87%,66% 85%,48% 64%,30% 84%,9% 78%,7% 59%,35% 46%,36% 22%);flex:none}
+.swg-fan-dot.navy{--fc:#0d1d4c}.swg-fan-dot.black{--fc:#141723}.swg-fan-dot.green{--fc:#00b836}.swg-fan-dot.red{--fc:#ef2834}
+section[data-page="overview"] .swg-aux-metrics{display:none}
+/* On desktop, use available viewport width instead of a narrow 1160px island. */
+@media(min-width:1100px){
+ section[data-page="overview"]{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(340px,.95fr);gap:18px;align-items:start}
+ section[data-page="overview"] .swg-g6-stage{grid-column:1;grid-row:1;margin:0}
+ section[data-page="overview"] .swg-overview-wind{grid-column:2;grid-row:1;margin:0;min-height:420px}
+ section[data-page="overview"] > *:not(.swg-g6-stage):not(.swg-overview-wind){grid-column:1/-1}
+ .swg-g6-top{min-height:65px}.swg-g6-scene{height:min(44vh,535px)!important}
+ .swg-gallery-photo{width:min(82%,820px)}
+ .swg-g6-state-secondary{display:none}
+ #swgWindSummary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #swgWindSummary>.card{min-height:112px}
+ .swg-fan-legend{display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:18px 8px;padding-top:18px;margin-top:18px}
+ .swg-fan-legend>span:not(.swg-fan-legend-title){justify-content:flex-start}
+}
+@media(max-width:780px){
+ .top{display:grid;grid-template-columns:1fr;gap:9px;padding:16px 12px 8px}
+ .brand h1{font-size:21px}.brand small{font-size:9px;padding-left:41px;letter-spacing:.09em}
+ .connect{display:flex;justify-content:flex-start;gap:8px;max-width:none;width:100%;min-width:0}
+ .connect .status{margin-right:auto;font-size:11px;padding:6px 10px 6px 22px;min-width:0}
+ .swg-utility-actions{margin-left:auto;gap:5px}
+ #openSettings{order:10;width:34px;min-width:34px;height:34px;min-height:34px}
+ #openSettings::before{font-size:19px}
+ .swg-help-button{height:34px;min-height:34px!important;width:34px;min-width:34px;padding:0!important}
+ .swg-lang-segment button{min-width:34px!important;font-size:11px!important;padding:4px 8px!important;min-height:30px!important}
+ nav{padding:8px 10px 12px;gap:6px}
+ nav button{font-size:12px;min-height:42px;padding:7px 1px}
  nav button::before{font-size:16px!important}
  section[data-page="overview"] .swg-g6-stage{margin:0 0 10px;padding:11px;border-radius:18px}
  .swg-g6-top{display:block;min-height:95px}
