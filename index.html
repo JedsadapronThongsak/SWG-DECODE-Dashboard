@@ -266,7 +266,58 @@ section[data-page="settings"] .mini{color:#3c6078!important}
 #swgWifiSection code{font-size:.94em;overflow-wrap:anywhere}
 @media(max-width:700px){#swgWifiSection .swg-wifi-fields{grid-template-columns:minmax(0,1fr)}#swgWifiSection .swg-wifi-tier{padding:10px}#swgWifiSection .swg-wifi-legend{gap:5px}}
 </style>
-<link rel="stylesheet" href="./rh25-history.css?v=20261224-rh25-9-sdchart">
+<style id="rh25-history-css">/* rh25-history.css · SD chart v2 2026-12-24 (inlined so only index.html needs uploading) */
+/* RH25 add-on layout. Only scoped #scsH25Panel. Original dashboard graphics unaffected. */
+#scsH25Panel{border:1px solid #bcd6e5;border-radius:17px;background:linear-gradient(145deg,#f5faff,#eaf6f7);padding:13px;margin:0 0 12px;box-shadow:0 5px 16px #153e5c10;color:#173e5b}
+#scsH25Panel .scsh25-title{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-bottom:9px;border-bottom:1px solid #cee1e9}
+#scsH25Panel .scsh25-title strong{display:block;font:850 18px system-ui,sans-serif;color:#164668}
+#scsH25Panel .scsh25-title small{display:block;color:#5f7a8b;font-size:11px;margin-top:3px}
+#scsH25Panel .scsh25-readonly{font-size:10px;font-weight:850;color:#147a79;border:1px solid #97c9d1;border-radius:40px;padding:5px 9px}
+#scsH25Panel button{appearance:none;border:1px solid #b7d4e4;background:#fff;color:#204864;min-height:34px;padding:6px 12px;border-radius:10px;font:750 11px system-ui,sans-serif;cursor:pointer}
+#scsH25Panel button:disabled,#scsH25Panel input:disabled{cursor:not-allowed!important;opacity:.68!important;filter:saturate(.55);box-shadow:none!important}
+#scsH25Panel .scsh25-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:12px 0}
+#scsH25Panel .scsh25-ranges{display:flex;flex-wrap:wrap;gap:5px}
+#scsH25Panel [data-scs-range][aria-pressed="true"]{background:#126f83!important;color:white!important;border-color:#126f83!important}
+#scsH25Panel .scsh25-custom{display:flex;gap:10px;align-items:end;flex-wrap:wrap;padding:9px 0}
+#scsH25Panel .scsh25-custom[hidden]{display:none!important}
+#scsH25Panel .scsh25-custom label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:#396275}
+#scsH25Panel .scsh25-custom input{max-width:210px;min-height:36px;padding:6px;border:1px solid #bed6df;border-radius:9px;color:#234b64;background:white}
+#scsH25Panel .scsh25-status{background:#e8f2f8;color:#245973;border-radius:10px;padding:9px 11px;font-size:12px;font-weight:750;margin:7px 0;overflow-wrap:anywhere}
+#scsH25Panel .scsh25-status[data-kind="success"]{background:#ddf6e9;color:#11634e}
+#scsH25Panel .scsh25-status[data-kind="warning"]{background:#fff0d9;color:#81521a}
+#scsH25Panel .scsh25-status[data-kind="error"]{background:#fbe4e4;color:#9b3838}
+#scsH25Panel .scsh25-status[data-kind="cached"]{background:#e6e9ef;color:#516079}
+#scsH25Panel .scsh25-caption{color:#658297;font-size:11px;margin-bottom:8px}
+#scsH25Panel .scsh25-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#scsH25Panel .scsh25-charts>div{border-radius:13px;background:#fff;padding:10px;min-width:0;border:1px solid #d4e5ed}
+#scsH25Panel .scsh25-chart-head,.scs-chart-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+#scsH25Panel .scsh25-charts strong{display:block;font-size:12px;color:#315a6f;margin:0}
+#scsH25Panel .scsh25-legend,.scs-chart-color-key{display:flex;align-items:center;flex-wrap:wrap;gap:5px 11px;margin:7px 0;color:#3e5e74;font:700 10.5px system-ui,sans-serif}
+#scsH25Panel .scsh25-legend span,.scs-chart-color-key span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#scsH25Panel .scsh25-legend span::before,.scs-chart-color-key span::before{content:"";display:inline-block;width:17px;height:3px;border-radius:3px;background:var(--swatch)}
+#scsH25Panel .scsh25-legend .scsh25-reed::before{height:6px;border-radius:2px}
+.scs-chart-info-button,#scsH25Panel .scs-chart-info-button{flex:0 0 auto!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;padding:0!important;border:1px solid #a9c8dc!important;border-radius:50%!important;background:#f7fbff!important;color:#176b9b!important;font:850 16px/28px system-ui,sans-serif!important;box-shadow:none!important;cursor:pointer!important}
+.scs-chart-info-button[aria-expanded="true"],#scsH25Panel .scs-chart-info-button[aria-expanded="true"]{background:#176b9b!important;color:#fff!important;border-color:#176b9b!important}
+.scs-chart-help{margin:8px 0 10px;padding:10px 12px;border:1px solid #c8dce9;border-radius:11px;background:#f5f9fc;color:#36566d;font:500 12px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+.scs-chart-help[hidden]{display:none!important}
+.scs-chart-color-key{margin:6px 0 8px}
+#scsH25Panel canvas{width:100%;height:240px;background:#102d44;border-radius:10px;display:block}
+#scsH25Panel .scsh25-foot{margin:8px 2px 0;color:#5a7387;font-size:11px;line-height:1.5}
+@media(max-width:950px){#scsH25Panel .scsh25-charts{grid-template-columns:1fr}#scsH25Panel canvas{height:240px}}
+@media(max-width:450px){#scsH25Panel{padding:9px;margin:0 0 8px}#scsH25Panel .scsh25-actions{margin:8px 0}#scsH25Panel button{padding:6px 9px}.scs-chart-help{font-size:11.5px}.scs-chart-info-button,#scsH25Panel .scs-chart-info-button{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important}}
+
+/* v2 2026-12-24 */
+#scsH25Panel .scsh25-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+#scsH25Panel .scsh25-sum:empty{display:none}
+#scsH25Panel .h25t{background:#f2f7fa;border:1px solid #d4e5ed;border-left:5px solid var(--c,#d4e5ed);border-radius:0 9px 9px 0;padding:6px 9px;min-width:0}
+#scsH25Panel .h25t small{display:block;color:#5a7387;font-size:10.5px;font-weight:700}
+#scsH25Panel .h25t b{display:block;color:#173e5b;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scsH25Panel .scsh25-legend .scsh25-nd::before{height:8px;background:repeating-linear-gradient(45deg,#9fb3c2 0 2px,transparent 2px 5px);border:1px solid #9fb3c2}
+#scsH25Panel .scsh25-legend .scsh25-dot::before{height:0;border-top:2px dotted var(--swatch);background:none}
+#scsH25Panel .scsh25-legend .scsh25-gust::before{width:8px;height:8px;border-radius:50%}
+#scsH25Panel #scsH25Wind{height:290px;touch-action:pan-y}
+#scsH25Panel #scsH25Temp{touch-action:pan-y}
+</style>
 <style id="scs-rh25-1-cloud-config-badge">#scs-rg-cloud-panel{border:1px solid #86bed0;border-radius:14px;padding:12px;margin:12px 0;background:#f0f8fe}#scs-rg-cloud-panel>summary{color:#123e62;font-weight:850;cursor:pointer;font-size:16px}#scs-rg-cloud-panel .cloud-config-field[hidden]{display:none!important}.scs-rg-cloud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:13px 0}.scs-rg-cloud-grid .cloud-config-field{min-width:0;background:#fff;border:1px solid #c0d9ec;border-radius:10px;padding:11px;color:#1d4766}.scs-rg-cloud-grid .cloud-config-field span{color:#1c4866!important;font-weight:700!important}.scs-rg-cloud-grid .cloud-config-field input:not([type=checkbox]){background:white!important;color:#163b5a!important;min-height:40px;border:1px solid #b2cee0;border-radius:8px;padding:8px}.scs-rg-cloud-grid .cloud-config-field input[type=checkbox]{width:23px;height:23px;accent-color:#087d9b}#scs-rg-cloud-panel .help,#scs-rg-cloud-panel .mini{color:#355d73}#scs-rg-cloud-panel .cloud-actions{display:flex;flex-wrap:wrap;gap:9px}#scs-rg-cloud-panel .cloud-actions button{flex:1 1 170px}#scsRgCloudStatus{padding:8px;background:#e8f3fa;border-radius:8px;color:#234c63!important}#scs-rh25-1-banner{margin:8px 0 12px;border-radius:12px;background:#e3f4ed;color:#195c48;padding:8px 12px;font:800 12px system-ui,sans-serif;border:1px solid #a3d8c5}</style>
 <style id="scs-classic-nav-rh25-1">
 /* Classic tab navigation; presentation only. Restore 5 separate pages. */
@@ -5856,7 +5907,561 @@ if(saved){
  attach();draw();
 })();
 </script>
-<script src="./rh25-history.js?v=20261224-rh25-9-sdchart" defer></script>
+<script id="rh25-history-js">
+/* SCS RH25.2 · Classic navigation + persistent MQTT SD History · 2026-12-21 · SD chart v2 2026-12-24 (display only: wind level strip, sqrt RPM scale, no-data shading, merged/sorted buckets, range switch while reading)
+ * Read-only observer: does not publish /cmd, /cfg/set, RF or Safety controls.
+ * The source RH24 live charts, 360 car graphics and rotating wind fan remain unchanged.
+ */
+(()=>{
+'use strict';
+const PREFIX='scs-rh25-history-cache-v1:';
+const DAY=86400, MAX_SPAN=7*DAY, REQUEST_TIMEOUT_MS=45000, RELOAD_COOLDOWN_MS=8000;
+const id=x=>document.getElementById(x);
+let attached=null,active=null,cache={},device='',requestedRange='24h',rawRequestCounter=0,readyPreviously=false,autoRequested=false;
+let rows=[],displayRange=null,resultState='WAITING FOR RH25',lastProgressAt=0,checkTimer=0;
+let retry=null, lastRequestAt=0, reloadBlockedUntil=0;
+const loggingVisible=()=>!document.hidden && !id('scsH25Panel')?.closest('[data-page]')?.hidden;
+function safeStorageGet(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function safeStorageSet(k,v){try{localStorage.setItem(k,v)}catch(_){}}
+const pretty=v=>Number.isFinite(v)?v.toFixed(1):'--';
+const formatTS=sec=>new Date(sec*1000).toLocaleString('th-TH',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',hour12:false});
+function resetDevice(next){
+ if(next===device)return;device=next;active=null;retry=null;lastRequestAt=0;reloadBlockedUntil=0;rows=[];displayRange=null;cache={};autoRequested=false;
+ try{const c=JSON.parse(safeStorageGet(PREFIX+device)||'{}');if(c&&typeof c==='object'&&c.version===1&&c.series)cache=c.series;}catch(_){}
+}
+function getRange(){
+ const now=Math.floor(Date.now()/1000),range=requestedRange;
+ let end=now,start=now-DAY;
+ if(range==='1h')start=now-3600;
+ else if(range==='6h')start=now-21600;
+ else if(range==='24h')start=now-DAY;
+ else if(range==='7d')start=now-7*DAY;
+ else if(range==='custom'){
+   const a=Date.parse(id('scsH25From')?.value||'');const b=Date.parse(id('scsH25To')?.value||'');
+   if(!Number.isFinite(a)||!Number.isFinite(b))return {error:'กรุณาเลือกวันและเวลาเริ่ม–สิ้นสุด'};
+   start=Math.floor(a/1000);end=Math.floor(b/1000);
+ }
+ const span=end-start;
+ if(!Number.isFinite(span)||span<=0||span>MAX_SPAN)return {error:'ช่วงเวลาต้องมากกว่า 0 และไม่เกิน 7 วัน'};
+ if(start<1700000000||end>4102444800)return {error:'วันที่อยู่นอกช่วงที่ ESP32 รองรับ'};
+ let bucket=span<=3600?60:span<=21600?300:span<=DAY?900:3600;
+ if(span/bucket>240)return {error:'ช่วงเวลามีจำนวนจุดเกินขีดจำกัด'};
+ return {start,end,bucket};
+}
+function validateRow(r){
+ if(!Array.isArray(r)||r.length!==8||!Number.isInteger(r[0])||r[0]<1700000000)return false;
+ for(let i=1;i<=4;i++)if(r[i]!==null&&(!Number.isFinite(r[i])||Math.abs(r[i])>100000))return false;
+ return Number.isInteger(r[5])&&r[5]>=-1&&r[5]<=2&&Number.isInteger(r[6])&&Number.isInteger(r[7]);
+}
+function setState(s,kind='neutral'){
+ resultState=s;const e=id('scsH25Status');if(!e)return;e.textContent=s;e.dataset.kind=kind;
+}
+function setLabel(range){
+ const human={"1h":"1 ชั่วโมง","6h":"6 ชั่วโมง","24h":"24 ชั่วโมง","7d":"7 วัน","custom":"เลือกเอง"};
+ const e=id('scsH25RangeText');if(e)e.textContent='ย้อนหลัง '+(human[range]||range);
+ for(const b of document.querySelectorAll('#scsH25Controls [data-scs-range]'))b.setAttribute('aria-pressed',b.dataset.scsRange===range?'true':'false');
+ const custom=id('scsH25Custom');if(custom)custom.hidden=range!=='custom';
+}
+function showCache(){
+ const last=cache[requestedRange],range=getRange();
+ if(last?.rows&&Array.isArray(last.rows)&&Number.isFinite(last.start)&&Number.isFinite(last.end)
+    &&[60,300,900,3600].includes(last.bucket)
+    &&(requestedRange!=='custom'||(!range.error&&range.start===last.start&&range.end===last.end))){
+   const valid=last.rows.filter(validateRow);
+   if(valid.length){rows=valid;displayRange={start:last.start,end:last.end,bucket:last.bucket,range:requestedRange,savedAt:last.savedAt,status:last.status||'CACHED'};}
+ }
+ if(rows.length)setState('CACHED · แสดงข้อมูล SD ล่าสุดที่มี (ไม่ใช่ Live)','cached');
+ else setState('รอเชื่อมต่อเพื่อดึงข้อมูลจาก SD','pending');
+ render();
+}
+function loadHistoryFromCacheAndRequest(){
+ showCache();requestHistory();
+}
+function cacheResult(request){
+ cache[request.range]={rows:request.rows.slice(0,500),savedAt:Date.now(),bucket:request.bucket,start:request.start,end:request.end,status:request.status};
+ safeStorageSet(PREFIX+device,JSON.stringify({version:1,series:cache}));
+}
+function ready(){
+ return typeof client!=='undefined'&&attached===client&&!!attached?.connected&&typeof subscriptionOK!=='undefined'&&subscriptionOK===true
+   &&id('subState')?.textContent==='SUBSCRIBED'&&typeof base==='string'&&base.startsWith('umbrella/');
+}
+function activeDevice(){
+ return typeof base==='string'&&base.startsWith('umbrella/')?base.slice('umbrella/'.length):'';
+}
+function retainNote(){return rows.length?' · คงกราฟ SD ล่าสุดไว้':'';}
+function failRequest(message){
+ active=null;setState(message+retainNote(),'warning');render();
+}
+function recover(message){
+ const prior=active;
+ if(!prior || prior.retried || !ready() || !loggingVisible() || prior.range!==requestedRange){
+   failRequest(message+' · กดโหลดใหม่ได้');return;
+ }
+ retry={prior,due:Date.now()+2500};
+ failRequest(message+' · กำลังลองใหม่อัตโนมัติ 1 ครั้ง');
+}
+function requestHistory(force=false,prior=null){
+ if(active||retry){
+   setState('กำลังอ่าน SD · กรุณารอให้คำขอปัจจุบันจบ'+retainNote(),'pending');render();return;
+ }
+ if(force&&Date.now()<reloadBlockedUntil){
+   const left=Math.max(1,Math.ceil((reloadBlockedUntil-Date.now())/1000));
+   setState('SD SYNC เพิ่งจบ · โหลดใหม่ได้ใน '+left+' วินาที'+retainNote(),'pending');render();return;
+ }
+ const range=prior||getRange();
+ if(range.error){setState(range.error+retainNote(),'error');return;}
+ if(!ready()){setState('MQTT OFFLINE / SUBSCRIBE PENDING · รอเชื่อมต่อ'+retainNote(),'pending');return;}
+ const currentDevice=activeDevice();
+ if(!currentDevice)return;
+ if(currentDevice!==device){resetDevice(currentDevice);showCache();}
+ const same=active&&active.range===requestedRange&&(requestedRange!=='custom'||(active.start===range.start&&active.end===range.end));
+ if(same && (!force || Date.now()-lastRequestAt<5000)){
+   setState('กำลังอ่าน SD · รอข้อมูลจาก ESP32'+retainNote(),'pending');return;
+ }
+ retry=null;lastRequestAt=Date.now();
+ const reqId='h'+Date.now().toString(36)+(++rawRequestCounter).toString(36)+Math.random().toString(36).slice(2,8);
+ active={id:reqId,range:requestedRange,start:range.start,end:range.end,bucket:range.bucket,rows:[],seq:0,status:'READING',at:Date.now(),retried:!!prior,lines:-1};
+ autoRequested=true;lastProgressAt=Date.now();
+ setState((prior?'ลองใหม่ 1/1 · ':'')+'ส่งคำขอ SD · รอ ESP32 ตอบรับ'+retainNote(),'pending');render();
+ const request={id:reqId,device:currentDevice,start:range.start,end:range.end,bucket_sec:range.bucket};
+ try{
+   attached.publish(base+'/history/request',JSON.stringify(request),{qos:0,retain:false},e=>{
+     if(e&&active?.id===reqId)recover('ส่งคำขอ SD ไม่สำเร็จ');
+   });
+ }catch(e){if(active?.id===reqId)recover('ส่งคำขอ SD ไม่สำเร็จ');}
+}
+function onHistory(topic,payload){
+ if(!active||!ready()||topic!==base+'/history/response')return;
+ let data;try{data=JSON.parse(payload.toString())}catch(_){return;}
+ if(data?.v!==1||data.id!==active.id||data.bucket_sec!==active.bucket)return;
+ if(data.event==='STARTED'||data.event==='PROGRESS'){
+   if(!Number.isSafeInteger(data.lines)||data.lines<=active.lines)return;
+   active.lines=data.lines;lastProgressAt=Date.now();
+   const elapsed=Math.floor((Date.now()-active.at)/1000);
+   setState((data.event==='STARTED'?'ESP32 รับคำขอแล้ว':'อ่าน SD แล้ว '+data.lines.toLocaleString('en-US')+' บรรทัด')+
+     ' · '+elapsed+' วินาที · ได้รับ '+active.rows.length+' จุด'+retainNote(),'pending');
+   return;
+ }
+ if(!Array.isArray(data.rows)||!Number.isInteger(data.seq))return;
+ if(data.seq<active.seq)return;
+ if(data.seq>active.seq){recover('SD HISTORY INCOMPLETE · ขาด packet '+active.seq);return;}
+ if(data.rows.length>10||!data.rows.every(validateRow)){failRequest('SD HISTORY INVALID · รูปแบบข้อมูลไม่ถูกต้อง');return;}
+ active.seq++;lastProgressAt=Date.now();
+ for(const r of data.rows)if(r[0]>=active.start-active.bucket&&r[0]<active.end){
+   const prior=active.rows[active.rows.length-1];
+   if(!prior||prior[0]!==r[0])active.rows.push(r);
+ }
+ if(data.done!==true){
+   // On the first load only, show received chunks as explicitly incomplete.
+   // A completed previous result remains untouched during refresh.
+   if(active.rows.length&&(!rows.length||displayRange?.requestId===active.id)){
+     rows=active.rows.slice();
+     displayRange={start:active.start,end:active.end,bucket:active.bucket,range:active.range,savedAt:Date.now(),requestId:active.id,status:'INCOMPLETE'};
+     render();
+   }
+   setState('อ่าน SD อยู่ · ได้รับ '+active.rows.length+' ช่วงเวลา · '+active.seq+' packet'+retainNote(),'pending');
+   return;
+ }
+ const request=active;active=null;
+ reloadBlockedUntil=Date.now()+RELOAD_COOLDOWN_MS;
+ request.status=String(data.status||'UNKNOWN');
+ const status=request.status,part=Number(data.missing_days)||0;
+ const details=request.rows.length+' ช่วงเวลา · ไฟล์ขาด '+part+' วัน';
+ if((status==='COMPLETE'||status==='PARTIAL_FILES')&&request.rows.length){
+   request.rows.sort((a,b)=>a[0]-b[0]);
+   rows=request.rows.slice();
+   displayRange={start:request.start,end:request.end,bucket:request.bucket,range:request.range,savedAt:Date.now(),status:request.status};
+   cacheResult(request);
+   setState((status==='COMPLETE'?'SYNC COMPLETE · ':'PARTIAL HISTORY · ')+details,status==='COMPLETE'?'success':'warning');
+ }else if(status==='NO_DATA'||(status==='COMPLETE'&&!request.rows.length)){
+   setState('ไม่มีข้อมูลจริงในช่วงที่ขอ (NO DATA)'+retainNote(),'warning');
+ }else if(status==='SD_NOT_READY'){
+   setState('ESP32 ไม่พบ SD Card / SD NOT READY'+retainNote(),'error');
+ }else{
+   setState('History: '+status+' · '+details+retainNote(),'warning');
+ }
+ render();
+}
+function onDisconnect(){
+ readyPreviously=false;autoRequested=false;active=null;retry=null;
+ setState('MQTT OFFLINE'+retainNote(),'cached');render();
+}
+function attachClient(){
+ const c=typeof client!=='undefined'?client:null;
+ if(c===attached)return;
+ if(attached){attached.removeListener('message',onHistory);attached.removeListener('close',onDisconnect);attached.removeListener('offline',onDisconnect);}
+ attached=c;readyPreviously=false;autoRequested=false;active=null;retry=null;
+ if(!c)return;
+ c.on('message',onHistory);c.on('close',onDisconnect);c.on('offline',onDisconnect);
+}
+function poll(){
+ attachClient();
+ const next=activeDevice();
+ if(next&&next!==device){resetDevice(next);showCache();}
+ const connected=ready();
+ if(connected&&!readyPreviously)autoRequested=false;
+ if(connected && loggingVisible() && !autoRequested && requestedRange!=='custom'){
+   autoRequested=true;requestHistory();
+ }
+ if(!connected&&readyPreviously)onDisconnect();
+ readyPreviously=connected;
+ if(retry && Date.now()>=retry.due){
+   const prior=retry.prior;retry=null;
+   if(connected && loggingVisible() && !active && prior.range===requestedRange)requestHistory(false,prior);
+   else if(!active)failRequest('หยุดรอ SD · กดโหลดใหม่ได้');
+ }
+ if(active && Date.now()-active.at>=900000)failRequest('อ่าน SD เกิน 15 นาที · ลองเลือกช่วงสั้นลง');
+ else if(active && Date.now()-lastProgressAt>=REQUEST_TIMEOUT_MS)recover('ไม่ได้รับข้อมูล SD เพิ่มใน 45 วินาที');
+ if(!active&&!retry&&reloadBlockedUntil&&Date.now()>=reloadBlockedUntil){reloadBlockedUntil=0;render();}
+}
+/* ---- v2 display (2026-12-24): readable calm/windy periods, explicit no-data, sorted + merged buckets ---- */
+const LIM={warn:null,crit:null};
+function tapLimits(){
+ if(typeof ingest!=='function'||ingest.__h25lim)return;
+ const prev=ingest;const w=function(t){prev.apply(this,arguments);
+   if(t&&typeof t==='object'&&t.wind_limits_configured===true){
+     if(Number.isFinite(t.wind_warning_rpm)&&t.wind_warning_rpm>0)LIM.warn=t.wind_warning_rpm;
+     if(Number.isFinite(t.wind_critical_rpm)&&t.wind_critical_rpm>0)LIM.crit=t.wind_critical_rpm;}};
+ w.__h25lim=true;ingest=w;
+}
+/* Same bucket reported twice (e.g. clock moved back) → one bucket. Weighted by sample counts r[6]/r[7]. */
+function normRows(src){
+ const m=new Map();
+ for(const r of src){
+   const k=r[0],p=m.get(k);
+   if(!p){m.set(k,r.slice());continue;}
+   const nw=(p[6]||0)+(r[6]||0),nt=(p[7]||0)+(r[7]||0);
+   p[1]=nw&&p[1]!=null&&r[1]!=null?(p[1]*(p[6]||0)+r[1]*(r[6]||0))/nw:(p[1]??r[1]);
+   p[2]=p[2]==null?r[2]:r[2]==null?p[2]:Math.max(p[2],r[2]);
+   p[3]=p[3]==null?r[3]:r[3]==null?p[3]:Math.max(p[3],r[3]);
+   p[4]=nt&&p[4]!=null&&r[4]!=null?(p[4]*(p[7]||0)+r[4]*(r[7]||0))/nt:(p[4]??r[4]);
+   p[5]=p[5]===r[5]?p[5]:(p[5]===-1?r[5]:r[5]===-1?p[5]:2);
+   p[6]=nw;p[7]=nt;
+ }
+ return [...m.values()].sort((a,b)=>a[0]-b[0]);
+}
+function windPeak(r){const a=Number.isFinite(r[2])?r[2]:null,b=Number.isFinite(r[3])?r[3]:null;return a==null&&b==null?null:Math.max(a||0,b||0);}
+function windLevel(r){
+ const v=r?windPeak(r):null;if(v==null)return 'nd';
+ if(LIM.crit&&v>=LIM.crit)return 'crit';if(LIM.warn&&v>=LIM.warn)return 'warn';
+ return v>0?'wind':'calm';
+}
+const LV={calm:{c:'#cfe3f2',n:'ลมสงบ 0 RPM'},wind:{c:'#3d8fd8',n:'มีลม'},warn:{c:'#f2a600',n:'Warning'},crit:{c:'#e23b3b',n:'Critical'}};
+function frame(){
+ const range=displayRange||getRange();
+ const b=range.bucket||60,from=range.error?(rows[0]?.[0]||0):range.start,to=range.error?((rows.at(-1)?.[0]||from)+b):range.end;
+ const data=normRows(rows.filter(r=>r[0]+b>from&&r[0]<to));
+ const byT=new Map(data.map(r=>[r[0],r]));
+ const keys=[];for(let k=Math.floor(from/b)*b;k<to;k+=b)keys.push(k);
+ return {b,from,to,data,byT,keys};
+}
+const hhmm=sec=>new Date(sec*1000).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',hour12:false});
+const dur=s=>{const m=Math.round(s/60);return m<60?m+' น.':Math.floor(m/60)+' ชม.'+(m%60?' '+(m%60)+' น.':'')};
+function hatch(ctx){const c=document.createElement('canvas');c.width=c.height=8;const g=c.getContext('2d');g.strokeStyle='rgba(160,180,195,.45)';g.lineWidth=1.5;g.beginPath();g.moveTo(0,8);g.lineTo(8,0);g.stroke();return ctx.createPattern(c,'repeat');}
+const hover={wind:null,temp:null};
+function setup(canvas){
+ const dpr=Math.min(window.devicePixelRatio||1,2.5);const css=canvas.getBoundingClientRect();
+ if(css.width<10||css.height<10)return null;
+ canvas.width=Math.round(css.width*dpr);canvas.height=Math.round(css.height*dpr);
+ const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+ ctx.fillStyle='#102d44';ctx.fillRect(0,0,css.width,css.height);
+ return {ctx,w:css.width,h:css.height};
+}
+function noData(ctx,x,h,msg){ctx.fillStyle='#c8e2ec';ctx.font='bold 14px system-ui';ctx.fillText('NO HISTORICAL DATA',x,Math.round(h*.42));ctx.font='12px system-ui';ctx.fillText(msg,x,Math.round(h*.42)+23);}
+function timeAxis(ctx,F,px,w,h,left){
+ ctx.fillStyle='#a5c3d1';ctx.font='12px system-ui';const dt=F.to-F.from;
+ for(let i=0;i<=2;i++){const t=F.from+dt*i/2,x=px(t);
+   const label=dt>DAY?new Date(t*1000).toLocaleDateString('th-TH',{day:'2-digit',month:'2-digit'}):hhmm(t);
+   ctx.fillText(label,Math.max(left,Math.min(w-48,x-20)),h-10);}
+}
+function reedStrip(ctx,F,px,bw,y){
+ for(const k of F.keys){const r=F.byT.get(k);
+   ctx.fillStyle=!r?'rgba(104,123,145,.25)':r[5]===1?'#29b99e':r[5]===0?'#ab9cea':r[5]===2?'#e7c56b':'#687b91';
+   ctx.fillRect(px(k)+.5,y,Math.max(1,bw-1),6);}
+}
+function paintWind(canvas){
+ const S=canvas&&setup(canvas);if(!S)return;const {ctx,w,h}=S;const F=frame();
+ const left=46,right=w-12,stripTop=10,stripH=14,top=40,bottom=h-44;
+ if(!F.data.length){noData(ctx,left,h,loadingNote());return;}
+ const span=Math.max(1,F.to-F.from),px=t=>left+(Math.min(Math.max(t,F.from),F.to)-F.from)/span*(right-left),bw=F.b/span*(right-left);
+ const pat=hatch(ctx);
+ /* ① level strip: one cell per bucket */
+ for(const k of F.keys){const lv=windLevel(F.byT.get(k));ctx.fillStyle=lv==='nd'?pat:LV[lv].c;ctx.fillRect(px(k)+.5,stripTop,Math.max(1,px(k+F.b)-px(k)-1),stripH);}
+ /* ② sqrt scale from 0 */
+ const peaks=F.data.map(windPeak).filter(Number.isFinite);const dataMax=Math.max(1,...peaks);
+ let topV=Math.max(10,dataMax*1.15);
+ const showW=LIM.warn&&LIM.warn<=topV*1.6,showC=LIM.crit&&LIM.crit<=topV*1.6;
+ if(showC)topV=Math.max(topV,LIM.crit*1.08);else if(showW)topV=Math.max(topV,LIM.warn*1.12);
+ const y=v=>bottom-Math.sqrt(Math.max(0,v)/topV)*(bottom-top);
+ const ticks=[0,5,10,20,50,100,200,300,500,800,1200,2000,3000].filter(v=>v<=topV);
+ const nice=[10,20,30,50,80,100,150,200,300,500,800,1200,2000,3000].find(v=>v>=topV*0.92)||topV;if(nice<=topV&&!ticks.includes(nice))ticks.push(nice);
+ const pick=ticks.length>5?[0,...ticks.slice(1).filter((_,i,a)=>i%Math.ceil(a.length/4)===0||i===a.length-1)]:ticks;
+ ctx.strokeStyle='#2e5266';ctx.lineWidth=1;ctx.fillStyle='#9fc0d0';ctx.font='12px system-ui';
+ for(const v of pick){const yy=Math.round(y(v))+.5;ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();ctx.fillText(String(v),4,yy+4);}
+ /* no-data cells shaded through the plot */
+ for(const k of F.keys)if(!F.byT.get(k)){ctx.fillStyle=pat;ctx.fillRect(px(k),top,px(k+F.b)-px(k),bottom-top);}
+ /* thresholds */
+ ctx.setLineDash([6,4]);ctx.lineWidth=1.5;ctx.font='11px system-ui';
+ const tags=[];for(const [v,c,n] of [[showW&&LIM.warn,'#f2a600','Warning'],[showC&&LIM.crit,'#e23b3b','Critical']]){if(!v)continue;ctx.strokeStyle=c;const yy=y(v);ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();tags.push([yy,c,n+' '+v]);}
+ ctx.setLineDash([]);
+ if(LIM.warn&&!showW){ctx.fillStyle='#8fb0c2';ctx.font='11px system-ui';ctx.fillText('Warning '+LIM.warn+' RPM อยู่เหนือกราฟ',left+4,top-4);}
+ /* AVG area + line, MAX dotted — split at gaps */
+ const runs=[];let cur=[];
+ for(const k of F.keys){const r=F.byT.get(k);if(r&&Number.isFinite(r[1])){cur.push(r);}else if(cur.length){runs.push(cur);cur=[];}}
+ if(cur.length)runs.push(cur);
+ const cx=r=>px(r[0])+bw/2;
+ for(const run of runs){
+   ctx.beginPath();run.forEach((r,i)=>{const X=cx(r),Y=y(r[1]);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});
+   if(run.length===1){ctx.lineTo(cx(run[0])+Math.max(2,bw/2),y(run[0][1]));}
+   const lastX=run.length===1?cx(run[0])+Math.max(2,bw/2):cx(run.at(-1));
+   ctx.lineTo(lastX,bottom);ctx.lineTo(cx(run[0]),bottom);ctx.closePath();ctx.fillStyle='rgba(103,214,212,.22)';ctx.fill();
+   ctx.beginPath();run.forEach((r,i)=>{const X=cx(r),Y=y(r[1]);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});if(run.length===1)ctx.lineTo(cx(run[0])+Math.max(2,bw/2),y(run[0][1]));
+   ctx.strokeStyle='#67d6d4';ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();
+   ctx.beginPath();run.forEach((r,i)=>{if(!Number.isFinite(r[2]))return;const X=cx(r),Y=y(r[2]);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});
+   ctx.setLineDash([2,3]);ctx.strokeStyle='#f4d36d';ctx.lineWidth=1.6;ctx.stroke();ctx.setLineDash([]);
+ }
+ /* Gust: dots only where a gust exists; label the highest */
+ let best=null;
+ for(const r of F.data){if(!(Number.isFinite(r[3])&&r[3]>0))continue;if(!best||r[3]>best[3])best=r;
+   ctx.beginPath();ctx.arc(cx(r),y(r[3]),Math.max(2.5,Math.min(4,bw/2)),0,Math.PI*2);ctx.fillStyle='#fa947d';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#102d44';ctx.stroke();}
+ if(best){const X=cx(best),Y=y(best[3]);const t='Gust '+Math.round(best[3])+' · '+hhmm(best[0]);ctx.font='bold 11px system-ui';const tw=ctx.measureText(t).width;
+   const lx=X+8+tw>right?X-8-tw:X+8;ctx.fillStyle='#ffd9cf';ctx.fillText(t,lx,Math.max(top+10,Y+4));}
+ ctx.font='bold 10.5px system-ui';let lastY=-99;for(const [yy,c,t] of tags.sort((a,b)=>a[0]-b[0])){const ty=Math.max(yy,lastY+15);lastY=ty;const tw=ctx.measureText(t).width+8;ctx.fillStyle='rgba(16,45,68,.9)';ctx.fillRect(left+2,ty-11,tw,14);ctx.fillStyle=c;ctx.fillText(t,left+6,ty);}
+ ctx.fillStyle='#9fc0d0';ctx.font='10.5px system-ui';ctx.fillText('ระดับลม',4,stripTop+11);
+ reedStrip(ctx,F,px,bw,bottom+4);
+ timeAxis(ctx,F,px,w,h,left);
+ drawHover(ctx,'wind',F,px,bw,top,bottom,right);
+ canvas.setAttribute('aria-label',windAria(F));
+}
+function paintTemp(canvas){
+ const S=canvas&&setup(canvas);if(!S)return;const {ctx,w,h}=S;const F=frame();
+ const left=46,right=w-12,top=14,bottom=h-44;
+ const vals=F.data.map(r=>r[4]).filter(Number.isFinite);
+ if(!vals.length){noData(ctx,left,h,loadingNote());return;}
+ const span=Math.max(1,F.to-F.from),px=t=>left+(Math.min(Math.max(t,F.from),F.to)-F.from)/span*(right-left),bw=F.b/span*(right-left);
+ let lo=Math.min(...vals),hi=Math.max(...vals);if(hi-lo<2){hi+=1;lo-=1;}const pad=(hi-lo)*.12;lo-=pad;hi+=pad;
+ const y=v=>bottom-(v-lo)/(hi-lo)*(bottom-top);const pat=hatch(ctx);
+ ctx.strokeStyle='#2e5266';ctx.lineWidth=1;ctx.fillStyle='#9fc0d0';ctx.font='12px system-ui';
+ for(let i=0;i<=4;i++){const v=hi-(hi-lo)*i/4,yy=Math.round(y(v))+.5;ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();ctx.fillText(v.toFixed(1),4,yy+4);}
+ for(const k of F.keys)if(!F.byT.get(k)||!Number.isFinite(F.byT.get(k)[4])){ctx.fillStyle=pat;ctx.fillRect(px(k),top,px(k+F.b)-px(k),bottom-top);}
+ ctx.strokeStyle='#80dbdd';ctx.lineWidth=2.4;ctx.lineJoin='round';ctx.beginPath();let on=false;
+ for(const k of F.keys){const r=F.byT.get(k);if(!r||!Number.isFinite(r[4])){on=false;continue;}const X=px(k)+bw/2,Y=y(r[4]);
+   if(!on){ctx.moveTo(X,Y);ctx.lineTo(X+.5,Y);on=true}else ctx.lineTo(X,Y);}
+ ctx.stroke();
+ reedStrip(ctx,F,px,bw,bottom+4);timeAxis(ctx,F,px,w,h,left);
+ drawHover(ctx,'temp',F,px,bw,top,bottom,right);
+}
+function drawHover(ctx,kind,F,px,bw,top,bottom,right){
+ const t=hover[kind];if(t==null)return;const k=Math.floor(t/F.b)*F.b;if(k<F.keys[0]||k>F.keys.at(-1))return;
+ const X=px(k)+bw/2;ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X,top);ctx.lineTo(X,bottom);ctx.stroke();
+ const r=F.byT.get(k);const f=v=>Number.isFinite(v)?Math.round(v*10)/10:'--';
+ const lines=[hhmm(k)+'–'+hhmm(k+F.b)];
+ if(!r)lines.push('ไม่มีข้อมูล SD');
+ else if(kind==='wind'){const lv=windLevel(r);lines.push(lv==='nd'?'ไม่มีค่าลม':LV[lv].n,'AVG '+f(r[1])+' · MAX '+f(r[2]),'Gust '+f(r[3])+' RPM');}
+ else lines.push('อุณหภูมิ '+f(r[4])+' °C');
+ ctx.font='12px system-ui';const W=Math.max(...lines.map(s=>ctx.measureText(s).width))+16,H=lines.length*16+10;
+ const bx=X+10+W>right?X-10-W:X+10;ctx.fillStyle='rgba(8,24,37,.92)';ctx.fillRect(bx,top+2,W,H);ctx.strokeStyle='#4f7890';ctx.strokeRect(bx+.5,top+2.5,W-1,H-1);
+ ctx.fillStyle='#e6f3f8';lines.forEach((s,i)=>ctx.fillText(s,bx+8,top+18+i*16));
+}
+function bindHover(canvas,kind){
+ if(!canvas||canvas.__h25)return;canvas.__h25=true;
+ const at=e=>{const F=frame();const r=canvas.getBoundingClientRect();const left=46,right=r.width-12;const x=(e.clientX-r.left);
+   if(x<left||x>right){hover[kind]=null;}else hover[kind]=F.from+(x-left)/(right-left)*(F.to-F.from);render();};
+ canvas.addEventListener('pointermove',at);canvas.addEventListener('pointerdown',at);
+ canvas.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover[kind]=null;render();}});
+}
+function loadingNote(){return active?'กำลังอ่านจาก SD · ช่วงที่เลือกจะแสดงเมื่อได้รับข้อมูล':'รอข้อมูลจริงจาก SD / RH25';}
+function windAria(F){const s=windStats(F);return 'Wind history: calm '+dur(s.calm)+', windy '+dur(s.wind)+', warning or critical '+dur(s.alarm)+', no data '+dur(s.nd)+(s.best?', highest gust '+Math.round(s.best[3])+' RPM at '+hhmm(s.best[0]):'');}
+function windStats(F){
+ const s={calm:0,wind:0,alarm:0,nd:0,best:null,crit:0};
+ for(const k of F.keys){const r=F.byT.get(k),lv=windLevel(r);const sec=Math.min(F.b,F.to-Math.max(k,F.from));
+   if(lv==='nd')s.nd+=sec;else if(lv==='calm')s.calm+=sec;else if(lv==='wind')s.wind+=sec;else{s.alarm+=sec;if(lv==='crit')s.crit+=sec;}
+   if(r&&Number.isFinite(r[3])&&(!s.best||r[3]>s.best[3]))s.best=r;}
+ return s;
+}
+function paintSummary(){
+ const box=id('scsH25WindSum');if(!box)return;const F=frame();
+ if(!F.data.length){box.innerHTML='';return;}
+ const s=windStats(F),cov=Math.round((1-s.nd/Math.max(1,F.to-F.from))*100);
+ const tile=(k,v,c)=>`<div class="h25t"${c?` style="--c:${c}"`:''}><small>${k}</small><b>${v}</b></div>`;
+ box.innerHTML=tile('ลมสงบ (0 RPM)',dur(s.calm),LV.calm.c)+tile('มีลม',dur(s.wind),LV.wind.c)+
+   (s.alarm?tile('Warning / Critical',dur(s.alarm),s.crit?LV.crit.c:LV.warn.c):'')+
+   tile('Gust สูงสุด',s.best&&s.best[3]>0?Math.round(s.best[3])+' RPM · '+hhmm(s.best[0]):'0 RPM')+
+   tile('ไม่มีข้อมูล SD · มีข้อมูล '+cov+'%',dur(s.nd),'repeating-linear-gradient(45deg,#9fb3c2 0 2px,transparent 2px 5px)');
+}
+function render(){
+ tapLimits();
+ const r=displayRange||getRange();
+ const shown=id('scsH25Displayed');
+ if(shown)shown.textContent=displayRange?'ข้อมูลที่กราฟแสดง ('+(displayRange.status||'CACHED')+'): '+formatTS(displayRange.start)+' – '+formatTS(displayRange.end)+' · '+ Math.round(displayRange.bucket/60)+' นาที/ช่อง · โหลดล่าสุด '+new Date(displayRange.savedAt||Date.now()).toLocaleString('th-TH'):'ยังไม่มีข้อมูล SD ที่อ่านสำเร็จ';
+ const busy=!!active||!!retry,cooling=!busy&&Date.now()<reloadBlockedUntil;
+ const reload=id('scsH25Reload');if(reload){reload.disabled=busy||cooling;reload.textContent=active?'กำลังอ่าน SD…':retry?'กำลังเตรียมลองใหม่…':cooling?'รอสักครู่…':'↻ โหลดใหม่จาก SD';reload.setAttribute('aria-busy',String(busy));}
+ /* range buttons stay usable while reading: a new choice replaces the running request */
+ const label=id('scsH25Summary');if(label){
+   const F=frame(),missing=F.keys.filter(k=>!F.byT.get(k)).length,last=F.data.at(-1);
+   label.textContent='จาก SD '+F.data.length+' ช่อง · ไม่มีข้อมูล '+missing+' ช่อง (ลายขีด) · Reed: OPEN=เขียว, CLOSED=ม่วง, เปลี่ยนระหว่างช่วง=เหลือง, UNKNOWN=เทา'+(last?' · ข้อมูลล่าสุด '+formatTS(last[0]):'');
+ }
+ paintSummary();
+ const wc=id('scsH25Wind'),tc=id('scsH25Temp');bindHover(wc,'wind');bindHover(tc,'temp');
+ paintWind(wc);paintTemp(tc);
+}
+function chooseRange(next){
+ /* ESP32 RH25.1 replaces a queued/running history request (xQueueOverwrite + reader reset); late packets of the
+    old request are ignored because their id no longer matches. */
+ if(active||retry){active=null;retry=null;}
+ requestedRange=next;setLabel(next);hover.wind=hover.temp=null;
+ if(next==='custom'){setState('เลือกช่วงเวลาแล้วกดแสดงผล'+retainNote(),'pending');render();return;}
+ rows=[];displayRange=null;showCache();
+ if(!rows.length){const g=getRange();if(!g.error)displayRange={start:g.start,end:g.end,bucket:g.bucket,range:next,savedAt:Date.now(),status:'LOADING'};render();}
+ requestHistory();
+}
+
+function mount(){
+ if(id('scsH25Panel'))return true;
+ const dest=mountNavigation()||document.querySelector('section[data-page="overview"]');
+ if(!dest)return false;
+ const elem=document.createElement('div');elem.id='scsH25Panel';
+ elem.innerHTML=`<div class="scsh25-title"><div><strong>History Sync · SD Backfill</strong><small>ข้อมูลจริงจาก ESP32 RH25 · ไม่ใช่การจำลอง / ไม่มีการส่งคำสั่ง RF</small></div><span class="scsh25-readonly">READ ONLY</span></div>
+ <div class="scsh25-actions" id="scsH25Controls">
+ <div class="scsh25-ranges"><button type="button" data-scs-range="1h">1H</button><button type="button" data-scs-range="6h">6H</button><button type="button" data-scs-range="24h" aria-pressed="true">24H</button><button type="button" data-scs-range="7d">7D</button><button type="button" data-scs-range="custom">Custom</button></div>
+ <button id="scsH25Reload" type="button">↻ โหลดใหม่จาก SD</button></div>
+ <div id="scsH25Custom" class="scsh25-custom" hidden><label>เริ่มต้น <input id="scsH25From" type="datetime-local"></label><label>สิ้นสุด <input id="scsH25To" type="datetime-local"></label><button id="scsH25Apply" type="button">แสดงผล</button></div>
+ <div id="scsH25Status" class="scsh25-status" data-kind="pending">WAITING FOR RH25</div><div id="scsH25RangeText" class="scsh25-caption">ย้อนหลัง 24 ชั่วโมง</div><div id="scsH25Displayed" class="scsh25-caption" role="status"></div>
+ <div class="scsh25-charts">
+  <div><div class="scsh25-chart-head"><strong>🌬️ Wind RPM / Gust · Historical</strong><button type="button" class="scs-chart-info-button" aria-expanded="false" aria-controls="scsH25WindInfo" title="วิธีอ่านกราฟลม">ⓘ</button></div>
+   <div id="scsH25WindSum" class="scsh25-sum" aria-live="polite"></div><div class="scsh25-legend" aria-label="คำอธิบายสีกราฟลม"><span class="scsh25-reed" style="--swatch:#cfe3f2">ลมสงบ 0 RPM</span><span class="scsh25-reed" style="--swatch:#3d8fd8">มีลม</span><span class="scsh25-reed" style="--swatch:#f2a600">Warning</span><span class="scsh25-reed" style="--swatch:#e23b3b">Critical</span><span class="scsh25-reed scsh25-nd">ไม่มีข้อมูล</span><span style="--swatch:#67d6d4">Wind AVG (พื้นที่)</span><span class="scsh25-dot" style="--swatch:#f4d36d">Wind MAX (จุดประ)</span><span class="scsh25-gust" style="--swatch:#fa947d">Gust (เฉพาะยอด)</span></div>
+   <div id="scsH25WindInfo" class="scs-chart-help" hidden><b>วิธีอ่าน:</b> แกนตั้งเป็น RPM และแกนนอนเป็นเวลา · <b>Wind AVG</b> คือค่าเฉลี่ยในแต่ละช่วง · <b>Wind MAX</b> คือค่าสูงสุดของลมในช่วง · <b>Gust MAX</b> คือยอดลมกระโชก จึงมักเป็นเส้นที่พุ่งสูงกว่า · แถบสีด้านล่างคือสถานะ Reed จริงของร่ม · เส้นขาดหมายถึงข้อมูล SD ขาด ไม่ใช่ค่า 0</div>
+   <canvas id="scsH25Wind" aria-label="Wind AVG cyan, Wind MAX yellow, Gust MAX coral and Reed state history from actual SD records" role="img"></canvas></div>
+  <div><div class="scsh25-chart-head"><strong>🌡️ Temperature °C · Historical</strong><button type="button" class="scs-chart-info-button" aria-expanded="false" aria-controls="scsH25TempInfo" title="วิธีอ่านกราฟอุณหภูมิ">ⓘ</button></div>
+   <div class="scsh25-legend" aria-label="คำอธิบายสีกราฟอุณหภูมิ"><span style="--swatch:#80dbdd">Temperature AVG</span><span class="scsh25-reed" style="--swatch:#29b99e">Reed OPEN</span><span class="scsh25-reed" style="--swatch:#ab9cea">CLOSED</span><span class="scsh25-reed" style="--swatch:#e7c56b">เปลี่ยนสถานะ</span><span class="scsh25-reed" style="--swatch:#687b91">UNKNOWN</span></div>
+   <div id="scsH25TempInfo" class="scs-chart-help" hidden><b>วิธีอ่าน:</b> แกนตั้งเป็น °C และแกนนอนเป็นเวลา · เส้นฟ้าคืออุณหภูมิเฉลี่ยจริงในแต่ละช่วงจาก SD · แถบสีด้านล่างแสดงตำแหน่งร่มในเวลาเดียวกัน เพื่อเทียบว่าอุณหภูมิสัมพันธ์กับการ OPEN/CLOSED หรือไม่ · เส้นขาดหมายถึงไม่มีข้อมูลในช่วงนั้น</div>
+   <canvas id="scsH25Temp" aria-label="Temperature average cyan and Reed state history from actual SD records" role="img"></canvas></div>
+ </div>
+ <p id="scsH25Summary" class="scsh25-foot">ไม่มีข้อมูลจนกว่าจะได้รับข้อมูลจริงจาก SD</p><p class="scsh25-foot">ข้อมูลสรุปแต่ละช่วง: Wind AVG/MAX, Gust MAX, Temp AVG และ Reed สถานะจริง · ค่าที่ขาดแสดงเป็น Gap · กราฟ Live และ Thresholds เดิมอยู่ในหน้า ภาพรวม</p>`;
+ if(dest.dataset.page==='logging')dest.append(elem);else dest.prepend(elem);
+ for(const b of elem.querySelectorAll('[data-scs-range]'))b.addEventListener('click',()=>chooseRange(b.dataset.scsRange));
+ id('scsH25Reload').addEventListener('click',()=>{if(!active&&!retry)requestHistory(true);});
+ id('scsH25Apply').addEventListener('click',()=>{if(active||retry){active=null;retry=null;}rows=[];displayRange=null;hover.wind=hover.temp=null;loadHistoryFromCacheAndRequest();});
+ for(const button of elem.querySelectorAll('.scs-chart-info-button'))button.addEventListener('click',()=>{
+   const box=id(button.getAttribute('aria-controls'));if(!box)return;
+   const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));box.hidden=!open;
+ });
+ const now=new Date();
+ const localVal=d=>{const offset=d.getTimezoneOffset()*60000;return new Date(d-offset).toISOString().slice(0,16)};
+ id('scsH25To').value=localVal(now);id('scsH25From').value=localVal(new Date(now.getTime()-DAY*1000));
+ window.addEventListener('resize',render,{passive:true});
+ if(typeof ResizeObserver==='function'){const ro=new ResizeObserver(()=>requestAnimationFrame(render));for(const canvas of elem.querySelectorAll('canvas'))ro.observe(canvas);}
+ const page=elem.closest('[data-page]');
+ function resume(){
+   if(!loggingVisible())return;
+   if(!active&&!retry&&requestedRange!=='custom'&&Date.now()-lastRequestAt>60000)autoRequested=false;
+   poll();requestAnimationFrame(render);
+ }
+ if(page)new MutationObserver(resume).observe(page,{attributes:true,attributeFilter:['hidden']});
+ document.addEventListener('visibilitychange',resume);
+ window.addEventListener('pageshow',resume);
+ resetDevice(activeDevice()||id('device')?.value?.trim()||'unknown');setLabel(requestedRange);showCache();render();return true;
+}
+function headingBefore(canvas){
+ let node=canvas?.previousElementSibling;
+ while(node&&node.tagName!=='H3')node=node.previousElementSibling;
+ return node;
+}
+function addDashboardGraphHelp(canvasId,helpHtml,legendHtml){
+ const canvas=id(canvasId);if(!canvas||id(canvasId+'Help'))return;
+ const heading=canvas.closest('.graph-panel')?.querySelector(':scope > h3')||headingBefore(canvas);if(!heading)return;
+ heading.classList.add('scs-chart-heading');
+ const button=document.createElement('button');button.type='button';button.className='scs-chart-info-button';button.textContent='ⓘ';button.title='วิธีอ่านกราฟ';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls',canvasId+'Help');heading.append(button);
+ const help=document.createElement('div');help.id=canvasId+'Help';help.className='scs-chart-help';help.hidden=true;help.innerHTML=helpHtml;heading.after(help);
+ button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));help.hidden=!open;});
+ if(legendHtml&&!canvas.parentElement.querySelector('[data-scs-legend="'+canvasId+'"]')){const legend=document.createElement('div');legend.className='scs-chart-color-key';legend.dataset.scsLegend=canvasId;legend.innerHTML=legendHtml;canvas.before(legend);}
+}
+function mountDashboardGraphHelp(){
+ addDashboardGraphHelp('windGraph','<b>วิธีอ่าน:</b> เส้นฟ้า RPM คือความเร็วลมปัจจุบัน · เส้นเหลือง Gust คือยอดลมกระโชก · เส้นประ Reserved / Warning / Critical คือเกณฑ์ที่ ESP32 ยืนยัน · Reed OPEN/CLOSED ด้านล่างใช้เทียบตำแหน่งร่มในเวลาเดียวกัน · ช่วงขาดคือ NO DATA ไม่ใช่ค่า 0');
+ addDashboardGraphHelp('tempGraph','<b>วิธีอ่าน:</b> เส้นฟ้าคืออุณหภูมิจริง °C · เส้นประ CLOSE / OPEN / Reserved คือเกณฑ์จาก ESP32 · Reed OPEN/CLOSED ด้านล่างช่วยเทียบตำแหน่งร่มกับอุณหภูมิ · ช่วงขาดคือ NO DATA ไม่ใช่ค่า 0');
+ addDashboardGraphHelp('rh20-trend','<b>วิธีอ่าน:</b> เส้นฟ้าแสดง Internal RAM Free ที่ Browser รับจริงจาก ESP32 · ค่าสูงหมายถึง RAM ว่างมากกว่า · เส้นขาดเมื่อข้อมูลห่างกันเกิน 90 วินาที และระบบจะไม่สร้างค่ามาเชื่อมเอง','<span style="--swatch:#5ec8ff">Internal RAM Free</span>');
+}
+function mountNavigation(){
+ const nav=document.querySelector('header nav'),main=document.querySelector('main');
+ if(!nav||!main||typeof HMI_TABS==='undefined'||typeof setTab!=='function')return null;
+ let page=document.querySelector('main > section[data-page="logging"]');
+ if(!page){
+   page=document.createElement('section');page.dataset.page='logging';page.hidden=true;
+   const h=document.createElement('h2');h.className='page-title';h.textContent='SD Logging · ข้อมูลย้อนหลัง';page.append(h);
+   const footer=main.querySelector(':scope > footer');main.insertBefore(page,footer||null);
+   if(!HMI_TABS.includes('logging'))HMI_TABS.push('logging');
+   const button=document.createElement('button');button.type='button';button.dataset.nav='logging';button.textContent='SD Logging';button.setAttribute('aria-current','false');
+   nav.insertBefore(button,nav.querySelector('[data-nav="ladder"]')?.nextSibling||null);
+   button.addEventListener('click',()=>setTab('logging'));
+ }
+ nav.classList.add('scs-classic-ribbon');
+ const st=document.createElement('style');
+ st.id='scs-classic-history-ribbon';
+ st.textContent=`
+ html body header nav.scs-classic-ribbon{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;width:100%;padding:6px 12px 9px!important}
+ html body header nav.scs-classic-ribbon button{grid-column:auto!important;min-height:42px!important;white-space:nowrap;font-size:clamp(11px,1.2vw,15px)!important;padding:6px 4px!important}
+ @media(max-width:720px){html body header nav.scs-classic-ribbon{grid-template-columns:repeat(3,minmax(0,1fr))!important}html body header nav.scs-classic-ribbon button{font-size:12px!important}}
+ html body main>section[data-page][hidden]{display:none!important}
+ #scsSettingsRibbon{margin:12px 0;padding:10px 12px!important;border-radius:12px;border:1px solid #d5e0eb;background:#f8fbfe}
+ #scsSettingsRibbon>summary{cursor:pointer;font-weight:750;color:#234868}
+ #scsSettingsRibbon .scs-category-buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+ #scsSettingsRibbon button{min-height:37px!important;font-size:12px!important;padding:6px 10px!important}
+ html.swg-studio3 #scsSettingsRibbon button[aria-pressed="true"]{background:#0a6fd6!important;color:white!important;border-color:#0a6fd6!important}
+ #cloud-settings .scs-category-hidden,#cloud-settings .scs-settings-list-hidden{display:none!important}
+ main>section[data-page="logging"]{max-width:1400px;margin:auto}
+ #scsH25Displayed{font-weight:700;margin:6px 0;color:#365c73}
+ `;
+ if(!id(st.id))document.head.append(st);
+ mountSettingsRibbon();
+ return page;
+}
+function mountSettingsRibbon(){
+ const settings=id('cloud-settings');if(!settings||id('scsSettingsRibbon'))return;
+ const list=settings.querySelector('.settings-list');
+ const items=[...settings.querySelectorAll(':scope > .settings-list > details, :scope > details')];
+ if(!items.length)return;
+ const labels=['Schedule / Temp','Wind Safety','Repeated Gust','Auto Retry','OLED','Google Sheets','Network / AP','Multi-WiFi','RF Priority'];
+ const ribbon=document.createElement('details');ribbon.id='scsSettingsRibbon';ribbon.open=true;
+ const title=document.createElement('summary');title.textContent='Ribbon · หมวดการตั้งค่า (กดเพื่อย่อ / ขยาย)';ribbon.append(title);
+ const buttons=document.createElement('div');buttons.className='scs-category-buttons';ribbon.append(buttons);
+ let selected=-1;
+ function choose(index){
+   selected=index;
+   items.forEach((item,i)=>{item.classList.toggle('scs-category-hidden',index!==-1&&i!==index);if(i===index)item.open=true;});
+   if(list)list.classList.toggle('scs-settings-list-hidden',index!==-1&&!list.contains(items[index]));
+   [...buttons.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i-1===selected)));
+ }
+ ['ทุกหมวด',...items.map((item,i)=>labels[i]||item.querySelector('summary')?.textContent||'Settings')].forEach((label,i)=>{
+   const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>choose(i-1));buttons.append(b);
+ });
+ (list||items[0]).before(ribbon);choose(0);
+}
+function boot(){
+ if(!mount())return;
+ mountDashboardGraphHelp();
+ attachClient();poll();
+ if(!checkTimer)checkTimer=setInterval(poll,1000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
+else boot();
+})();
+
+/* Fold browser-observed partial hours; keep ESP32 usage as the main report. */
+(()=>{
+ function foldObservedHours(){
+  const panel=document.getElementById('scsOpenHoursPanel');
+  if(!panel||document.getElementById('scsObservedHoursDetails'))return;
+  const details=document.createElement('details');details.id='scsObservedHoursDetails';
+  details.className='swg-details-panel';
+  const summary=document.createElement('summary');
+  summary.textContent='รายละเอียด · เวลาร่มกางที่นับเฉพาะตอนเปิดเว็บ (Partial)';
+  details.append(summary);panel.before(details);details.append(panel);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',foldObservedHours,{once:true});
+ else foldObservedHours();
+})();
+
+</script>
 <script src="./scs-rh25-1-repeated-gust.js?v=20261221a" defer></script>
 <script src="./scs-rh25-live-integration.js?v=20261221b" defer></script>
 <style id="scs-ui-c-css">
