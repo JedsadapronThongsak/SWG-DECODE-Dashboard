@@ -266,7 +266,7 @@ section[data-page="settings"] .mini{color:#3c6078!important}
 #swgWifiSection code{font-size:.94em;overflow-wrap:anywhere}
 @media(max-width:700px){#swgWifiSection .swg-wifi-fields{grid-template-columns:minmax(0,1fr)}#swgWifiSection .swg-wifi-tier{padding:10px}#swgWifiSection .swg-wifi-legend{gap:5px}}
 </style>
-<style id="rh25-history-css">/* rh25-history.css · SD chart v2 2026-12-24 (inlined so only index.html needs uploading) */
+<style id="rh25-history-css">/* rh25-history.css · SD chart v2.2 2026-12-25 (inlined) */
 /* RH25 add-on layout. Only scoped #scsH25Panel. Original dashboard graphics unaffected. */
 #scsH25Panel{border:1px solid #bcd6e5;border-radius:17px;background:linear-gradient(145deg,#f5faff,#eaf6f7);padding:13px;margin:0 0 12px;box-shadow:0 5px 16px #153e5c10;color:#173e5b}
 #scsH25Panel .scsh25-title{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-bottom:9px;border-bottom:1px solid #cee1e9}
@@ -5908,7 +5908,7 @@ if(saved){
 })();
 </script>
 <script id="rh25-history-js">
-/* SCS RH25.2 · Classic navigation + persistent MQTT SD History · 2026-12-21 · SD chart v2 2026-12-24 (display only: wind level strip, sqrt RPM scale, no-data shading, merged/sorted buckets, range switch while reading)
+/* SCS RH25.2 · Classic navigation + persistent MQTT SD History · 2026-12-21 · SD chart v2.2 2026-12-25 (display only: numbered Gust>=Warning events, wind level strip, sqrt RPM scale, no-data shading, merged/sorted buckets, range switch while reading, dated time axis)
  * Read-only observer: does not publish /cmd, /cfg/set, RF or Safety controls.
  * The source RH24 live charts, 360 car graphics and rotating wind fan remain unchanged.
  */
@@ -6169,10 +6169,13 @@ function setup(canvas){
 }
 function noData(ctx,x,h,msg){ctx.fillStyle='#c8e2ec';ctx.font='bold 14px system-ui';ctx.fillText('NO HISTORICAL DATA',x,Math.round(h*.42));ctx.font='12px system-ui';ctx.fillText(msg,x,Math.round(h*.42)+23);}
 function timeAxis(ctx,F,px,w,h,left){
+ const right_=w-12;
  ctx.fillStyle='#a5c3d1';ctx.font='12px system-ui';const dt=F.to-F.from;
  for(let i=0;i<=2;i++){const t=F.from+dt*i/2,x=px(t);
-   const label=dt>DAY?new Date(t*1000).toLocaleDateString('th-TH',{day:'2-digit',month:'2-digit'}):hhmm(t);
-   ctx.fillText(label,Math.max(left,Math.min(w-48,x-20)),h-10);}
+   const d=new Date(t*1000),date=d.toLocaleDateString('th-TH',{day:'2-digit',month:'2-digit'});
+   const label=dt>DAY*2?date:(dt>3*3600||new Date(F.from*1000).getDate()!==new Date(F.to*1000).getDate())?date+' '+hhmm(t):hhmm(t);
+   ctx.font='11.5px system-ui';const tw=ctx.measureText(label).width;
+   ctx.fillText(label,i===0?left:i===2?right_-tw:Math.max(left,Math.min(right_-tw,x-tw/2)),h-10);}
 }
 function reedStrip(ctx,F,px,bw,y){
  for(const k of F.keys){const r=F.byT.get(k);
@@ -6221,12 +6224,19 @@ function paintWind(canvas){
    ctx.setLineDash([2,3]);ctx.strokeStyle='#f4d36d';ctx.lineWidth=1.6;ctx.stroke();ctx.setLineDash([]);
  }
  /* Gust: dots only where a gust exists; label the highest */
- let best=null;
+ let best=null,gustTag=null;
  for(const r of F.data){if(!(Number.isFinite(r[3])&&r[3]>0))continue;if(!best||r[3]>best[3])best=r;
    ctx.beginPath();ctx.arc(cx(r),y(r[3]),Math.max(2.5,Math.min(4,bw/2)),0,Math.PI*2);ctx.fillStyle='#fa947d';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#102d44';ctx.stroke();}
- if(best){const X=cx(best),Y=y(best[3]);const t='Gust '+Math.round(best[3])+' · '+hhmm(best[0]);ctx.font='bold 11px system-ui';const tw=ctx.measureText(t).width;
-   const lx=X+8+tw>right?X-8-tw:X+8;ctx.fillStyle='#ffd9cf';ctx.fillText(t,lx,Math.max(top+10,Y+4));}
- ctx.font='bold 10.5px system-ui';let lastY=-99;for(const [yy,c,t] of tags.sort((a,b)=>a[0]-b[0])){const ty=Math.max(yy,lastY+15);lastY=ty;const tw=ctx.measureText(t).width+8;ctx.fillStyle='rgba(16,45,68,.9)';ctx.fillRect(left+2,ty-11,tw,14);ctx.fillStyle=c;ctx.fillText(t,left+6,ty);}
+ const evs=gustEvents(F);
+ if(evs.length){const many=evs.length>24;ctx.font='bold 10.5px system-ui';ctx.textAlign='center';
+   evs.forEach((e,i)=>{if(many&&e.peak!==best&&i%2)return;const X=cx(e.peak),Y=Math.max(top+20,y(e.peak[3])-12),t=String(e.n),r=Math.max(7,ctx.measureText(t).width/2+4);
+     ctx.beginPath();ctx.arc(X,Y,r,0,Math.PI*2);ctx.fillStyle='#fa947d';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#102d44';ctx.stroke();
+     ctx.fillStyle='#102d44';ctx.fillText(t,X,Y+3.5);});
+   ctx.textAlign='start';}
+ if(best){const X=cx(best),Y=y(best[3]);const be=evs.find(e=>e.peak===best);const t='Gust '+Math.round(best[3])+(be?' (#'+be.n+')':'')+' · '+hhmm(best[0]);ctx.font='bold 11px system-ui';const tw=ctx.measureText(t).width;
+   const lx=X+8+tw>right?X-8-tw:X+8;gustTag=[t,lx,Math.max(top+12,be?Y-14:Y+4),tw];}
+ ctx.font='bold 10.5px system-ui';let lastY=-99;for(const [yy,c,t] of tags.sort((a,b)=>a[0]-b[0])){const ty=Math.max(yy-3,lastY+15);lastY=ty;const tw=ctx.measureText(t).width+8;ctx.fillStyle='rgba(16,45,68,.92)';ctx.fillRect(right-tw,ty-11,tw,14);ctx.fillStyle=c;ctx.fillText(t,right-tw+4,ty);}
+ if(gustTag){const [t,lx,ly,tw]=gustTag;let yy=ly;for(const [ty] of tags){if(Math.abs(ty-yy)<15&&lx+tw>right-110)yy=ty+18;}ctx.font='bold 11px system-ui';ctx.fillStyle='rgba(16,45,68,.85)';ctx.fillRect(lx-3,yy-11,tw+6,15);ctx.fillStyle='#ffd9cf';ctx.fillText(t,lx,yy);}
  ctx.fillStyle='#9fc0d0';ctx.font='10.5px system-ui';ctx.fillText('ระดับลม',4,stripTop+11);
  reedStrip(ctx,F,px,bw,bottom+4);
  timeAxis(ctx,F,px,w,h,left);
@@ -6255,9 +6265,10 @@ function drawHover(ctx,kind,F,px,bw,top,bottom,right){
  const t=hover[kind];if(t==null)return;const k=Math.floor(t/F.b)*F.b;if(k<F.keys[0]||k>F.keys.at(-1))return;
  const X=px(k)+bw/2;ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X,top);ctx.lineTo(X,bottom);ctx.stroke();
  const r=F.byT.get(k);const f=v=>Number.isFinite(v)?Math.round(v*10)/10:'--';
- const lines=[hhmm(k)+'–'+hhmm(k+F.b)];
+ const dd=new Date(k*1000).toLocaleDateString('th-TH',{day:'2-digit',month:'2-digit'});
+ const lines=[dd+' '+hhmm(k)+'–'+hhmm(k+F.b)];
  if(!r)lines.push('ไม่มีข้อมูล SD');
- else if(kind==='wind'){const lv=windLevel(r);lines.push(lv==='nd'?'ไม่มีค่าลม':LV[lv].n,'AVG '+f(r[1])+' · MAX '+f(r[2]),'Gust '+f(r[3])+' RPM');}
+ else if(kind==='wind'){const lv=windLevel(r);const ge=gustEvents(F).find(e=>k>=e.start&&k<e.end);if(ge)lines.push('Gust ≥ Warning ครั้งที่ '+ge.n);lines.push(lv==='nd'?'ไม่มีค่าลม':LV[lv].n,'AVG '+f(r[1])+' · MAX '+f(r[2]),'Gust '+f(r[3])+' RPM');}
  else lines.push('อุณหภูมิ '+f(r[4])+' °C');
  ctx.font='12px system-ui';const W=Math.max(...lines.map(s=>ctx.measureText(s).width))+16,H=lines.length*16+10;
  const bx=X+10+W>right?X-10-W:X+10;ctx.fillStyle='rgba(8,24,37,.92)';ctx.fillRect(bx,top+2,W,H);ctx.strokeStyle='#4f7890';ctx.strokeRect(bx+.5,top+2.5,W-1,H-1);
@@ -6270,8 +6281,17 @@ function bindHover(canvas,kind){
  canvas.addEventListener('pointermove',at);canvas.addEventListener('pointerdown',at);
  canvas.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover[kind]=null;render();}});
 }
-function loadingNote(){return active?'กำลังอ่านจาก SD · ช่วงที่เลือกจะแสดงเมื่อได้รับข้อมูล':'รอข้อมูลจริงจาก SD / RH25';}
+function loadingNote(){if(active||retry)return 'กำลังอ่านจาก SD · ช่วงที่เลือกจะแสดงเมื่อได้รับข้อมูล';const r=displayRange;if(r&&/NO DATA/.test(resultState))return 'SD ไม่มีบันทึกช่วง '+formatTS(r.start)+' – '+formatTS(r.end)+' · ลองช่วงที่ยาวขึ้น (24H / 7D)';return 'รอข้อมูลจริงจาก SD / RH25';}
 function windAria(F){const s=windStats(F);return 'Wind history: calm '+dur(s.calm)+', windy '+dur(s.wind)+', warning or critical '+dur(s.alarm)+', no data '+dur(s.nd)+(s.best?', highest gust '+Math.round(s.best[3])+' RPM at '+hhmm(s.best[0]):'');}
+/* Gust events: a run of consecutive buckets whose Gust >= Wind Warning counts as ONE event (display only).
+   SD buckets cannot resolve individual 1 Hz bursts, so this is not the Repeated Gust burst counter. */
+function gustEvents(F){
+ const ev=[];if(!LIM.warn)return ev;let cur=null;
+ for(const k of F.keys){const r=F.byT.get(k);const hit=r&&Number.isFinite(r[3])&&r[3]>=LIM.warn;
+   if(hit){if(!cur){cur={n:ev.length+1,start:k,end:k+F.b,peak:r};ev.push(cur);}else{cur.end=k+F.b;if(r[3]>cur.peak[3])cur.peak=r;}}
+   else cur=null;}
+ return ev;
+}
 function windStats(F){
  const s={calm:0,wind:0,alarm:0,nd:0,best:null,crit:0};
  for(const k of F.keys){const r=F.byT.get(k),lv=windLevel(r);const sec=Math.min(F.b,F.to-Math.max(k,F.from));
@@ -6286,14 +6306,15 @@ function paintSummary(){
  const tile=(k,v,c)=>`<div class="h25t"${c?` style="--c:${c}"`:''}><small>${k}</small><b>${v}</b></div>`;
  box.innerHTML=tile('ลมสงบ (0 RPM)',dur(s.calm),LV.calm.c)+tile('มีลม',dur(s.wind),LV.wind.c)+
    (s.alarm?tile('Warning / Critical',dur(s.alarm),s.crit?LV.crit.c:LV.warn.c):'')+
-   tile('Gust สูงสุด',s.best&&s.best[3]>0?Math.round(s.best[3])+' RPM · '+hhmm(s.best[0]):'0 RPM')+
+   (LIM.warn?tile('Gust ≥ Warning '+LIM.warn,gustEvents(F).length+' ครั้ง',gustEvents(F).length?LV.warn.c:''):'')+tile('Gust สูงสุด',s.best&&s.best[3]>0?Math.round(s.best[3])+' RPM · '+hhmm(s.best[0]):'0 RPM')+
    tile('ไม่มีข้อมูล SD · มีข้อมูล '+cov+'%',dur(s.nd),'repeating-linear-gradient(45deg,#9fb3c2 0 2px,transparent 2px 5px)');
 }
 function render(){
  tapLimits();
  const r=displayRange||getRange();
  const shown=id('scsH25Displayed');
- if(shown)shown.textContent=displayRange?'ข้อมูลที่กราฟแสดง ('+(displayRange.status||'CACHED')+'): '+formatTS(displayRange.start)+' – '+formatTS(displayRange.end)+' · '+ Math.round(displayRange.bucket/60)+' นาที/ช่อง · โหลดล่าสุด '+new Date(displayRange.savedAt||Date.now()).toLocaleString('th-TH'):'ยังไม่มีข้อมูล SD ที่อ่านสำเร็จ';
+ const shownStatus=displayRange&&displayRange.status==='LOADING'&&!active&&!retry?(/NO DATA/.test(resultState)?'NO DATA':'NOT LOADED'):displayRange&&displayRange.status;
+ if(shown)shown.textContent=displayRange?'ข้อมูลที่กราฟแสดง ('+(shownStatus||'CACHED')+'): '+formatTS(displayRange.start)+' – '+formatTS(displayRange.end)+' · '+ Math.round(displayRange.bucket/60)+' นาที/ช่อง · โหลดล่าสุด '+new Date(displayRange.savedAt||Date.now()).toLocaleString('th-TH'):'ยังไม่มีข้อมูล SD ที่อ่านสำเร็จ';
  const busy=!!active||!!retry,cooling=!busy&&Date.now()<reloadBlockedUntil;
  const reload=id('scsH25Reload');if(reload){reload.disabled=busy||cooling;reload.textContent=active?'กำลังอ่าน SD…':retry?'กำลังเตรียมลองใหม่…':cooling?'รอสักครู่…':'↻ โหลดใหม่จาก SD';reload.setAttribute('aria-busy',String(busy));}
  /* range buttons stay usable while reading: a new choice replaces the running request */
@@ -6866,6 +6887,163 @@ function boot(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 </script>
+<style id="scs-safe4-css">
+/* SAFE4 UI (display + 2 settings). Hidden on firmware that does not report SAFE4 fields. */
+#scsS4Strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#scsS4Strip[hidden],#scsS4Night[hidden],#scsS4Rg[hidden],#scsS4Strip .s4chip[hidden]{display:none!important}
+#scsS4Strip .s4chip{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;font-weight:700;font-size:14px;line-height:1.3;max-width:100%;box-sizing:border-box}
+#scsS4Strip .s4bad{background:#fce8ea;color:#b0242f;border:1px solid #f3c2c7}
+#scsS4Strip .s4warn{background:#fff3df;color:#8a5300;border:1px solid #f1d49d}
+#scsS4Strip .s4info{background:#e6effa;color:#1d5ea8;border:1px solid #bcd2ee}
+#scsS4Night,#scsS4Rg{margin:12px 0 4px;padding:12px;border:1px solid #c9d6e3;border-radius:12px;background:#f5f9fd;color:#16202b;box-sizing:border-box;max-width:100%}
+#scsS4Night h4,#scsS4Rg h4{margin:0 0 6px;font-size:15px}
+#scsS4Night .s4row,#scsS4Rg .s4row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+#scsS4Night button,#scsS4Rg button{padding:9px 12px;border-radius:9px;border:1px solid #9fb6cc;background:#fff!important;color:#16202b!important;font:inherit;font-weight:700;cursor:pointer}
+#scsS4Night button.s4on{background:#1d5ea8!important;color:#fff!important;border-color:#1d5ea8}
+#scsS4Rg button.s4close{background:#b0242f!important;color:#fff!important;border-color:#b0242f}
+#scsS4Night input,#scsS4Night select,#scsS4Rg select{padding:8px;border-radius:8px;border:1px solid #9fb6cc;font:inherit;max-width:100%}
+#scsS4Night small,#scsS4Rg small{color:#5b6b7b;display:block}
+.s4state{font-weight:800}
+</style>
+<script id="scs-safe4">
+/* SCS SAFE4 UI · 2026-12-25 · display + AUTO+NIGHT switch + Repeated Gust action.
+ * Read-only observer of telemetry (ingest wrapper) and the retained /status topic.
+ * Sends ONLY the new SAFE4 cfg keys (control/auto_night, auto_night_end,
+ * auto_night_end_mode, repeated_gust/action) through the existing cloudSend().
+ * Nothing is shown when the firmware does not report the SAFE4 fields. */
+(()=>{
+'use strict';
+const S={};
+const KEYS=['anl_ok','anl_age_s','anl_wd_trips','sd_dropped','sd_ready','auto_night_active','auto_night_end',
+  'auto_night_end_mode','auto_night_since','rg_action','rg_close_latched','control_mode','mode'];
+const $=id=>document.getElementById(id);
+function merge(o){
+  if(!o||typeof o!=='object')return;
+  let any=false;for(const k of KEYS)if(Object.prototype.hasOwnProperty.call(o,k)){S[k]=o[k];any=true;}
+  if(any)render();
+}
+// --- telemetry (read-only wrap, same pattern as other layers)
+if(typeof window.ingest==='function'){
+  const prev=window.ingest;
+  window.ingest=function(t){const r=prev.apply(this,arguments);try{merge(t)}catch(e){}return r;};
+}
+// --- retained /status message (always carries the SAFE4 keys)
+let att=null;
+function onMsg(topic,payload){
+  if(!/\/status$/.test(String(topic)))return;
+  try{merge(JSON.parse(String(payload)))}catch(e){}
+}
+function attach(){
+  const c=typeof client!=='undefined'?client:null;
+  if(c===att)return;
+  if(att&&att.removeListener)att.removeListener('message',onMsg);
+  att=c;if(c&&c.on)c.on('message',onMsg);
+}
+const hasNight=()=>typeof S.auto_night_active==='boolean';
+const hasRg=()=>typeof S.rg_action==='string';
+const hasAnl=()=>typeof S.anl_ok==='boolean';
+function modeNow(){return String(S.control_mode||S.mode||'').toUpperCase();}
+async function send(group,key,value,confirmYes){
+  if(typeof cloudSend!=='function')throw Error('Cloud ยังไม่พร้อม');
+  const r=await cloudSend('/cfg/set',{group,key,value:String(value),confirm:confirmYes?'YES':''});
+  return String(r&&r.result||'NO_RESULT');
+}
+// ---------------------------------------------------------------- mount
+function mount(){
+  const bar=$('scsStatusBar');
+  if(bar&&!$('scsS4Strip')){
+    const d=document.createElement('div');d.id='scsS4Strip';d.hidden=true;
+    d.innerHTML='<div class="s4chip s4bad" id="scsS4Anl" hidden></div><div class="s4chip s4warn" id="scsS4RgOn" hidden></div><div class="s4chip s4info" id="scsS4NightOn" hidden></div>';
+    bar.insertAdjacentElement('afterend',d);
+  }
+  const ack=$('controlAck');
+  if(ack&&!$('scsS4Night')){
+    const d=document.createElement('div');d.id='scsS4Night';d.hidden=true;
+    d.innerHTML='<h4>AUTO + NIGHT</h4>'+
+      '<div class="s4row">สถานะ: <span class="s4state" id="scsS4NState">--</span></div>'+
+      '<div class="s4row"><button type="button" class="s4on" id="scsS4NOn">เปิด AUTO + NIGHT</button><button type="button" id="scsS4NOff">ปิด</button></div>'+
+      '<div class="s4row">สิ้นสุด <input type="time" step="300" id="scsS4NEnd" value="07:00"> <select id="scsS4NMode"><option value="TIME">ตามเวลา</option><option value="SCHEDULE_START">เมื่อเริ่ม Schedule</option></select><button type="button" id="scsS4NSave">บันทึกเวลา</button></div>'+
+      '<small>นอก Schedule ร่มคงตำแหน่งเดิม ไม่หุบเพราะหมดเวลา และไม่กางเอง · ลมถึง Warning/Critical ยังหุบตามเดิม · หุบแล้วไม่กางกลับ · ยกเลิกเองทุกวันตามเวลาที่ตั้ง หรือเมื่อเปลี่ยนโหมด/รีบูต</small>'+
+      '<small id="scsS4NAck">ACK: --</small>';
+    ack.insertAdjacentElement('afterend',d);
+    $('scsS4NOn').onclick=async()=>{
+      const end=S.auto_night_end||'07:00';
+      const sw=modeNow()&&modeNow()!=='AUTO'?'\n\nโหมดปัจจุบันคือ '+modeNow()+' คำสั่งนี้จะเปลี่ยนเป็น AUTO พร้อม Night ในครั้งเดียว':'';
+      if(!confirm('เปิด AUTO + NIGHT?\n\nร่มจะไม่ถูกหุบเพราะหมดเวลา Schedule จนถึง '+end+' แต่จะหุบเมื่อลมถึง Warning/Critical'+sw))return;
+      $('scsS4NAck').textContent='ACK: กำลังรอ ESP32…';
+      try{$('scsS4NAck').textContent='ACK: '+await send('control','auto_night','on',true);}catch(e){$('scsS4NAck').textContent='ACK: '+e.message;}
+    };
+    $('scsS4NOff').onclick=async()=>{
+      $('scsS4NAck').textContent='ACK: กำลังรอ ESP32…';
+      try{$('scsS4NAck').textContent='ACK: '+await send('control','auto_night','off',false);}catch(e){$('scsS4NAck').textContent='ACK: '+e.message;}
+    };
+    $('scsS4NSave').onclick=async()=>{
+      const v=$('scsS4NEnd').value,m=$('scsS4NMode').value;
+      if(!/^\d\d:\d\d$/.test(v)||(+v.slice(3))%5){$('scsS4NAck').textContent='ACK: เวลาต้องเป็นช่วงละ 5 นาที';return;}
+      $('scsS4NAck').textContent='ACK: กำลังรอ ESP32…';
+      try{const a=await send('control','auto_night_end',v,false);const b=await send('control','auto_night_end_mode',m,false);
+        $('scsS4NAck').textContent='ACK: เวลา '+a+' · แบบ '+b;}catch(e){$('scsS4NAck').textContent='ACK: '+e.message;}
+    };
+  }
+  const rgSave=$('save_repeated_gust');
+  if(rgSave&&!$('scsS4Rg')){
+    const host=rgSave.closest('.cloud-actions')||rgSave.parentElement;
+    const d=document.createElement('div');d.id='scsS4Rg';d.hidden=true;
+    d.innerHTML='<h4>Repeated Gust · Action</h4>'+
+      '<div class="s4row">ปัจจุบัน: <span class="s4state" id="scsS4RgState">--</span></div>'+
+      '<div class="s4row"><button type="button" id="scsS4RgMon">MONITOR (แค่บันทึก)</button><button type="button" class="s4close" id="scsS4RgClose">CLOSE (สั่งหุบ)</button></div>'+
+      '<small>CLOSE: เมื่อเข้าเงื่อนไข ร่มจะหุบเหมือนลมเกิน Warning และไม่กางกลับจนลมต่ำกว่า Warning ครบเวลา Recovery · ค่าเกณฑ์เดิมไม่เปลี่ยน</small>'+
+      '<small id="scsS4RgAck">ACK: --</small>';
+    host.insertAdjacentElement('afterend',d);
+    const go=async(v)=>{
+      if(v==='CLOSE'&&!confirm('ตั้ง Repeated Gust เป็น CLOSE?\n\nเมื่อเข้าเงื่อนไข ร่มจะหุบเหมือนลมเกิน Warning และจะไม่กางกลับจนลมต่ำกว่า Warning ตามเวลา Recovery'))return;
+      $('scsS4RgAck').textContent='ACK: กำลังรอ ESP32…';
+      try{$('scsS4RgAck').textContent='ACK: '+await send('repeated_gust','action',v,v==='CLOSE');}catch(e){$('scsS4RgAck').textContent='ACK: '+e.message;}
+    };
+    $('scsS4RgMon').onclick=()=>go('MONITOR');$('scsS4RgClose').onclick=()=>go('CLOSE');
+  }
+}
+// ---------------------------------------------------------------- render
+function render(){
+  mount();
+  const strip=$('scsS4Strip');
+  if(strip){
+    const anl=$('scsS4Anl'),rg=$('scsS4RgOn'),ng=$('scsS4NightOn');
+    const anlBad=hasAnl()&&S.anl_ok===false;
+    if(anlBad){
+      const a=Number(S.anl_age_s);
+      anl.textContent=a>=0?('SD ไม่ได้บันทึก ANL มา '+Math.max(1,Math.round(a/60))+' นาที'+(S.sd_ready===false?' · SD ไม่พร้อม':'')):
+        ('SD ยังไม่ได้บันทึก ANL'+(S.sd_ready===false?' · SD ไม่พร้อม':''));
+    }
+    anl.hidden=!anlBad;
+    rg.hidden=!(S.rg_close_latched===true);rg.textContent='หุบเพราะลมกระโชกเป็นระลอก (Repeated Gust)';
+    ng.hidden=!(S.auto_night_active===true);
+    ng.textContent='AUTO + NIGHT · ถึง '+(S.auto_night_end_mode==='SCHEDULE_START'?'เริ่ม Schedule':(S.auto_night_end||'07:00'));
+    strip.hidden=anl.hidden&&rg.hidden&&ng.hidden;
+  }
+  const n=$('scsS4Night');
+  if(n){
+    n.hidden=!hasNight();
+    if(hasNight()){
+      $('scsS4NState').textContent=S.auto_night_active?('เปิด · ถึง '+(S.auto_night_end_mode==='SCHEDULE_START'?'เริ่ม Schedule':(S.auto_night_end||'07:00'))):'ปิด';
+      const e=$('scsS4NEnd'),m=$('scsS4NMode');
+      if(S.auto_night_end&&document.activeElement!==e&&!e.dataset.touched)e.value=S.auto_night_end;
+      if(S.auto_night_end_mode&&document.activeElement!==m&&!m.dataset.touched)m.value=S.auto_night_end_mode;
+    }
+  }
+  const r=$('scsS4Rg');
+  if(r){
+    r.hidden=!hasRg();
+    if(hasRg())$('scsS4RgState').textContent=S.rg_action==='CLOSE'?'CLOSE (สั่งหุบได้)':'MONITOR (แค่บันทึก)';
+  }
+}
+document.addEventListener('input',e=>{if(e.target&&(e.target.id==='scsS4NEnd'||e.target.id==='scsS4NMode'))e.target.dataset.touched='1';});
+setInterval(()=>{try{attach();mount();}catch(e){}},1000);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{attach();render();});else{attach();render();}
+window.__scsSafe4State=S; // read-only debug view
+})();
+</script>
+
 </body></html>
 
 <style id="swg-diag17-wind-ui">
