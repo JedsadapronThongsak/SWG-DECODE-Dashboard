@@ -7044,6 +7044,147 @@ window.__scsSafe4State=S; // read-only debug view
 })();
 </script>
 
+<style id="scs-rg-live-css">
+/* SCS Repeated Gust Live chart · 2026-12-25 (display only) */
+#scsRgLive{background:#fff;border:1px solid #d6e2ec;border-radius:16px;padding:14px}
+#scsRgLive .rgl-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#scsRgLive .rgl-head h3{margin:0;font-size:17px}
+#scsRgLive .rgl-rng button{padding:7px 11px;border-radius:9px;border:1px solid #b8cad9;background:#fff;color:#16202b;font:inherit;font-weight:700;margin-left:4px}
+#scsRgLive .rgl-rng button.on{background:#176b9b;color:#fff;border-color:#176b9b}
+#scsRgLive .rgl-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+#scsRgLive .rgl-t{background:#f2f6fa;border-left:5px solid #c8d6e2;border-radius:12px;padding:9px 11px}
+#scsRgLive .rgl-t span{display:block;font-size:12.5px;color:#5b6b7b;font-weight:700}
+#scsRgLive .rgl-t b{font-size:20px}
+#scsRgLive .rgl-t.ok{border-left-color:#2f9e6a}#scsRgLive .rgl-t.warn{border-left-color:#e2a33a;background:#fff6e6}#scsRgLive .rgl-t.bad{border-left-color:#d8463f;background:#fdecec}#scsRgLive .rgl-t.mute{opacity:.7}
+#rglCv{display:block;width:100%;height:300px;border-radius:14px;touch-action:pan-y}
+#scsRgLive .rgl-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:9px 0 4px;font-size:13px;font-weight:700;color:#3c4b5a}
+#scsRgLive .rgl-leg i{display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
+#scsRgLive .l1{background:#f5b942}#scsRgLive .l2{background:#6fd3d6}#scsRgLive .l3{background:#e8584d}#scsRgLive .l4{background:#fa947d;opacity:.35;height:12px!important;width:12px!important;border-radius:50%!important}
+#scsRgLive .rgl-note{color:#5b6b7b}
+@media(max-width:600px){#scsRgLive .rgl-tiles{grid-template-columns:1fr 1fr}#rglCv{height:280px}}
+#scsRgLive{margin:14px 0 4px;box-sizing:border-box;max-width:100%}
+#scsRgLive .rgl-rng button{color:#16202b!important;background:#fff!important}
+#scsRgLive .rgl-rng button.on{background:#176b9b!important;color:#fff!important}
+
+</style>
+<script id="scs-rg-live">
+/* SCS Repeated Gust · Live rolling-window chart · 2026-12-25 (display only).
+ * Reads rg_* fields from telemetry via a read-only ingest() wrapper. Never publishes.
+ * Burst numbers come from the board's rg_bursts; this page does not re-run the detector. */
+(()=>{
+'use strict';
+const BUF=[];const KEEP_MS=35*60*1000;let RANGE=15;let mounted=false;
+const $=id=>document.getElementById(id);
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:null;};
+function push(t,atMs){
+  if(!t||typeof t!=='object'||!('rg_bursts' in t))return;
+  const now=atMs||Date.now(),prev=BUF[BUF.length-1];
+  const s={t:now,b:num(t.rg_bursts)||0,a:num(t.rg_above_s)||0,m:t.rg_match===true,
+    bl:num(t.rg_burst_limit)||3,al:num(t.rg_accum_limit_s)||10,w:num(t.rg_window_s)||60,
+    en:t.rg_enabled!==false,v:t.rg_input_valid!==false,act:String(t.rg_action||'MONITOR'),labels:[]};
+  if(prev&&s.b>prev.b){for(let k=prev.b+1;k<=s.b;k++)s.labels.push(k);}
+  else if(!prev&&s.b>0){for(let k=1;k<=s.b;k++)s.labels.push(k);}
+  s.rise=s.m&&!(prev&&prev.m);
+  BUF.push(s);while(BUF.length&&now-BUF[0].t>KEEP_MS)BUF.shift();
+  render();
+}
+if(typeof window.ingest==='function'){const prev=window.ingest;window.ingest=function(t){const r=prev.apply(this,arguments);try{push(t)}catch(e){}return r;};}
+window.scsRgLivePush=push; // used by the preview harness only
+function mount(host){
+  if(mounted||!host)return;mounted=true;
+  const d=document.createElement('section');d.id='scsRgLive';
+  d.innerHTML='<div class="rgl-head"><h3>Repeated Gust · Live</h3><div class="rgl-rng">'+
+    [5,15,30].map(m=>'<button type="button" data-rgl="'+m+'"'+(m===RANGE?' class="on"':'')+'>'+m+' นาที</button>').join('')+'</div></div>'+
+    '<div class="rgl-tiles"><div class="rgl-t" id="rglB"><span>ระลอกใน 60 วิ</span><b>--</b></div><div class="rgl-t" id="rglA"><span>เกิน Warning รวม</span><b>--</b></div>'+
+    '<div class="rgl-t" id="rglS"><span>สถานะ</span><b>--</b></div><div class="rgl-t" id="rglAct"><span>Action</span><b>--</b></div></div>'+
+    '<canvas id="rglCv"></canvas>'+
+    '<div class="rgl-leg"><span><i class="l1"></i>ระลอก (rg_bursts)</span><span><i class="l2"></i>วินาทีที่เกิน Warning (rg_above_s)</span><span><i class="l3"></i>MATCH</span><span><i class="l4"></i>ออกนอกหน้าต่างแล้ว</span></div>'+
+    '<small class="rgl-note">ตัวเลขมาจาก ESP32 โดยตรง · หน้าเว็บได้ข้อมูลทุก 2–4 วินาที ตำแหน่งบนเส้นเวลาอาจคลาดได้ไม่กี่วินาที · เก็บเฉพาะช่วงที่เปิดหน้านี้ไว้</small>';
+  host.appendChild(d);
+  d.querySelectorAll('[data-rgl]').forEach(b=>b.onclick=()=>{RANGE=+b.dataset.rgl;d.querySelectorAll('[data-rgl]').forEach(x=>x.classList.toggle('on',x===b));render();});
+  const cv=$('rglCv');
+  cv.addEventListener('pointerdown',e=>{hoverX=e.offsetX;render();});
+  cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){hoverX=e.offsetX;render();}});
+  cv.addEventListener('pointerleave',()=>{hoverX=null;render();});
+  new ResizeObserver(()=>render()).observe(cv);
+}
+let hoverX=null;
+function hms(t){const d=new Date(t);return d.toTimeString().slice(0,8);}
+function hm(t){const d=new Date(t);return d.toTimeString().slice(0,5);}
+function render(){
+  if(!mounted)return;
+  const last=BUF[BUF.length-1];
+  const tile=(id,txt,cls)=>{const e=$(id);e.querySelector('b').textContent=txt;e.className='rgl-t'+(cls?' '+cls:'');};
+  if(last){
+    const nearB=last.b>=last.bl-1&&last.b>0,nearA=last.a>=last.al*0.6;
+    tile('rglB',last.b+' / '+last.bl,last.b>=last.bl?'bad':nearB?'warn':'');
+    tile('rglA',last.a+' / '+last.al+' วิ',last.a>=last.al?'bad':nearA?'warn':'');
+    tile('rglS',!last.en?'ปิดใช้งาน':!last.v?'ข้อมูลไม่พร้อม':last.m?'MATCH':(nearB||nearA)?'ใกล้เกณฑ์':'ปกติ',last.m?'bad':(nearB||nearA)?'warn':(!last.en||!last.v)?'mute':'ok');
+    tile('rglAct',last.act==='CLOSE'?'CLOSE (สั่งหุบ)':'MONITOR',last.act==='CLOSE'?'bad':'');
+  }
+  const cv=$('rglCv');const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+  const dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+  g.fillStyle='#102d44';g.fillRect(0,0,W,H);
+  const L=34,R=W-10,T1=24,B1=Math.round(H*0.52),T2=B1+26,B2=H-26;
+  const now=Math.max(last?last.t:0,Date.now()),t0=now-RANGE*60000;
+  const X=t=>L+(t-t0)/(now-t0)*(R-L);
+  const bl=last?last.bl:3,al=last?last.al:10,wn=last?last.w:60;
+  const bMax=Math.max(bl+1,...BUF.filter(s=>s.t>=t0).map(s=>s.b+1));
+  const aMax=Math.max(al+2,...BUF.filter(s=>s.t>=t0).map(s=>s.a+1));
+  const Y1=v=>B1-v/bMax*(B1-T1),Y2=v=>B2-v/aMax*(B2-T2);
+  g.font='600 11px system-ui,sans-serif';g.textBaseline='middle';
+  // grid + labels
+  g.strokeStyle='rgba(255,255,255,.08)';g.lineWidth=1;g.fillStyle='#9fc0d0';
+  for(let v=0;v<=bMax;v++){g.beginPath();g.moveTo(L,Y1(v));g.lineTo(R,Y1(v));g.stroke();g.fillText(String(v),L-18,Y1(v));}
+  for(let v=0;v<=aMax;v+=Math.max(2,Math.ceil(aMax/5/2)*2)){g.beginPath();g.moveTo(L,Y2(v));g.lineTo(R,Y2(v));g.stroke();g.fillText(String(v),L-22,Y2(v));}
+  g.fillStyle='#c8e2ec';g.fillText('ระลอก',L,T1-12);g.fillText('วินาทีที่เกิน Warning',L,T2-12);
+  // rolling window shade (last w seconds)
+  const wx=X(now-wn*1000);g.fillStyle='rgba(250,148,125,.10)';g.fillRect(Math.max(L,wx),T1,R-Math.max(L,wx),B1-T1);g.fillRect(Math.max(L,wx),T2,R-Math.max(L,wx),B2-T2);
+  g.fillStyle='#fa947d';g.textAlign='right';g.fillText('หน้าต่าง '+wn+' วิ',R,T1-12);g.textAlign='left';
+  // limits
+  const lim=(y,txt,col)=>{g.save();g.setLineDash([6,5]);g.strokeStyle=col;g.lineWidth=1.5;g.beginPath();g.moveTo(L,y);g.lineTo(R,y);g.stroke();g.restore();
+    g.font='700 11px system-ui';const w=g.measureText(txt).width;g.fillStyle='#102d44';g.fillRect(R-w-8,y-8,w+8,16);g.fillStyle=col;g.textAlign='right';g.fillText(txt,R-4,y);g.textAlign='left';};
+  // step series
+  const vis=BUF.filter(s=>s.t>=t0-10000);
+  const step=(key,Y,col,fill)=>{if(!vis.length)return;g.beginPath();let first=true,py=0;
+    for(const s of vis){const x=Math.max(L,X(s.t)),y=Y(s[key]);if(first){g.moveTo(x,y);first=false;}else{g.lineTo(x,py);g.lineTo(x,y);}py=y;}
+    g.lineTo(R,py);g.strokeStyle=col;g.lineWidth=2;g.stroke();
+    g.lineTo(R,Y(0));g.lineTo(Math.max(L,X(vis[0].t)),Y(0));g.closePath();g.fillStyle=fill;g.fill();};
+  g.save();g.beginPath();g.rect(L,0,R-L,H);g.clip();
+  step('b',Y1,'#f5b942','rgba(245,185,66,.18)');step('a',Y2,'#6fd3d6','rgba(111,211,214,.18)');
+  g.restore();
+  lim(Y1(bl),'เกณฑ์ '+bl+' ระลอก','#e8584d');lim(Y2(al),'เกณฑ์ '+al+' วิ','#e8584d');
+  // MATCH markers
+  let lastLbl=-1e9;for(const s of vis)if(s.rise&&s.t>=t0){const x=X(s.t);const showLbl=x-lastLbl>=58;if(showLbl)lastLbl=x;g.save();g.strokeStyle='rgba(232,88,77,.9)';g.lineWidth=2;g.beginPath();g.moveTo(x,T1);g.lineTo(x,B2);g.stroke();g.restore();
+    if(showLbl){const lx=Math.min(Math.max(x,L+26),R-26);g.fillStyle='#e8584d';g.beginPath();g.roundRect?g.roundRect(lx-26,T1-1,52,16,8):g.rect(lx-26,T1-1,52,16);g.fill();g.fillStyle='#fff';g.textAlign='center';g.font='800 10.5px system-ui';g.fillText('MATCH',lx,T1+7);g.textAlign='left';}else{g.fillStyle='#e8584d';g.beginPath();g.moveTo(x-5,T1);g.lineTo(x+5,T1);g.lineTo(x,T1+8);g.fill();}}
+  // numbered burst badges
+  for(const s of vis){if(!s.labels.length||s.t<t0)continue;const x=X(s.t);const old=(now-s.t)>wn*1000;
+    s.labels.forEach((n,i)=>{const y=Y1(n)-12-i*0;const cx=x+(i-(s.labels.length-1)/2)*20;
+      g.globalAlpha=old?0.35:1;g.fillStyle=n>=bl?'#e8584d':'#fa947d';g.beginPath();g.arc(cx,Math.max(T1+26,y),9,0,7);g.fill();
+      g.fillStyle='#102d44';g.font='800 10.5px system-ui';g.textAlign='center';g.fillText(String(n),cx,Math.max(T1+26,y)+0.5);g.textAlign='left';g.globalAlpha=1;});}
+  // time axis
+  g.fillStyle='#9fc0d0';g.font='600 11px system-ui';g.textAlign='center';
+  const stepMin=RANGE<=5?1:RANGE<=15?5:10;const first=Math.ceil(t0/(stepMin*60000))*stepMin*60000;
+  for(let t=first;t<=now;t+=stepMin*60000){const x=X(t);if(x<L+16||x>R-16)continue;g.fillText(hm(t),x,H-11);}
+  g.textAlign='left';
+  if(!vis.length){g.fillStyle='#c8e2ec';g.textAlign='center';g.fillText('รอข้อมูล Repeated Gust จาก ESP32…',(L+R)/2,(T1+B2)/2);g.textAlign='left';}
+  // hover tooltip
+  if(hoverX!=null&&vis.length){const tx=t0+(hoverX-L)/(R-L)*(now-t0);let s=vis[0];for(const v of vis){if(v.t<=tx)s=v;else break;}
+    const x=X(s.t);g.strokeStyle='rgba(255,255,255,.5)';g.beginPath();g.moveTo(x,T1);g.lineTo(x,B2);g.stroke();
+    const lines=[hms(s.t),'ระลอก '+s.b+' / '+s.bl,'เกิน Warning '+s.a+' / '+s.al+' วิ',s.m?'MATCH':'',s.act].filter(Boolean);
+    g.font='700 11.5px system-ui';const w=Math.max(...lines.map(l=>g.measureText(l).width))+16,h=lines.length*16+10;
+    const bx=Math.min(Math.max(L,x+8),R-w);g.fillStyle='rgba(230,243,248,.96)';g.fillRect(bx,T1+20,w,h);g.fillStyle='#102d44';
+    lines.forEach((l,i)=>g.fillText(l,bx+8,T1+20+13+i*16));}
+}
+window.scsRgLiveMount=mount;window.scsRgLiveRender=render;
+function autoMount(){if(mounted)return;const b=document.getElementById('save_repeated_gust');if(!b)return;
+  const host=b.closest('.cloud-actions')||b.parentElement;const box=document.createElement('div');box.id='scsRgLiveHost';
+  host.insertAdjacentElement('afterend',box);mount(box);render();}
+setInterval(()=>{try{autoMount();}catch(e){}},1000);
+})();
+
+</script>
 </body></html>
 
 <style id="swg-diag17-wind-ui">
